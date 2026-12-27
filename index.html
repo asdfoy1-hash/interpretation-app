@@ -744,7 +744,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
   <p class="creator-text">摸魚大隊｜黃色小鴨翻譯 App，中英泰一支搞定。</p>
 </section>
 </main>
-<footer style="text-align:center;color:#9a8f7a;font-size:12px;padding:18px 0 96px">interpretation ・ v<span id="appVersion"></span></footer>
+<footer style="text-align:center;color:#9a8f7a;font-size:12px;padding:18px 0 96px">interpretation ・ v<span id="appVersion"></span> ・ <a href="privacy.html" style="color:#9a8f7a">隱私權政策</a></footer>
 
 <nav class="tabs" aria-label="主要功能">
   <button data-tab="translate" class="on"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M5.5 8.5c1.2 3 4 5.8 7 7M13 21l4.5-10L22 21M14.8 17h5.4"/></svg>翻譯</button>
@@ -2390,7 +2390,7 @@ document.addEventListener("keydown",function(e){
    版本號 APP_VERSION 每次上架改一次；Service Worker 的快取名稱跟著版本走。
    新版上線後：開啟 App 時自動檢查，有新版就提示並自動重整；App 開著時每 30 分鐘
    檢查一次，切回來時也檢查一次。離線時照常用快取的舊版，不會卡住。 */
-var APP_VERSION="2026-12-27.6";
+var APP_VERSION="2026-12-27.7";
 window.APP_VERSION=APP_VERSION;
 (function(){var _av=document.getElementById("appVersion");if(_av)_av.textContent=APP_VERSION;})();
 var SW_TEMPLATE="/* interpretation offline cache.\n   App shell is cached so the installed app opens offline and repeat\n   visits load instantly; translation, OCR language data, and Gumroad\n   verification always go to the network and are never cached here.\n   Phrasebook + word cards are built into the page and work offline. */\nvar CACHE = \"interpretation-__APP_VERSION__\";\nvar SHELL = [\n  \"../index.html\",\n  \"manifest.webmanifest\",\n  \"app-duck.jpg\",\n  \"icon-192.png\",\n  \"icon-512.png\",\n  \"icon-maskable-512.png\",\n  \"apple-touch-icon.png\"\n];\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(CACHE).then(function (c) {\n      /* One missing asset must not block the whole offline shell. */\n      return Promise.all(SHELL.map(function (url) {\n        return c.add(url).catch(function () { return null; });\n      }));\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.map(function (k) {\n        return k === CACHE ? null : caches.delete(k);\n      }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  /* Cross-origin (translation APIs, OCR CDN, fonts, Gumroad):\n     let the browser handle it directly, never intercept or cache. */\n  if (url.origin !== self.location.origin) return;\n\n  if (e.request.mode === \"navigate\") {\n    /* Page: network first so updates arrive immediately,\n       cached shell as the offline fallback. */\n    e.respondWith(\n      fetch(e.request).then(function (res) {\n        if (res && res.ok) {\n          var copy = res.clone();\n          caches.open(CACHE).then(function (c) { c.put(\"../index.html\", copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"../index.html\", { ignoreSearch: true });\n      })\n    );\n    return;\n  }\n\n  /* Same-origin static assets: cache first for instant repeat loads,\n     refreshed in the background (stale-while-revalidate). */\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      var refresh = fetch(e.request).then(function (res) {\n        if (res && res.ok) {\n          var copy = res.clone();\n          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () { return hit; });\n      return hit || refresh;\n    })\n  );\n});\n";
@@ -2442,6 +2442,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
 (function(){
 "use strict";
 var EXACT_EN={
+"隱私權政策":"Privacy Policy",
 "創作者簡介":"About the creator",
 "摸魚大隊｜黃色小鴨翻譯 App，中英泰一支搞定。":"Moyu Team | Yellow Duck Translation App — Chinese, English and Thai in one app.",
 "黃色小鴨頭上有綠色蝴蝶結、背著綠色背包，下面寫著出發":"Yellow duck with a green bow and a green backpack",
@@ -2832,6 +2833,7 @@ var PHRASES_EN=[
 ["先前的訂閱／通行證已到期，已回到免費版。","Your previous subscription/pass has ended. You're back on the Free plan. "]
 ];
 var EXACT_TH={
+"隱私權政策":"นโยบายความเป็นส่วนตัว",
 "創作者簡介":"เกี่ยวกับผู้สร้าง",
 "摸魚大隊｜黃色小鴨翻譯 App，中英泰一支搞定。":"摸魚大隊 | แอปแปลภาษาเป็ดเหลือง แปลจีน อังกฤษ และไทยได้ในแอปเดียว",
 "黃色小鴨頭上有綠色蝴蝶結、背著綠色背包，下面寫著出發":"เป็ดเหลืองสวมโบว์สีเขียว สะพายเป้สีเขียว ด้านล่างเขียนว่า ออกเดินทาง",
