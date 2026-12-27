@@ -466,7 +466,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
         <button class="chip on" id="preciseChip">AI 精準翻譯</button>
         <button class="chip" id="basicChip">基本翻譯</button>
       </div>
-      <p class="access-note" id="accessNote">免費試用 2 天期間，AI 精準翻譯不限次數。</p>
+      <p class="access-note" id="accessNote">免費試用 2 天期間，一般翻譯不限次數，AI 精準翻譯共 10 次。</p>
       <div class="row" style="margin-top:11px">
         <button class="iconbtn" id="micBtn" aria-label="語音輸入" title="語音輸入">🎙</button>
         <button class="iconbtn" id="clearBtn" aria-label="清除" title="清除">✕</button>
@@ -533,6 +533,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
   <div class="card">
     <h2>拍菜單翻譯 🍜</h2>
     <p class="sub">拍下日文／英文／韓文／泰文菜單或漫畫頁面，先辨識文字，再翻成中文。辨識在本機進行，照片不會上傳。</p>
+    <p class="count" id="menuQuotaNote" style="margin:6px 2px 0"></p>
     <div class="photo-pick">
       <label class="drop" for="photoInput">
         <strong>📷 拍照</strong>
@@ -638,6 +639,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
     </div>
   </div>
 
+  <p class="count" id="learnQuotaNote" style="margin:6px 4px 0"></p>
   <div class="grid2">
     <div class="card">
       <h2>影片字幕翻譯（貼 SRT）</h2>
@@ -688,12 +690,13 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
       <div class="lock-box">
         <div class="lock-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2e00" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
         <h3>聊天翻譯框已鎖定</h3>
-        <p>免費試用已結束，全部功能已鎖定。買旅遊通行證（NT$129 起）或訂閱月費／年費，輸入開通碼就能再啟動；下面的旅遊常用短句也一併鎖定，解鎖後就能用。</p>
-        <button class="btn coral" data-open-sub="keyboard">看方案・通行證 NT$129 起</button>
+        <p>免費試用已結束，全部功能已鎖定。買旅遊通行證（NT$99／10 天），輸入開通碼就能再啟動；下面的旅遊常用短句也一併鎖定，解鎖後就能用。</p>
+        <button class="btn coral" data-open-sub="keyboard">看方案・通行證 NT$99／10 天</button>
       </div>
     </div>
     <h2>聊天翻譯框 💬</h2>
     <p class="sub">在 App 裡打中文、按送出，馬上變成對方語言，再按「複製」貼到 LINE／訊息就能用。語言在最上方選：<span class="count" id="chatPair"></span></p>
+    <p class="count" id="chatQuotaNote" style="margin:6px 2px 0"></p>
     <div class="notice"><b>先說清楚：</b>這是 App 內的聊天翻譯框，不是可安裝的系統鍵盤。只能在 interpretation 裡打字翻譯，不能在 LINE 裡打字就自動翻；翻完請按每句下面的「複製」，再貼到 LINE 送出。</div>
     <div class="chatbox" id="chatBox">
       <div class="bubble"><div class="orig">範例</div><div class="trans" id="chatExample">こんにちは、元気ですか？</div></div>
@@ -718,9 +721,9 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
   <div class="lock-box">
     <div class="lock-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2e00" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
     <h3 id="featureLockTitle">免費試用已結束，全部功能已鎖定</h3>
-    <p>2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。</p>
+    <p>2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。</p>
     <div class="row" style="justify-content:center">
-      <button class="btn coral" data-open-sub="">看方案・通行證 NT$129 起</button>
+      <button class="btn coral" data-open-sub="">看方案・通行證 NT$99／10 天</button>
       <button class="btn ghost" id="featureLockCodeBtn">已付費？輸入開通碼</button>
     </div>
     <p class="lock-hint">方案狀態、輸入開通碼和分享獎勵都在頁面最下面，往下滑就看得到。</p>
@@ -738,7 +741,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
     <div class="trial-detail" id="trialDetail">拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。</div>
     <div class="trial-track" id="trialTrack"><div class="trial-fill" id="trialFill" style="width:100%"></div></div>
   </div>
-  <div class="trial-cta"><button class="btn coral" id="trialCta">看方案・通行證 NT$129 起</button><button class="btn ghost small" id="codeCta">已付費？輸入開通碼</button></div>
+  <div class="trial-cta"><button class="btn coral" id="trialCta">看方案・通行證 NT$99／10 天</button><button class="btn ghost small" id="codeCta">已付費？輸入開通碼</button></div>
 </section>
 
 <!-- ============ 分享獎勵 ============ -->
@@ -775,6 +778,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
       <button class="btn ghost" id="bigSpeak">🔊 朗讀</button>
       <button class="btn" id="bigClose">關閉</button>
     </div>
+    <p id="bigTtsNote" style="display:none;margin-top:14px;font-size:13px;line-height:1.7;text-align:center;color:var(--muted)"></p>
   </div>
 </div>
 
@@ -811,7 +815,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
   <div class="sheet">
     <h3>interpretation 方案</h3>
     <p id="subTitle" style="font-size:23px;font-weight:900;text-align:center;margin:4px 0 6px">出國買通行證，長期用訂閱</p>
-    <p style="text-align:center;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.6;margin:0">先免費試用 2 天，全部功能、AI 精準翻譯不限次數。<br>分享給好友再免費多送 1 天（每人限一次，以本裝置記錄為準）。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。</p>
+    <p style="text-align:center;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.6;margin:0">先免費試用 2 天，全部功能、一般翻譯不限次數，AI 精準翻譯共 10 次。<br>分享給好友再免費多送 1 天（每人限一次，以本裝置記錄為準）。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。</p>
     <div class="sub-status" id="subStatus">免費試用中，全部功能都能用。</div>
 
     <div class="share-box" data-share-card>
@@ -827,7 +831,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
       <h4>🔑 已付費？輸入開通碼解鎖</h4>
       <p><b>開通碼怎麼來：</b>點下面任一方案到 Gumroad 付款，付費完成後 Gumroad 會<b>自動把開通碼寄到你付款用的 Email</b>（收據信裡也有），不用等人工寄送。把信裡的開通碼貼到這裡，就會自動解鎖你買的方案。</p>
       <p><b>開通碼格式：</b>4 組、每組 8 個英文字母或數字，用「-」連起來，共 32 碼，例如 <code>A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD</code>（這只是格式範例，不能使用）。貼上時大小寫、有沒有空白都沒關係，App 會自動整理。</p>
-      <p><b>怎麼驗證：</b>按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（通行證 7／14 天、月費 30 天、年費 365 天），<b>從輸入成功當下開始算</b>，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費試用也不受影響。</p>
+      <p><b>怎麼驗證：</b>按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），<b>從輸入成功當下開始算</b>，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費試用也不受影響。</p>
       <div class="activate-row">
         <input type="text" id="activateInput" placeholder="貼上 Email 收到的開通碼" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="開通碼">
         <button class="btn" id="activateBtn">驗證並解鎖</button>
@@ -836,69 +840,28 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
     </div>
 
     <div class="plan-section">
-      <h4>✈️ 旅遊通行證・一次買斷</h4>
-      <p class="plan-sub">出國那幾天全部功能解鎖：拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框，AI 精準翻譯不限次數。點按鈕到 Gumroad 付款，開通碼會自動寄到你的 Email，回來輸入解鎖。到期自動結束，不自動續訂、不用取消、不用怕忘記退訂。</p>
-      <div class="plan-grid">
-        <div class="plan-option pass">
-          <div class="po-name">7 天通行證</div>
-          <div class="po-price">NT$129</div>
-          <div class="po-note">一次買斷<br>平均每天約 NT$18<br>適合一週旅行</div>
-          <a class="btn coral" href="https://qazwsxedc5.gumroad.com/l/stdwks" target="_blank" rel="noopener">到 Gumroad 購買 7 天通行證</a>
-        </div>
-        <div class="plan-option pass">
-          <div class="plan-badge">玩久一點更划算</div>
-          <div class="po-name">14 天通行證</div>
-          <div class="po-price">NT$179</div>
-          <div class="po-note">一次買斷<br>平均每天約 NT$13<br>適合兩週旅行</div>
-          <a class="btn coral" href="https://qazwsxedc5.gumroad.com/l/qpyjrr" target="_blank" rel="noopener">到 Gumroad 購買 14 天通行證</a>
-        </div>
+      <h4>✈️ 10 天旅遊通行證</h4>
+      <p class="plan-sub">全部功能解鎖 10 天，一次買斷、不自動續訂。</p>
+      <div class="plan-option pass">
+        <div class="po-price">NT$99</div>
+        <a class="btn coral" href="https://qazwsxedc5.gumroad.com/l/mvhusy" target="_blank" rel="noopener">到 Gumroad 購買 10 天通行證</a>
       </div>
     </div>
-
-    <div class="plan-section">
-      <h4>📖 月費 vs 年費・每天學語言</h4>
-      <p class="plan-sub">每天都在用的人選訂閱：全部功能解鎖，AI 精準翻譯不限次數。點按鈕到 Gumroad 訂閱，開通碼會自動寄到你的 Email，回來輸入解鎖；隨時可以在 Gumroad 取消自動續訂。</p>
-      <div class="plan-grid">
-        <div class="plan-option">
-          <div class="po-name">月費訂閱</div>
-          <div class="po-price">NT$129<small>／月</small></div>
-          <div class="po-note">每月自動續訂<br>隨時可以取消<br>先用短期、彈性最高</div>
-          <a class="btn ghost" href="https://qazwsxedc5.gumroad.com/l/xcjslk" target="_blank" rel="noopener">到 Gumroad 訂閱月費 NT$129／月</a>
-        </div>
-        <div class="plan-option recommended">
-          <div class="plan-badge">推薦・最划算</div>
-          <div class="po-name">年費訂閱</div>
-          <div class="po-price">NT$790<small>／年</small></div>
-          <div class="po-note"><b>平均每月不到 NT$66</b><br>比月費付滿一年省 NT$758<br>用一年、省最多</div>
-          <a class="btn" href="https://qazwsxedc5.gumroad.com/l/aybopj" target="_blank" rel="noopener">到 Gumroad 訂閱年費 NT$790／年</a>
-        </div>
-      </div>
-      <div class="anchor-note">年費 NT$790，平均每月不到 NT$66，比月費付滿一年省 NT$758——<br>打算用超過半年，直接選年費最划算。</div>
-    </div>
-
-    <div class="compare" aria-label="試用 2 天、旅遊通行證、月費與年費功能比較">
-      <div class="crow"><span>功能</span><span>試用 2 天</span><span>通行證</span><span>月費</span><span>年費</span></div>
-      <div class="crow"><span>AI 精準翻譯</span><span class="yes">不限</span><span class="yes">不限</span><span class="yes">不限</span><span class="yes">不限</span></div>
-      <div class="crow"><span>基本翻譯</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span></div>
-      <div class="crow"><span>旅遊常用短句</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span></div>
-      <div class="crow"><span>拍菜單翻譯</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span></div>
-      <div class="crow"><span>日文大字訂單給店員看</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span></div>
-      <div class="crow"><span>雙向對話</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span></div>
-      <div class="crow"><span>影片字幕（貼 SRT）・單字卡</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span></div>
-      <div class="crow"><span>聊天翻譯框</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span></div>
-      <div class="crow"><span>分享給好友多送 1 天</span><span class="yes">可領</span><span class="yes">可領</span><span class="yes">可領</span><span class="yes">可領</span></div>
-      <div class="crow"><span>怎麼付</span><span>免費試用</span><span>一次買斷</span><span>每月付</span><span>每年付</span></div>
-      <div class="crow"><span>自動續訂</span><span class="no">—</span><span class="yes">不會</span><span>會・可取消</span><span>會・可取消</span></div>
-      <div class="crow"><span>適合誰</span><span>先試用 2 天</span><span>出國旅行</span><span>短期學習</span><span>長期學習</span></div>
+    <div class="buy-steps" id="buySteps" style="margin:16px 0 4px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fffbe8">
+      <h4 style="margin:0 0 10px;font-size:16px">如何購買 How to buy วิธีซื้อ</h4>
+      <ol style="margin:0;padding-left:20px;line-height:1.85;font-size:14.5px">
+        <li>點「到 Gumroad 購買 10 天通行證」，用美金結帳 NT$99（約 US$3），一次買斷、不自動續訂。<br>Tap “Buy 10-day pass on Gumroad” and pay NT$99 (about US$3) in USD. One-time payment, no auto-renewal.<br>กด “ซื้อพาส 10 วันบน Gumroad” ชำระเงิน NT$99 (ประมาณ US$3) ด้วยสกุลเงินดอลลาร์สหรัฐ จ่ายครั้งเดียว ไม่ต่ออายุอัตโนมัติ</li>
+        <li>付款完成後，Gumroad 會把開通碼寄到你付款用的 Email（收據信裡也有）。<br>After payment, Gumroad will email the activation code to the email you paid with. It is also in the receipt.<br>หลังชำระเงินแล้ว Gumroad จะส่งรหัสเปิดใช้งานไปยังอีเมลที่ใช้ชำระเงิน (รหัสอยู่ในใบเสร็จด้วยเช่นกัน)</li>
+        <li>回到這裡，把開通碼貼在「已付費？輸入開通碼解鎖」，按「驗證並解鎖」，10 天從輸入成功當下開始算。<br>Come back here, paste the code under “Already paid? Enter your activation code” and tap “Verify &amp; unlock”. Your 10 days start when verification succeeds.<br>กลับมาที่นี่ วางรหัสในช่อง “จ่ายแล้ว? กรอกรหัสเปิดใช้งาน” แล้วแตะ “ยืนยันและปลดล็อก” ระยะเวลา 10 วันจะเริ่มนับเมื่อยืนยันสำเร็จ</li>
+      </ol>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:13px">沒收到開通碼？先檢查垃圾信匣，或登入 Gumroad 在購買紀錄裡查看。<br>Didn’t get the code? Check your spam folder first, or find it in your Gumroad purchase history.<br>ไม่ได้รับรหัสใช่ไหม? โปรดตรวจสอบโฟลเดอร์จดหมายขยะก่อน หรือดูในประวัติการซื้อบน Gumroad</p>
     </div>
     <button class="btn ghost big-cta" id="cancelSubBtn" style="display:none">到 Gumroad 管理／取消自動續訂</button>
     <div class="sub-terms">
-      <p style="margin:0 0 8px"><b>免費試用 2 天：</b>第一次打開 App 就開始，試用期全部功能都能用、AI 精準翻譯不限次數。到期前會提醒你。</p>
-      <p style="margin:0 0 8px"><b>試用到期全鎖：</b>免費試用 2 天到期後，全部功能鎖定（翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用），沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。</p>
-      <p style="margin:0 0 8px"><b>旅遊通行證：</b>7 天 NT$129、14 天 NT$179，一次買斷。期間全部功能解鎖，到期自動結束，不會自動續訂、不用取消。</p>
-      <p style="margin:0 0 8px"><b>月費／年費：</b>月費 NT$129／月，年費 NT$790／年（平均每月不到 NT$66）。訂閱和取消都在 Gumroad 辦理：隨時可以在 Gumroad 取消自動續訂，取消後可以用到當期結束，之後全部功能鎖定、要再買方案才能啟動，不會再扣下一期。續訂成功後，再把同一組開通碼輸入一次，就會延長下一期。</p>
+      <p style="margin:0 0 8px"><b>免費試用 2 天：</b>第一次打開 App 就開始，試用期全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次。到期前會提醒你。</p>
+      <p style="margin:0 0 8px"><b>試用到期全鎖：</b>免費試用 2 天到期後，全部功能鎖定（翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用），沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。</p>
       <p style="margin:0 0 8px"><b>分享獎勵：</b>把 interpretation 分享給好友，透過系統分享選單分享成功就免費多送 1 天全功能，每人限領一次、以本裝置記錄為準，領過不能再領；只複製訊息不算分享成功、不入帳。試用期或旅遊通行證期間領取，1 天會接在目前期間結束後自動開始；訂閱期間領取，1 天會接在訂閱結束後；試用已到期領取直接開始 1 天。</p>
-      <p style="margin:0 0 8px"><b>付費與開通碼：</b>4 個方案都在 Gumroad 付款（Gumroad 以美金結帳：7 天 US$4、14 天 US$6、月費 US$4／月、年費 US$25／年，約等於上面台幣價格，實際金額以 Gumroad 結帳頁和匯率為準）。付費完成後，Gumroad 會自動把開通碼寄到你付款用的 Email，不用等人工發碼；回 App 在上面「輸入開通碼」貼上，App 向 Gumroad 官方驗證成功後自動解鎖對應方案，天數從輸入成功當下起算。同一組通行證開通碼在同一台裝置只能啟用一次；開通碼請自己保管，不要分享給別人。退款、爭議或訂閱已結束的開通碼，驗證時會被擋下、不能解鎖。</p>
+      <p style="margin:0 0 8px">10 天通行證 NT$99，在 Gumroad 以美金結帳（實際金額以結帳頁為準）。付款後開通碼會寄到你的 Email，回到這裡輸入即可解鎖。</p>
       <p style="margin:0"><b>沒收到開通碼：</b>先檢查付款 Email 的收件匣和垃圾信匣，找 Gumroad 寄的收據信；也可以登入 Gumroad 在你的購買紀錄裡查看。找到後回來貼上就能解鎖；試用期間在這之前照常能用，試用已到期就先買方案，拿到開通碼輸入後全部功能馬上再啟動。</p>
     </div>
     <div class="row" style="margin-top:18px;justify-content:center">
@@ -912,7 +875,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
     <h3>試用到期提醒</h3>
     <p id="remindTitle" style="font-size:22px;font-weight:900;text-align:center;margin:4px 0 10px">免費試用快到期了</p>
     <p id="remindText" style="text-align:center;line-height:1.7;font-weight:700;color:#5c4a08;margin:0"></p>
-    <button class="btn coral big-cta" id="remindSubBtn">看方案・通行證 NT$129 起</button>
+    <button class="btn coral big-cta" id="remindSubBtn">看方案・通行證 NT$99／10 天</button>
     <div class="row" style="margin-top:12px;justify-content:center">
       <button class="btn ghost" id="remindClose">繼續試用</button>
     </div>
@@ -1006,6 +969,15 @@ function chunks(text){
   }
   if(rest)parts.push(rest);return parts;
 }
+/* AI 翻譯中繼站網址（部署 worker.js 後貼在這裡；留空就用原本的翻譯） */
+var AI_URL="";
+function translateAI(text,from,to){
+  if(!AI_URL)return translateGoogle(text,from,to);
+  return fetchWithTimeout(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text,to:to})},15000)
+  .then(function(r){if(!r.ok)throw new Error("ai "+r.status);return r.json()})
+  .then(function(d){if(!d||!d.out)throw new Error("empty");return d.out})
+  .catch(function(){return translateGoogle(text,from,to)});
+}
 function translateGoogle(text,from,to){
   /* 來源語言用 auto：之前強制指定 sl 時，輸入文字跟選的語言對不上就會翻出亂碼
      （例如來源選泰文、輸入中文「你好，謝謝你」，Google 會回 "It's the same thing"），
@@ -1061,7 +1033,7 @@ function translateOne(text,from,to,mode){
   if(translateInflight[key])return translateInflight[key];
   var job=(mode==="basic"
     ?translateMyMemory(text,from,to).catch(function(){return translateGoogle(text,from,to)})
-    :translateGoogle(text,from,to).catch(function(){return translateMyMemory(text,from,to)}))
+    :translateAI(text,from,to).catch(function(){return translateMyMemory(text,from,to)}))
   .then(function(out){
     out=polishTranslation(out,to);
     delete translateInflight[key];
@@ -1072,11 +1044,19 @@ function translateOne(text,from,to,mode){
   translateInflight[key]=job;
   return job;
 }
-function translateText(text,from,to,mode){
+function translateText(text,from,to,mode,noCount){
   if(from===to)return Promise.resolve(text);
+  var m=mode||"precise";
+  /* 試用期間 AI 精準翻譯共 10 次（整個試用期間總計）：用完自動改走一般翻譯（不限次數），
+     不讓使用者卡住；付費通行證／訂閱 AI 不限次數，不計次。失敗不計次。 */
+  if(m==="precise"&&!aiPaidUnlimited()&&aiTrialLeft()<=0)m="basic";
+  var counted=m==="precise"&&!aiPaidUnlimited()&&!noCount;
   return mapLimit(chunks(text),3,function(part){
-    return translateOne(part,from,to,mode);
-  }).then(function(out){return out.join(" ")});
+    return translateOne(part,from,to,m);
+  }).then(function(out){
+    if(counted){aiUseOnce();if(aiTrialLeft()<=0)setTranslateMode("basic");renderAccess()}
+    return out.join(" ");
+  });
 }
 var NET_ERR="翻譯失敗：請確認網路連線後再試一次；若免費額度暫時用完，稍等一下再試（常用短句離線可用）。";
 
@@ -1099,25 +1079,95 @@ function _ttsPickVoice(tag){
   for(i=0;i<_ttsVoices.length;i++){v=_ttsVoices[i];vl=String(v.lang||"").toLowerCase();if(vl.indexOf(base)===0)return v}
   return null;
 }
+/* ---------- 線上語音備援（Google TTS，不用金鑰） ----------
+   有些裝置／瀏覽器根本沒有 speechSynthesis，或沒裝該語言的語音，
+   這時改走 Google 線上語音：用 <audio> 播，不用 CORS，只要有網路就能唸。
+   長文先切成 180 字內的段，逐段接著播。 */
+var _gttsAudio=null,_gttsGen=0;
+function stopGoogleTts(){
+  _gttsGen++;
+  try{if(_gttsAudio){_gttsAudio.onended=null;_gttsAudio.onerror=null;_gttsAudio.pause()}}catch(e){}
+}
+function _gttsChunks(text){
+  var out=[],buf="";
+  var parts=String(text).split(/([。！？!?；;、\n.,:])/g);
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];if(!p)continue;
+    if(buf&&((buf+p).length>180)){out.push(buf);buf=p}
+    else buf+=p;
+  }
+  if(buf)out.push(buf);
+  return out.filter(function(x){return x.trim()});
+}
+function speakViaGoogle(text,lang){
+  stopGoogleTts();
+  var gen=_gttsGen;
+  var chunks=_gttsChunks(text);
+  if(!chunks.length){toast("沒有可以朗讀的文字");return}
+  var tag=speechLang[lang]||lang;
+  var tl=tag.indexOf("zh")===0?"zh-TW":tag.split("-")[0];
+  var i=0;
+  function playNext(){
+    if(gen!==_gttsGen)return;
+    if(i>=chunks.length)return;
+    var q=chunks[i++];
+    var url="https://translate.google.com/translate_tts?ie=UTF-8&q="+encodeURIComponent(q)+"&tl="+tl+"&client=tw-ob&total=1&idx=0&textlen="+q.length;
+    var a=_gttsAudio||(_gttsAudio=new Audio());
+    a.onended=function(){if(gen===_gttsGen)playNext()};
+    a.onerror=function(){if(gen===_gttsGen)toast("線上語音播放失敗，請檢查網路後再試一次")};
+    a.src=url;
+    var pr=null;
+    try{pr=a.play()}catch(e){toast("線上語音播放失敗，請檢查網路後再試一次");return}
+    if(pr&&pr.catch)pr.catch(function(){if(gen===_gttsGen)toast("線上語音播放失敗，請檢查網路後再試一次")});
+  }
+  playNext();
+}
 function speak(text,lang){
+  text=String(text||"").trim();
   if(!text){toast("沒有可以朗讀的文字");return}
-  if(!("speechSynthesis" in window)){toast("這台裝置不支援朗讀");return}
+  stopGoogleTts();
+  /* 這台裝置沒有內建朗讀：不要直接放棄，改走線上語音。 */
+  if(!("speechSynthesis" in window)){speakViaGoogle(text,lang);return}
   var tag=speechLang[lang]||lang;
   function doSpeak(){
-    try{
-      if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
-    }catch(e){}
+    /* 只有正在唸才 cancel；沒在唸也 cancel 會把下一句一起吃掉，是按了沒聲音的常見原因。
+       cancel 後要等久一點再 speak，80ms 在 Android Chrome 上常常不夠。 */
+    var wasBusy=false;
+    try{wasBusy=speechSynthesis.speaking||speechSynthesis.pending;if(wasBusy)speechSynthesis.cancel()}catch(e){}
     var u=new SpeechSynthesisUtterance(text);
-    u.lang=tag;u.rate=.92;
+    u.lang=tag;u.rate=.92;u.volume=1;u.pitch=1;
     var v=_ttsPickVoice(tag);
-    if(v){try{u.voice=v}catch(e){}}
+    /* 找不到對應語言的聲音：不要硬塞別的聲音、也不要留空等它沒聲音，
+       直接改走線上語音。 */
+    if(!v){speakViaGoogle(text,lang);return}
+    try{u.voice=v}catch(e){}
+    var started=false,finished=false;
+    /* Chrome Android 長句會自己停住，唸的期間定期 resume 頂著。 */
+    var resumeTimer=setInterval(function(){
+      try{if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
+    },3000);
+    function stopResume(){try{clearInterval(resumeTimer)}catch(e){}}
+    u.onstart=function(){started=true};
+    u.onend=function(){finished=true;stopResume()};
     u.onerror=function(ev){
+      finished=true;stopResume();
       var code=ev&&ev.error?ev.error:"";
       if(code==="interrupted"||code==="canceled")return;
-      toast("朗讀失敗：這台裝置可能沒有安裝「"+(langName[lang]||lang)+"」的語音，請到系統設定檢查語音");
+      speakViaGoogle(text,lang);
     };
-    /* Android Chrome：cancel 後立刻 speak 有時會被吃掉，隔一拍再唸 */
-    setTimeout(function(){try{speechSynthesis.speak(u)}catch(e){toast("朗讀啟動失敗，請再試一次")}},80);
+    /* 完全沒聲音也不報錯是 Android Chrome 最常見的狀況：等 2.5 秒還沒開始就明講原因，
+       不要讓使用者對著沒反應的喇叭一直按。 */
+    setTimeout(function(){
+      if(!started&&!finished){
+        stopResume();
+        speakViaGoogle(text,lang);
+      }
+    },2500);
+    setTimeout(function(){
+      try{speechSynthesis.speak(u)}catch(e){stopResume();toast("朗讀啟動失敗，請再試一次");return}
+      /* Android Chrome 有時會把語音卡在暫停佇列：speak 後補一次 resume 把它頂出來。 */
+      setTimeout(function(){try{if(speechSynthesis.pending||speechSynthesis.speaking)speechSynthesis.resume()}catch(e){}},120);
+    },wasBusy?250:0);
   }
   _ttsLoadVoices();
   if(_ttsVoicesReady){doSpeak();return}
@@ -1225,6 +1275,7 @@ function setTranslateMode(mode){
 }
 $("preciseChip").addEventListener("click",function(){
   if(!isPremium()){openSubscription("translate");return}
+  if(!aiPaidUnlimited()&&aiTrialLeft()<=0){toast("試用期間 AI 精準翻譯 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數");return}
   setTranslateMode("precise");
 });
 $("basicChip").addEventListener("click",function(){
@@ -1257,6 +1308,10 @@ function doTranslate(){
   }
   var modeAtStart=translateMode;
   if(!isPremium()){openSubscription("translate");return}
+  if(modeAtStart==="precise"&&!aiPaidUnlimited()&&aiTrialLeft()<=0){
+    toast("試用期間 AI 精準翻譯 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數");
+    setTranslateMode("basic");modeAtStart="basic";
+  }
   translating=true;
   var btn=$("translateBtn");btn.disabled=true;btn.textContent="翻譯中…";showErr("translateErr","");
   translateText(text,src(),tgt(),modeAtStart).then(function(out){
@@ -1280,15 +1335,32 @@ $("favBtn").addEventListener("click",function(){
 
 /* ---------- 大字卡 ---------- */
 var bigLang="ja";
+function updateBigTtsNote(){
+  var n=$("bigTtsNote");if(!n)return;
+  if(!("speechSynthesis" in window)){
+    n.textContent="這台裝置沒有內建朗讀，改用線上語音朗讀（需要網路）。";
+    n.style.display="block";return;
+  }
+  _ttsLoadVoices();
+  if(!_ttsVoicesReady){n.style.display="none";return}
+  var tag=speechLang[bigLang]||bigLang;
+  if(_ttsPickVoice(tag)){n.style.display="none";return}
+  n.textContent="這台手機沒有安裝「"+(langName[bigLang]||bigLang)+"」語音，改用線上語音朗讀（需要網路）。";
+  n.style.display="block";
+}
 function showBig(text,lang,title){
   if(!text){toast("沒有文字可以顯示");return}
   $("bigText").textContent=text;$("bigTitle").textContent=title||"給對方看";
   bigLang=lang;$("bigModal").classList.add("open");
+  updateBigTtsNote();
+}
+if("speechSynthesis" in window){
+  try{speechSynthesis.addEventListener("voiceschanged",updateBigTtsNote)}catch(e){}
 }
 $("bigBtn").addEventListener("click",function(){showBig(lastResult,tgt(),langName[tgt()]+" ・ 給對方看")});
-$("bigClose").addEventListener("click",function(){$("bigModal").classList.remove("open")});
+$("bigClose").addEventListener("click",function(){stopGoogleTts();try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}$("bigModal").classList.remove("open")});
 $("bigSpeak").addEventListener("click",function(){speak($("bigText").textContent,bigLang)});
-$("bigModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+$("bigModal").addEventListener("click",function(e){if(e.target===this){stopGoogleTts();try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}this.classList.remove("open")}});
 
 /* ---------- 雙向對話 ---------- */
 $("flipToggle").addEventListener("click",function(){
@@ -1422,14 +1494,16 @@ function ocrSourceLang(){
 }
 $("ocrTranslateBtn").addEventListener("click",function(){
   if(!isPremium()){openSubscription("photo");return}
+  if(!aiPaidUnlimited()&&menuTrialLeft()<=0){toast("試用期間菜單翻譯 3 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
   var lines=$("ocrText").value.split("\n").map(function(s){return s.trim()}).filter(Boolean).slice(0,20);
   if(!lines.length){toast("沒有可翻譯的文字");return}
   var btn=this;btn.disabled=true;btn.textContent="翻譯中…";
   var from=ocrSourceLang(),ul=$("ocrLines");ul.innerHTML="";
   mapLimit(lines,3,function(line){
-    return translateText(line,from,"zh-TW").then(function(zh){return zh},
+    return translateText(line,from,"zh-TW",null,true).then(function(zh){return zh},
       function(){return null});
   }).then(function(results){
+    if(results.some(function(r){return r!=null})){menuUseOnce();renderAccess()}
     results.forEach(function(zh,i){
       var line=lines[i],li=document.createElement("li");
       if(zh==null){
@@ -1776,6 +1850,7 @@ $("subSample").addEventListener("click",function(){
 });
 $("subBtn").addEventListener("click",function(){
   if(!isPremium()){openSubscription("learn");return}
+  if(!aiPaidUnlimited()&&learnTrialLeft()<=0){toast("試用期間學語言翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
   var raw=$("subInput").value.trim();
   if(!raw){toast("先貼上 SRT 字幕文字，或選一個 .srt／.vtt 字幕檔");return}
   var btn=this;btn.disabled=true;btn.textContent="翻譯中…";showErr("subErr","");
@@ -1787,9 +1862,10 @@ $("subBtn").addEventListener("click",function(){
   });
   if(!jobs.length){showErr("subErr","找不到可翻譯的字幕行。");btn.disabled=false;btn.textContent="翻譯字幕";return}
   mapLimit(jobs,3,function(job){
-    return translateText(job.t,$("subLang").value,"zh-TW")
+    return translateText(job.t,$("subLang").value,"zh-TW",null,true)
       .then(function(r){out[job.i]=r},function(){out[job.i]=job.line});
   }).then(function(){
+    if(jobs.some(function(j){return out[j.i]!==j.line})){learnUseOnce();renderAccess()}
     var o=$("subOutput");o.value=out.join("\n");o.style.display="block";
     $("subCopy").style.display="";$("subDownload").style.display="";
     toast("字幕翻譯完成");
@@ -1806,13 +1882,15 @@ $("subDownload").addEventListener("click",function(){
 $("articleInput").addEventListener("input",function(){$("articleCount").textContent=this.value.length+" 字"});
 $("articleBtn").addEventListener("click",function(){
   if(!isPremium()){openSubscription("learn");return}
+  if(!aiPaidUnlimited()&&learnTrialLeft()<=0){toast("試用期間學語言翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
   var text=$("articleInput").value.trim();
   if(!text){toast("先貼上文章");return}
   var btn=this;btn.disabled=true;btn.textContent="翻譯中…";showErr("articleErr","");
   var paras=text.split(/\n\s*\n/).filter(Boolean);
   mapLimit(paras,3,function(para){
-    return translateText(para.replace(/\n/g," "),src(),tgt());
+    return translateText(para.replace(/\n/g," "),src(),tgt(),null,true);
   }).then(function(out){
+    learnUseOnce();renderAccess();
     var o=$("articleOutput");o.textContent=out.join("\n\n");o.style.display="block";
   }).catch(function(){showErr("articleErr",NET_ERR)})
   .then(function(){btn.disabled=false;btn.textContent="整段翻譯"});
@@ -1836,11 +1914,12 @@ var chatSending=false;
 function chatSend(){
   if(chatSending)return;
   if(!isPremium()){openSubscription("keyboard");return}
+  if(!aiPaidUnlimited()&&chatTrialLeft()<=0){toast("試用期間聊天翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
   var text=$("chatInput").value.trim();
   if(!text){toast("先打一句話");return}
   chatSending=true;$("chatSend").disabled=true;
   $("chatInput").value="";showErr("chatErr","");
-  translateText(text,src(),tgt()).then(function(r){addBubble(text,r,tgt())})
+  translateText(text,src(),tgt(),null,true).then(function(r){addBubble(text,r,tgt());chatUseOnce();renderAccess()})
     .catch(function(){showErr("chatErr",NET_ERR);$("chatInput").value=text})
     .then(function(){chatSending=false;$("chatSend").disabled=false});
 }
@@ -1880,7 +1959,6 @@ function renderPhrases(){
     b.addEventListener("click",function(){
       if(!isPremium()){openSubscription("chat");return}
       showBig(p[1][phraseLang],phraseLang,p[0]+" ・ "+langName[phraseLang]);
-      speak(p[1][phraseLang],phraseLang);
     });
     grid.appendChild(b);
   });
@@ -1900,6 +1978,43 @@ function passActive(){return passExpiry>Date.now()}
 function subActive(){return !!subPlan&&subExpiry>Date.now()}
 function trialActive(){return !!trialStart&&Date.now()<trialStart+TRIAL_MS}
 function bonusActive(){return bonusUntil>Date.now()}
+/* 試用期間 AI 精準翻譯共 10 次（整個 2 天試用期間總計，不是每天），次數存在本裝置；
+   付費通行證／訂閱 AI 不限次數，不計次。分享獎勵的 1 天是免費的，也用同一組試用次數。 */
+var TRIAL_AI_LIMIT=10;
+function aiPaidUnlimited(){return subActive()||passActive()}
+function aiTrialUsed(){var n=parseInt(storeGet("interpretation_trial_ai_used")||"0",10);return isNaN(n)||n<0?0:n}
+function aiTrialLeft(){return Math.max(0,TRIAL_AI_LIMIT-aiTrialUsed())}
+function aiUseOnce(){if(aiPaidUnlimited())return;storeSet("interpretation_trial_ai_used",String(aiTrialUsed()+1))}
+/* 菜單翻譯（拍照點餐）試用期間共 3 次：按一次「翻譯成中文」算 1 次，不管那張菜單有幾行；
+   另外計次，不吃 AI 精準翻譯的 10 次。購買通行證／訂閱不限次數。OCR 辨識在本機跑，不計次。 */
+var TRIAL_MENU_LIMIT=3;
+function menuTrialUsed(){var n=parseInt(storeGet("interpretation_trial_menu_used")||"0",10);return isNaN(n)||n<0?0:n}
+function menuTrialLeft(){return Math.max(0,TRIAL_MENU_LIMIT-menuTrialUsed())}
+function menuUseOnce(){if(aiPaidUnlimited())return;storeSet("interpretation_trial_menu_used",String(menuTrialUsed()+1))}
+function menuQuotaNote(){
+  if(!isPremium())return "";
+  if(aiPaidUnlimited())return "";
+  return "免費試用：菜單翻譯還剩 "+menuTrialLeft()+"／3 次";
+}
+/* 學語言與聊天短句試用期間各 15 次：學語言算字幕翻譯／文章翻譯按鈕各按一次（單字卡、常用短句是離線內容，不計次）；
+   聊天短句算聊天翻譯框送出一句。買通行證／訂閱不限次數。這些翻譯另外計次，不吃 AI 精準翻譯的 10 次。 */
+var TRIAL_LEARN_LIMIT=15,TRIAL_CHAT_LIMIT=15;
+function learnTrialUsed(){var n=parseInt(storeGet("interpretation_trial_learn_used")||"0",10);return isNaN(n)||n<0?0:n}
+function learnTrialLeft(){return Math.max(0,TRIAL_LEARN_LIMIT-learnTrialUsed())}
+function learnUseOnce(){if(aiPaidUnlimited())return;storeSet("interpretation_trial_learn_used",String(learnTrialUsed()+1))}
+function chatTrialUsed(){var n=parseInt(storeGet("interpretation_trial_chat_used")||"0",10);return isNaN(n)||n<0?0:n}
+function chatTrialLeft(){return Math.max(0,TRIAL_CHAT_LIMIT-chatTrialUsed())}
+function chatUseOnce(){if(aiPaidUnlimited())return;storeSet("interpretation_trial_chat_used",String(chatTrialUsed()+1))}
+function learnQuotaNote(){
+  if(!isPremium())return "";
+  if(aiPaidUnlimited())return "";
+  return "免費試用：學語言翻譯還剩 "+learnTrialLeft()+"／15 次";
+}
+function chatQuotaNote(){
+  if(!isPremium())return "";
+  if(aiPaidUnlimited())return "";
+  return "免費試用：聊天翻譯還剩 "+chatTrialLeft()+"／15 次";
+}
 function isPremium(){return subActive()||passActive()||trialActive()||bonusActive()}
 function premiumSource(){
   if(subActive()&&subPlan==="annual")return "年費訂閱中";
@@ -1926,7 +2041,7 @@ function renderShare(){
   }else if(bonusUntil>Date.now()&&(passActive()||trialActive())){
     detail="已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 "+fmtDateTime(bonusUntil)+" 結束，全部功能解鎖。每人限一次，不能再領。";
   }else if(bonusActive()){
-    detail="已領取・使用中：免費多送的 1 天到 "+fmtDateTime(bonusUntil)+" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，不能再領。";
+    detail="已領取・使用中：免費多送的 1 天到 "+fmtDateTime(bonusUntil)+" 結束，全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 "+aiTrialLeft()+"／10 次）。每人限一次，不能再領。";
   }else{
     detail="已領取：免費多送的 1 天已經用完。每人限一次，不能再領。";
   }
@@ -1943,15 +2058,25 @@ function renderShare(){
     b.textContent=claimed?"已領取・每人限一次":"分享給好友・領 1 天";
   });
 }
-/* 試用到期全鎖：沒有免費版每天 5 次，解鎖期間精準/基本翻譯都不限次數 */
+/* 試用到期全鎖：沒有免費版每天 5 次。試用期間一般翻譯不限次數、AI 精準翻譯共 10 次；
+   付費通行證／訂閱 AI 不限次數。 */
 function renderAccess(){
   var premium=isPremium();
   $("preciseChip").disabled=!premium;
   $("basicChip").disabled=!premium;
-  $("preciseChip").textContent=premium?"AI 精準翻譯（不限次數）":"AI 精準翻譯（已鎖定）";
-  $("accessNote").textContent=premium?
-    premiumSource()+"：AI 精準翻譯不限次數，全部功能都能用。":
-    "免費試用已結束，全部功能已鎖定。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動。";
+  $("preciseChip").textContent=!premium?"AI 精準翻譯（已鎖定）":
+    aiPaidUnlimited()?"AI 精準翻譯":
+    aiTrialLeft()>0?"AI 精準翻譯（還剩 "+aiTrialLeft()+"／10 次）":"AI 精準翻譯（10 次已用完）";
+  $("accessNote").textContent=!premium?
+    "免費試用已結束，全部功能已鎖定。買旅遊通行證，輸入開通碼就能再啟動。":
+    aiPaidUnlimited()?premiumSource()+"：全部功能都能用。":
+    premiumSource()+"：一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 "+aiTrialLeft()+" 次）。";
+  var mq=$("menuQuotaNote");
+  if(mq){mq.textContent=menuQuotaNote();mq.style.display=menuQuotaNote()?"":"none"}
+  var lq=$("learnQuotaNote");
+  if(lq){lq.textContent=learnQuotaNote();lq.style.display=learnQuotaNote()?"":"none"}
+  var cq=$("chatQuotaNote");
+  if(cq){cq.textContent=chatQuotaNote();cq.style.display=chatQuotaNote()?"":"none"}
 }
 function fmtDateTime(ts){
   var d=new Date(ts),hh=d.getHours(),mm=d.getMinutes();
@@ -1967,7 +2092,7 @@ function remainingText(ms){
 var FEATURE_NAMES={translate:"翻譯",talk:"雙向對話",photo:"拍照點餐（拍菜單＋日文訂單）",learn:"學語言（單字卡＋影片字幕貼 SRT）",keyboard:"聊天翻譯框",chat:"聊天短句（聊天翻譯框＋旅遊常用短句）"};
 function openSubscription(feature,focusCode){
   if(feature&&!isPremium()&&FEATURE_NAMES[feature]){
-    toast("「"+FEATURE_NAMES[feature]+"」需要解鎖：旅遊通行證 NT$129 起，或月費／年費訂閱；已付費就輸入 Email 收到的開通碼");
+    toast("「"+FEATURE_NAMES[feature]+"」需要解鎖：旅遊通行證 NT$99／10 天；已付費就輸入 Email 收到的開通碼");
   }
   renderEntitlement();
   $("subModal").classList.add("open");
@@ -1987,12 +2112,12 @@ function renderEntitlement(){
     var annual=subPlan==="annual";
     $("trialDaysNum").textContent=annual?"年費":"月費";$("trialDaysUnit").textContent="訂閱中";
     $("trialTitle").textContent=(annual?"年費":"月費")+"訂閱中，全部功能都能用";
-    $("trialDetail").textContent="拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖，AI 精準翻譯不限次數。"+
+    $("trialDetail").textContent="拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。"+
       (annual?"年費 NT$790／年，平均每月不到 NT$66。":"月費 NT$129／月。")+
       "本期到 "+fmtDateTime(subExpiry)+"，續訂成功後再輸入一次開通碼延長；取消自動續訂請到 Gumroad 辦理。";
     $("trialFill").style.width="100%";$("trialCta").textContent="管理方案";
     status.textContent="目前是"+(annual?"年費":"月費")+"訂閱中，本期到 "+fmtDateTime(subExpiry)+
-      "，全部功能解鎖、AI 精準翻譯不限次數。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。"+
+      "，全部功能解鎖。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。"+
       (shareBonusNote()?" "+shareBonusNote():"");
     if(shareBonusNote())$("trialDetail").textContent+=" "+shareBonusNote();
   }else if(passActive()){
@@ -2002,7 +2127,7 @@ function renderEntitlement(){
     $("trialDaysUnit").textContent="天通行證";
     $("trialTitle").textContent="旅遊通行證使用中，還剩 "+remainingText(prem);
     $("trialDetail").textContent=passDays+" 天通行證到 "+fmtDateTime(passExpiry)+
-      " 結束，全部功能解鎖、AI 精準翻譯不限次數。到期自動結束，不用取消、不用怕忘記退訂。";
+      " 結束，全部功能解鎖。到期自動結束，不用取消、不用怕忘記退訂。";
     $("trialFill").style.width=Math.max(2,Math.min(100,prem/(passDays*DAY_MS)*100))+"%";
     $("trialCta").textContent="管理方案";
     status.textContent="目前是 "+passDays+" 天旅遊通行證，到 "+fmtDateTime(passExpiry)+
@@ -2015,12 +2140,12 @@ function renderEntitlement(){
     $("trialDaysUnit").textContent="天試用";
     $("trialTitle").textContent=(warn?"免費試用快到期了，還剩 ":"免費試用中，還剩 ")+remainingText(rem);
     $("trialDetail").textContent="試用到 "+fmtDateTime(trialStart+TRIAL_MS)+
-      " 結束，全部功能都能用、AI 精準翻譯不限次數。"+
-      (warn?"到期後沒買方案，全部功能會鎖定，要買方案輸入開通碼才能再啟動；出國可以先看旅遊通行證 NT$129 起。":"");
+      " 結束，全部功能都能用、一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 "+aiTrialLeft()+" 次）。"+
+      (warn?"到期後沒買方案，全部功能會鎖定，要買方案輸入開通碼才能再啟動；出國可以先看旅遊通行證 NT$99／10 天。":"");
     $("trialFill").style.width=Math.max(2,Math.min(100,rem/TRIAL_MS*100))+"%";
-    $("trialCta").textContent="看方案・通行證 NT$129 起";
+    $("trialCta").textContent="看方案・通行證 NT$99／10 天";
     status.textContent=(warn?"提醒：免費試用剩不到 1 天，":"免費試用中，")+"還剩 "+remainingText(rem)+
-      "（到 "+fmtDateTime(trialStart+TRIAL_MS)+"）。全部功能都能用、AI 精準翻譯不限次數。"+
+      "（到 "+fmtDateTime(trialStart+TRIAL_MS)+"）。全部功能都能用、一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 "+aiTrialLeft()+" 次）。"+
       (shareBonusNote()?" "+shareBonusNote():"");
     if(shareBonusNote())$("trialDetail").textContent+=" "+shareBonusNote();
   }else if(bonusActive()){
@@ -2030,11 +2155,11 @@ function renderEntitlement(){
     $("trialDaysUnit").textContent="天獎勵";
     $("trialTitle").textContent="分享獎勵使用中，還剩 "+remainingText(brem);
     $("trialDetail").textContent="分享給好友免費多送的 1 天，到 "+fmtDateTime(bonusUntil)+
-      " 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，已經領過了。";
+      " 結束，全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 "+aiTrialLeft()+"／10 次）。每人限一次，已經領過了。";
     $("trialFill").style.width=Math.max(2,Math.min(100,brem/DAY_MS*100))+"%";
-    $("trialCta").textContent="看方案・通行證 NT$129 起";
+    $("trialCta").textContent="看方案・通行證 NT$99／10 天";
     status.textContent="目前是分享獎勵期間：免費多送的 1 天到 "+fmtDateTime(bonusUntil)+
-      " 結束，全部功能解鎖、AI 精準翻譯不限次數。";
+      " 結束，全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 "+aiTrialLeft()+"／10 次）。";
   }else{
     banner.classList.add("expired","warn");status.classList.add("warn");
     $("trialDaysNum").textContent="0";$("trialDaysUnit").textContent="天試用";
@@ -2043,10 +2168,10 @@ function renderEntitlement(){
     $("trialTitle").textContent=expiredTitle;
     $("trialDetail").textContent=(subPlan?"訂閱已到期，":
       passDays>0?"旅遊通行證已到期，":"2 天免費試用已到期，")+
-      "翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（7 天 NT$129、14 天 NT$179）或訂閱月費／年費，輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。";
+      "翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。";
     $("trialFill").style.width="0%";
-    $("trialCta").textContent="看方案・通行證 NT$129 起";
-    status.textContent=expiredTitle+"，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。";
+    $("trialCta").textContent="看方案・通行證 NT$99／10 天";
+    status.textContent=expiredTitle+"，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。";
   }
   $("cancelSubBtn").style.display=subActive()?"":"none";
   document.querySelectorAll("nav.tabs button[data-premium]").forEach(function(b){
@@ -2081,7 +2206,7 @@ function checkTrialReminder(force){
   if(!force&&Date.now()-last<12*60*60*1000)return;
   storeSet("interpretation_trial_reminded_at",String(Date.now()));
   $("remindText").textContent="還剩 "+remainingText(rem)+"，到 "+fmtDateTime(trialStart+TRIAL_MS)+
-    " 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 7 天 NT$129 或訂閱月費／年費，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。";
+    " 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 10 天 NT$99 ，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。";
   $("trialRemindModal").classList.add("open");
 }
 $("trialCta").addEventListener("click",function(){openSubscription()});
@@ -2204,12 +2329,13 @@ $("shareCopyBtn").addEventListener("click",function(){
    逐一對照 4 個方案；成功且未退款、訂閱未結束，才解鎖對應天數（輸入當下起算）。
    本機只存開通碼的雜湊指紋（不存完整開通碼），避免同一組通行證碼重複啟用延長。 */
 var GUMROAD_PLANS={
+  pass10:{label:"旅遊通行證 10 天",days:10,url:"https://qazwsxedc5.gumroad.com/l/mvhusy",productId:"VYUzDM_ZTdx9xndmP_fyDQ=="},
   pass7:{label:"旅遊通行證 7 天",days:7,url:"https://qazwsxedc5.gumroad.com/l/stdwks",productId:"K09gsMhmyojjVvUAv7S05Q=="},
   pass14:{label:"旅遊通行證 14 天",days:14,url:"https://qazwsxedc5.gumroad.com/l/qpyjrr",productId:"l_Y9-rVM3I-Znh7plggzng=="},
   monthly:{label:"月費會員",days:30,url:"https://qazwsxedc5.gumroad.com/l/xcjslk",productId:"RJfOFf08bniNAutCWzlzUQ=="},
   annual:{label:"年費會員",days:365,url:"https://qazwsxedc5.gumroad.com/l/aybopj",productId:"S9DQnd5IJYfVuFzs4cq5eg=="}
 };
-var GUMROAD_PLAN_ORDER=["pass7","pass14","monthly","annual"];
+var GUMROAD_PLAN_ORDER=["pass10","pass7","pass14","monthly","annual"];
 function normalizeActivateCode(raw){
   var compact=String(raw||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(compact.length!==32)return null;
@@ -2298,7 +2424,7 @@ function activateCode(){
     return codeFingerprint(code).then(function(fp){
       var list=usedCodes(),existing=null,i;
       for(i=0;i<list.length;i++){if(list[i].h===fp)existing=list[i]}
-      var isPass=found.planKey==="pass7"||found.planKey==="pass14";
+      var isPass=found.planKey==="pass10"||found.planKey==="pass7"||found.planKey==="pass14";
       if(existing&&isPass){
         activateMsg("這組開通碼已經在這台裝置啟用過（"+plan.label+"，到 "+fmtDateTime(existing.grantedUntil)+"），不能重複啟用延長。全部功能在期限內照常解鎖。",true);
         renderEntitlement();
@@ -2366,7 +2492,7 @@ $("activateInput").addEventListener("keydown",function(e){if(e.key==="Enter")act
   bonusPending=storeGet("interpretation_share_bonus_pending")==="1";
   renderEntitlement();prevPremium=isPremium();
   if(firstOpen&&!subActive()&&!passActive()){
-    setTimeout(function(){toast("免費試用 2 天已開始，全部功能都能用、精準翻譯不限次數")},600);
+    setTimeout(function(){toast("免費試用 2 天已開始，全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次")},600);
   }else{
     setTimeout(function(){checkTrialReminder(false)},800);
   }
@@ -2440,7 +2566,7 @@ var EXACT_EN={
 "免費試用中，全部功能都能用":"Free trial active — all features unlocked",
 "免費試用中，全部功能都能用。":"Free trial active — all features unlocked.",
 "拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。":"Menu photos, Japanese orders, two-way talk, video subtitles (paste SRT), flashcards, and chat translation are all unlocked.",
-"看方案・通行證 NT$129 起":"See plans · Pass from NT$129",
+"看方案・通行證 NT$99／10 天":"See plans · Pass NT$99 / 10 days",
 "已付費？輸入開通碼":"Already paid? Enter activation code",
 "interpretation 黃色小鴨圖示":"interpretation yellow duck icon",
 "分享給好友，免費多送 1 天":"Share with a friend, get 1 extra day free",
@@ -2453,12 +2579,16 @@ var EXACT_EN={
 "打字、貼上，或按麥克風用講的。長文會自動分段翻譯。":"Type, paste, or tap the microphone to speak. Long text is translated in sections automatically.",
 "翻譯模式":"Translation mode",
 "AI 精準翻譯":"AI precise translation",
-"AI 精準翻譯（不限次數）":"AI precise translation (unlimited)",
+"AI 精準翻譯":"AI precise translation",
 "AI 精準翻譯（今日已用完）":"AI precise translation (used up today)",
+"試用期間菜單翻譯 3 次已用完，買旅遊通行證 NT$99／10 天不限次數":"Your 3 menu translations in the trial are used up. Get a travel pass NT$99 / 10 days for unlimited menu translation",
+"試用期間學語言翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數":"Your 15 learn translations in the trial are used up. Get a travel pass NT$99 / 10 days for unlimited use",
+"試用期間聊天翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數":"Your 15 chat translations in the trial are used up. Get a travel pass NT$99 / 10 days for unlimited use",
+"試用期間 AI 精準翻譯 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數":"Your 10 AI precise translations in the trial are used up — switched to basic translation (unlimited). Get a travel pass NT$99 / 10 days for unlimited AI precise translation",
 "基本翻譯（免費不限）":"Basic translation (free, unlimited)",
-"免費試用 2 天期間，AI 精準翻譯不限次數。":"During your 2-day free trial, AI precise translation is unlimited.",
+"免費試用 2 天期間，一般翻譯不限次數，AI 精準翻譯共 10 次。":"During your 2-day free trial, basic translation is unlimited and AI precise translation is limited to 10 uses in total.",
 "今日 AI 精準翻譯已用完（5／5 次）":"Today's AI precise translations are used up (5/5)",
-"精準翻譯今天先鎖定，明天自動重置。基本翻譯和旅遊常用短句照常能用；出國想不限次數，買旅遊通行證 NT$129 起，一次買斷、到期自動結束。":"Precise translation is locked for today and resets tomorrow. Basic translation and travel phrases still work. For unlimited use abroad, get a travel pass from NT$129 — one-time payment, ends automatically.",
+"精準翻譯今天先鎖定，明天自動重置。基本翻譯和旅遊常用短句照常能用；出國想不限次數，買旅遊通行證 NT$99／10 天，一次買斷、到期自動結束。":"Precise translation is locked for today and resets tomorrow. Basic translation and travel phrases still work. For unlimited use abroad, get a travel pass NT$99 / 10 days — one-time payment, ends automatically.",
 "看旅遊通行證":"See travel passes","改用基本翻譯":"Use basic translation",
 "例如：請問這班電車會到新宿嗎？":"e.g. Does this train go to Shinjuku?",
 "語音輸入":"Voice input","清除":"Clear","翻譯":"Translate","譯文":"Translation",
@@ -2556,7 +2686,7 @@ var EXACT_EN={
 "漫畫頁面用「拍照」分頁辨識；網頁或文章把文字貼到這裡，整段翻譯並保留分段。":"Use the Photo tab to recognize manga pages; paste web or article text here to translate it in full, keeping paragraph breaks.",
 "把網頁文章或漫畫對白貼進來…":"Paste a web article or manga dialogue…","整段翻譯":"Translate full text",
 "聊天翻譯框已鎖定":"Chat translator locked",
-"免費試用已結束。買旅遊通行證（NT$129 起）或訂閱月費／年費就能繼續用聊天翻譯框；下面的旅遊常用短句免費版照常能用。":"Your free trial has ended. Get a travel pass (from NT$129) or subscribe monthly/yearly to keep using the chat translator; the travel phrases below still work on the free plan.",
+"免費試用已結束。買旅遊通行證（NT$99／10 天）就能繼續用聊天翻譯框；下面的旅遊常用短句免費版照常能用。":"Your free trial has ended. Get a travel pass (NT$99 / 10 days) to keep using the chat translator; the travel phrases below still work on the free plan.",
 "聊天翻譯框 💬":"Chat translator 💬","聊天翻譯框":"Chat translator",
 "在 App 裡打中文、按送出，馬上變成對方語言，再按「複製」貼到 LINE／訊息就能用。":"Type in the app and send — it instantly becomes the other person's language. Tap “Copy” and paste it into LINE or Messages.",
 "在 App 裡打中文、按送出，馬上變成對方語言，再按「複製」貼到 LINE／訊息就能用。語言在最上方選：":"Type in the app and send — it instantly becomes the other person's language. Tap “Copy” and paste it into LINE or Messages. Choose the language at the top: ",
@@ -2577,7 +2707,7 @@ var EXACT_EN={
 "裝好後常用短句和單字卡離線也能用；即時翻譯需要網路。":"Once installed, travel phrases and flashcards work offline; live translation needs internet.",
 "知道了":"Got it",
 "interpretation 方案":"interpretation plans","出國買通行證，長期用訂閱":"Pass for trips, subscription for the long run",
-"先免費試用 2 天，全部功能、AI 精準翻譯不限次數。":"Start with a 2-day free trial: all features, unlimited AI precise translation.",
+"先免費試用 2 天，全部功能、一般翻譯不限次數，AI 精準翻譯共 10 次。":"Start with a 2-day free trial: all features, unlimited basic translation, and 10 AI precise translations in total.",
 "分享給好友再免費多送 1 天（每人限一次，以本裝置記錄為準）。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。":"Share with a friend for 1 extra day free (one per person, based on this device's record). Payment is completed on Gumroad; after paying, Gumroad automatically emails your activation code — enter it below to unlock, no waiting for manual delivery.",
 "🔑 已付費？輸入開通碼解鎖":"🔑 Already paid? Enter your activation code",
 "開通碼怎麼來：":"Where your code comes from: ",
@@ -2588,28 +2718,28 @@ var EXACT_EN={
 "4 組、每組 8 個英文字母或數字，用「-」連起來，共 32 碼，例如":"4 groups of 8 letters or numbers, joined by “-” (32 characters total), e.g. ",
 "（這只是格式範例，不能使用）。貼上時大小寫、有沒有空白都沒關係，App 會自動整理。":" (format example only — it won't work). Upper/lowercase and spaces don't matter when pasting; the app tidies it up automatically.",
 "怎麼驗證：":"How verification works: ",
-"按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（通行證 7／14 天、月費 30 天、年費 365 天），":"After you tap “Verify & unlock”, the app sends the code to Gumroad for official verification — checking which plan it belongs to, that it hasn't been refunded, and that the subscription hasn't ended. Only a successful check unlocks the matching period (pass 7/14 days, monthly 30 days, annual 365 days), ",
+"按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），":"After you tap “Verify & unlock”, the app sends the code to Gumroad for official verification — checking which plan it belongs to, that it hasn't been refunded, and that the subscription hasn't ended. Only a successful check unlocks the matching period (10-day pass; older plans keep their original duration), ",
 "從輸入成功當下開始算":"starting from the moment you enter it successfully",
 "，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費試用也不受影響。":", so enter it before departure or whenever you need it. Failed verification doesn't use up anything, and your free trial is unaffected.",
 "貼上 Email 收到的開通碼":"Paste your activation code","開通碼":"Activation code",
 "驗證並解鎖":"Verify & unlock","向 Gumroad 驗證中…":"Verifying with Gumroad…",
 "✈️ 旅遊通行證・一次買斷":"✈️ Travel pass · One-time payment",
 "出國那幾天全部功能解鎖：拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框，AI 精準翻譯不限次數。點按鈕到 Gumroad 付款，開通碼會自動寄到你的 Email，回來輸入解鎖。到期自動結束，不自動續訂、不用取消、不用怕忘記退訂。":"All features unlocked for your trip: menu photos, Japanese orders, two-way talk, video subtitles (paste SRT), flashcards, and chat translation, with unlimited AI precise translation. Tap a button to pay on Gumroad; your activation code is emailed automatically — come back and enter it to unlock. It ends automatically when it expires: no auto-renewal, nothing to cancel, no forgotten subscriptions.",
-"7 天通行證":"7-day pass","一次買斷":"One-time payment","平均每天約 NT$18":"About NT$18/day",
-"適合一週旅行":"Great for a one-week trip","到 Gumroad 購買 7 天通行證":"Buy 7-day pass on Gumroad",
-"玩久一點更划算":"Better value for longer trips","14 天通行證":"14-day pass","平均每天約 NT$13":"About NT$13/day",
-"適合兩週旅行":"Great for a two-week trip","到 Gumroad 購買 14 天通行證":"Buy 14-day pass on Gumroad",
-"📖 月費 vs 年費・每天學語言":"📖 Monthly vs annual · Learn every day",
-"每天都在用的人選訂閱：全部功能解鎖，AI 精準翻譯不限次數。點按鈕到 Gumroad 訂閱，開通碼會自動寄到你的 Email，回來輸入解鎖；隨時可以在 Gumroad 取消自動續訂。":"For everyday users, choose a subscription: all features unlocked with unlimited AI precise translation. Tap a button to subscribe on Gumroad; your activation code is emailed automatically — come back and enter it to unlock. Cancel auto-renewal anytime on Gumroad.",
-"月費訂閱":"Monthly plan","／月":"/month","每月自動續訂":"Renews monthly","隨時可以取消":"Cancel anytime",
-"先用短期、彈性最高":"Short-term, most flexible","到 Gumroad 訂閱月費 NT$129／月":"Subscribe monthly on Gumroad — NT$129/month",
-"推薦・最划算":"Recommended · Best value","年費訂閱":"Annual plan","／年":"/year",
-"平均每月不到 NT$66":"Under NT$66/month on average","比月費付滿一年省 NT$758":"Save NT$758 vs a year of monthly",
-"用一年、省最多":"One year, biggest saving","到 Gumroad 訂閱年費 NT$790／年":"Subscribe annually on Gumroad — NT$790/year",
-"年費 NT$790，平均每月不到 NT$66，比月費付滿一年省 NT$758——":"Annual NT$790 is under NT$66/month on average — NT$758 less than paying monthly for a year.",
-"打算用超過半年，直接選年費最划算。":"Planning to use it for over six months? Annual is the best deal.",
-"免費版、旅遊通行證、月費與年費功能比較":"Comparison of Free, Travel Pass, Monthly, and Annual",
-"功能":"Feature","免費版":"Free","通行證":"Pass","月費":"Monthly","年費":"Annual",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"月費":"Monthly","年費":"Annual",
 "每天 5 次":"5/day","不限":"Unlimited","基本翻譯":"Basic translation",
 "日文大字訂單給店員看":"Large Japanese order for staff","影片字幕（貼 SRT）・單字卡":"Video subtitles (paste SRT) · Flashcards",
 "分享給好友多送 1 天":"Share for 1 extra day","可領":"Available","怎麼付":"Payment","免費":"Free",
@@ -2617,17 +2747,21 @@ var EXACT_EN={
 "適合誰":"Best for","先試試看":"Trying it out","出國旅行":"Trips abroad","短期學習":"Short-term learning","長期學習":"Long-term learning",
 "到 Gumroad 管理／取消自動續訂":"Manage / cancel auto-renewal on Gumroad",
 "免費試用 2 天：":"2-day free trial: ",
-"第一次打開 App 就開始，試用期全部功能都能用、AI 精準翻譯不限次數。到期前會提醒你。":"It starts the first time you open the app. During the trial all features work with unlimited AI precise translation, and you'll be reminded before it ends.",
+"第一次打開 App 就開始，試用期全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次。到期前會提醒你。":"It starts the first time you open the app. During the trial all features work, basic translation is unlimited, and AI precise translation is limited to 10 uses in total. You'll be reminded before it ends.",
 "每日免費額度：":"Daily free allowance: ",
 "試用結束後回到免費版，每天有 5 次 AI 精準翻譯；用完當天精準翻譯先鎖定，只剩基本翻譯和旅遊常用短句，隔天自動重置。":"After the trial you return to Free with 5 AI precise translations a day. Once used up, precise translation locks for the day, leaving basic translation and travel phrases; it resets the next day.",
 "旅遊通行證：":"Travel pass: ",
-"7 天 NT$129、14 天 NT$179，一次買斷。期間全部功能解鎖，到期自動結束，不會自動續訂、不用取消。":"7 days NT$129, 14 days NT$179, one-time payment. All features unlocked during the pass; it ends automatically with no auto-renewal and nothing to cancel.",
-"月費／年費：":"Monthly / annual: ",
-"月費 NT$129／月，年費 NT$790／年（平均每月不到 NT$66）。訂閱和取消都在 Gumroad 辦理：隨時可以在 Gumroad 取消自動續訂，取消後可以用到當期結束，之後全部功能鎖定、要再買方案才能啟動，不會再扣下一期。續訂成功後，再把同一組開通碼輸入一次，就會延長下一期。":"Monthly NT$129/month, annual NT$790/year (under NT$66/month on average). Subscribing and canceling are handled on Gumroad: cancel auto-renewal there anytime, keep using it until the current period ends, then all features lock until you buy a plan again, with no further charges. After a successful renewal, enter the same activation code again to extend the next period.",
+"✈️ 10 天旅遊通行證":"✈️ 10-day travel pass",
+"全部功能解鎖 10 天，一次買斷、不自動續訂。":"All features for 10 days. One-time payment, no auto-renewal.",
+"到 Gumroad 購買 10 天通行證":"Buy 10-day pass on Gumroad",
+"10 天通行證 NT$99，在 Gumroad 以美金結帳（實際金額以結帳頁為準）。付款後開通碼會寄到你的 Email，回到這裡輸入即可解鎖。":"10-day pass NT$99, charged in USD on Gumroad (see checkout for the exact amount). Your code arrives by email; enter it here to unlock.",
+
+
+
 "分享獎勵：":"Share bonus: ",
 "把 interpretation 分享給好友，透過系統分享選單分享成功就免費多送 1 天全功能，每人限領一次、以本裝置記錄為準，領過不能再領；只複製訊息不算分享成功、不入帳。試用期或旅遊通行證期間領取，1 天會接在目前期間結束後自動開始；訂閱期間領取，1 天會接在訂閱結束後；試用已到期領取直接開始 1 天。":"Share interpretation with a friend through the system share sheet to get 1 extra day of all features free, one per person based on this device's record; copying the message alone doesn't count and adds no bonus. Claimed during a trial or travel pass, the day starts automatically after your current period; claimed during a subscription, it follows the subscription; if your trial has already ended it starts right away.",
 "付費與開通碼：":"Payment & activation codes: ",
-"4 個方案都在 Gumroad 付款（Gumroad 以美金結帳：7 天 US$4、14 天 US$6、月費 US$4／月、年費 US$25／年，約等於上面台幣價格，實際金額以 Gumroad 結帳頁和匯率為準）。付費完成後，Gumroad 會自動把開通碼寄到你付款用的 Email，不用等人工發碼；回 App 在上面「輸入開通碼」貼上，App 向 Gumroad 官方驗證成功後自動解鎖對應方案，天數從輸入成功當下起算。同一組通行證開通碼在同一台裝置只能啟用一次；開通碼請自己保管，不要分享給別人。退款、爭議或訂閱已結束的開通碼，驗證時會被擋下、不能解鎖。":"All 4 plans are paid on Gumroad (charged in USD: 7 days US$4, 14 days US$6, monthly US$4/month, annual US$25/year — roughly the NT$ prices above; the actual amount follows Gumroad's checkout page and exchange rate). After payment, Gumroad automatically emails your activation code — no manual delivery. Paste it under “Enter activation code” above; once Gumroad verifies it, the matching plan unlocks, counted from the moment you enter it. A pass code can be activated only once on the same device; keep your code private. Codes that are refunded, disputed, or whose subscription has ended are blocked at verification.",
+
 "沒收到開通碼：":"Didn't get your code? ",
 "先檢查付款 Email 的收件匣和垃圾信匣，找 Gumroad 寄的收據信；也可以登入 Gumroad 在你的購買紀錄裡查看。找到後回來貼上就能解鎖；試用期間在這之前照常能用，試用已到期就先買方案，拿到開通碼輸入後全部功能馬上再啟動。":"Check your payment email inbox and spam folder for Gumroad's receipt, or sign in to Gumroad and look in your purchase history. Paste the code here to unlock; your trial keeps working meanwhile, and if it has already ended, buy a plan first and enter the code to reactivate everything right away.",
 "試用到期提醒":"Trial expiry reminder","免費試用快到期了":"Your free trial is ending soon","繼續試用":"Continue trial",
@@ -2644,7 +2778,7 @@ var EXACT_EN={
 "今日 AI 精準翻譯已用完，明天重置；或買旅遊通行證不限次數":"Today's AI precise translations are used up and reset tomorrow — or get a travel pass for unlimited use",
 "已切換基本翻譯，免費不限次數":"Switched to basic translation — free and unlimited",
 "先輸入要翻譯的文字":"Enter text to translate first",
-"今日 AI 精準翻譯 5 次已用完，今天先鎖定、明天自動重置。可以改用基本翻譯（免費不限），或買旅遊通行證 NT$129 起不限次數。":"Today's 5 AI precise translations are used up; precise translation is locked for today and resets tomorrow. Use basic translation (free, unlimited), or get a travel pass from NT$129 for unlimited use.",
+"今日 AI 精準翻譯 5 次已用完，今天先鎖定、明天自動重置。可以改用基本翻譯（免費不限），或買旅遊通行證 NT$99／10 天不限次數。":"Today's 5 AI precise translations are used up; precise translation is locked for today and resets tomorrow. Use basic translation (free, unlimited), or get a travel pass NT$99 / 10 days for unlimited use.",
 "翻譯中…":"Translating…","今日 AI 精準翻譯 5 次已用完，已切換基本翻譯，明天重置":"Today's 5 AI precise translations are used up — switched to basic translation; resets tomorrow",
 "先翻譯一句再收藏":"Translate something first, then save it","已收藏":"Saved",
 "沒有文字可以顯示":"No text to show","先輸入或說一句話":"Type or say something first",
@@ -2666,8 +2800,8 @@ var EXACT_EN={
 "找不到可翻譯的字幕行。":"No translatable subtitle lines found.","字幕翻譯完成":"Subtitles translated",
 "先貼上文章":"Paste an article first","先打一句話":"Type a message first",
 "管理方案":"Manage plan","免費版・今日 AI 精準翻譯已用完":"Free plan · Today's AI precise translations are used up",
-"每天 5 次 AI 精準翻譯，用完今天就鎖精準翻譯，基本翻譯和旅遊常用短句照常，明天重置。出國想全部解鎖：旅遊通行證 7 天 NT$129、14 天 NT$179，一次買斷。":"5 AI precise translations a day; once used up, precise translation locks for today while basic translation and travel phrases keep working, resetting tomorrow. To unlock everything abroad: 7-day travel pass NT$129, 14-day NT$179, one-time payment.",
-"精準翻譯今天先鎖定，明天自動重置；基本翻譯和旅遊常用短句照常能用。出國想不限次數：旅遊通行證 7 天 NT$129、14 天 NT$179，一次買斷、到期自動結束。":"Precise translation is locked for today and resets tomorrow; basic translation and travel phrases still work. For unlimited use abroad: 7-day travel pass NT$129, 14-day NT$179, one-time payment, ends automatically.",
+"每天 5 次 AI 精準翻譯，用完今天就鎖精準翻譯，基本翻譯和旅遊常用短句照常，明天重置。出國想全部解鎖：旅遊通行證 10 天 NT$99，一次買斷。":"5 AI precise translations a day; once used up, precise translation locks for today while basic translation and travel phrases keep working, resetting tomorrow. To unlock everything abroad: 10-day travel pass NT$99, one-time payment.",
+"精準翻譯今天先鎖定，明天自動重置；基本翻譯和旅遊常用短句照常能用。出國想不限次數：旅遊通行證 10 天 NT$99，一次買斷、到期自動結束。":"Precise translation is locked for today and resets tomorrow; basic translation and travel phrases still work. For unlimited use abroad: 10-day travel pass NT$99, one-time payment, ends automatically.",
 "免費版：今日 AI 精準翻譯已用完，明天自動重置。基本翻譯和旅遊常用短句照常能用。":"Free plan: today's AI precise translations are used up and reset tomorrow. Basic translation and travel phrases still work.",
 "分享獎勵已領取：免費多送的 1 天會在訂閱結束後自動接續使用。":"Share bonus claimed: your free extra day will start automatically after your subscription ends.",
 "分享獎勵已領取並用完（每人限一次，不能再領）。":"Share bonus claimed and used up (one per person — can't claim again).",
@@ -2686,53 +2820,53 @@ var EXACT_EN={
 "這組開通碼驗證不通過：可能貼錯碼、不是 interpretation 的開通碼，或已經退款。請對照 Gumroad 寄到你付款 Email 的收據信再貼一次；還沒收到信先看垃圾信匣。免費試用不受影響。":"This code didn't pass verification: it may be mistyped, not an interpretation code, or already refunded. Check the receipt Gumroad sent to your payment email and paste it again; if the email hasn't arrived, check your spam folder. Your free trial is unaffected.",
 "這組開通碼對應的購買已經退款或有爭議，不能解鎖。如果你沒有退款，請用付款 Email 聯絡賣家確認。":"The purchase for this code has been refunded or disputed, so it can't unlock. If you didn't refund it, contact the seller from your payment email.",
 "驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費試用照常能用。":"Something went wrong during verification, and your code hasn't been used. Check your connection and try again; your free trial keeps working.",
-"免費試用 2 天已開始，全部功能都能用、精準翻譯不限次數":"Your 2-day free trial has started — all features unlocked, unlimited precise translation",
+"免費試用 2 天已開始，全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次":"Your 2-day free trial has started — all features unlocked, basic translation is unlimited, and AI precise translation is limited to 10 uses in total",
 "解鎖期間已結束，已回到免費版：每天 5 次 AI 精準翻譯":"Your unlocked period has ended — back to Free: 5 AI precise translations a day",
 "安裝完成，去主畫面打開它吧":"Installed — open it from your home screen",
 "免費試用已結束，全部功能已鎖定":"Your free trial has ended — all features are locked",
-"2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"Your 2-day free trial has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get a travel pass or subscribe monthly/yearly, then enter your activation code to reactivate everything.",
+"2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"Your 2-day free trial has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate everything.",
 "方案狀態、輸入開通碼和分享獎勵都在頁面最下面，往下滑就看得到。":"Plan status, activation code entry, and the share bonus are at the very bottom of this page — scroll down to see them.",
-"2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（7 天 NT$129、14 天 NT$179）或訂閱月費／年費，輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"Your 2-day free trial has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get a travel pass (7 days NT$129, 14 days NT$179) or subscribe monthly/yearly, then enter your activation code to reactivate. Already paid? Tap \u201cAlready paid? Enter activation code\u201d.",
-"免費試用已結束，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"Your free trial has ended and all features are locked — there is no free plan with 5 uses a day. Get a travel pass or subscribe monthly/yearly, then enter your activation code to reactivate everything.",
-"免費試用已結束，全部功能已鎖定。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動。":"Your free trial has ended and all features are locked. Get a travel pass or subscribe monthly/yearly, then enter your activation code to reactivate.",
+"2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"Your 2-day free trial has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate. Already paid? Tap “Already paid? Enter activation code”.",
+"免費試用已結束，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"Your free trial has ended and all features are locked — there is no free plan with 5 uses a day. Get a travel pass, then enter your activation code to reactivate everything.",
+"免費試用已結束，全部功能已鎖定。買旅遊通行證，輸入開通碼就能再啟動。":"Your free trial has ended and all features are locked. Get a travel pass, then enter your activation code to reactivate.",
 "AI 精準翻譯（已鎖定）":"AI precise translation (locked)",
-"免費試用已結束，全部功能已鎖定。買旅遊通行證（NT$129 起）或訂閱月費／年費，輸入開通碼就能再啟動；下面的旅遊常用短句也一併鎖定，解鎖後就能用。":"Your free trial has ended and all features are locked. Get a travel pass (from NT$129) or subscribe monthly/yearly, then enter your activation code to reactivate. The travel phrases below are locked too and will work again once unlocked.",
+"免費試用已結束，全部功能已鎖定。買旅遊通行證（NT$99／10 天），輸入開通碼就能再啟動；下面的旅遊常用短句也一併鎖定，解鎖後就能用。":"Your free trial has ended and all features are locked. Get a travel pass (NT$99 / 10 days), then enter your activation code to reactivate. The travel phrases below are locked too and will work again once unlocked.",
 "試用 2 天":"2-day trial",
 "先試用 2 天":"Try free for 2 days",
 "免費試用":"Free trial",
-"試用 2 天、旅遊通行證、月費與年費功能比較":"Comparison of 2-day trial, Travel Pass, Monthly, and Annual",
+
 "試用到期全鎖：":"Full lock after trial: ",
-"免費試用 2 天到期後，全部功能鎖定（翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用），沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"When your 2-day free trial expires, all features lock (translation, two-way talk, photo ordering, learning, and chat phrases all stop working) — there is no free plan with 5 uses a day. Get a travel pass or subscribe monthly/yearly, then enter your activation code to reactivate everything.",
+"免費試用 2 天到期後，全部功能鎖定（翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用），沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"When your 2-day free trial expires, all features lock (translation, two-way talk, photo ordering, learning, and chat phrases all stop working) — there is no free plan with 5 uses a day. Get a travel pass, then enter your activation code to reactivate everything.",
 "解鎖期間已結束，全部功能已鎖定。買方案並輸入開通碼就能再啟動":"Your unlocked period has ended and all features are locked. Buy a plan and enter your activation code to reactivate",
 "旅遊通行證已到期，全部功能已鎖定":"Your travel pass has expired — all features are locked",
 "訂閱已到期，全部功能已鎖定":"Your subscription has expired — all features are locked",
-"旅遊通行證已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（7 天 NT$129、14 天 NT$179）或訂閱月費／年費，輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"Your travel pass has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get a travel pass (7 days NT$129, 14 days NT$179) or subscribe monthly/yearly, then enter your activation code to reactivate. Already paid? Tap \u201cAlready paid? Enter activation code\u201d.",
-"訂閱已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（7 天 NT$129、14 天 NT$179）或訂閱月費／年費，輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"Your subscription has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get a travel pass (7 days NT$129, 14 days NT$179) or subscribe monthly/yearly, then enter your activation code to reactivate. Already paid? Tap \u201cAlready paid? Enter activation code\u201d.",
-"旅遊通行證已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"Your travel pass has expired and all features are locked — there is no free plan with 5 uses a day. Get a travel pass or subscribe monthly/yearly, then enter your activation code to reactivate everything.",
-"訂閱已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"Your subscription has expired and all features are locked — there is no free plan with 5 uses a day. Get a travel pass or subscribe monthly/yearly, then enter your activation code to reactivate everything."
+"旅遊通行證已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"Your travel pass has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate. Already paid? Tap “Already paid? Enter activation code”.",
+"訂閱已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"Your subscription has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate. Already paid? Tap “Already paid? Enter activation code”.",
+"旅遊通行證已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"Your travel pass has expired and all features are locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate everything.",
+"訂閱已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"Your subscription has expired and all features are locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate everything."
 };
 var PHRASES_EN=[
 ["拍照點餐（拍菜單＋日文訂單）","Photo & order (menu photos + Japanese order)"],
 ["學語言（單字卡＋影片字幕貼 SRT）","Learn (flashcards + paste-SRT subtitles)"],
-["拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖，AI 精準翻譯不限次數。","Menu photos, Japanese orders, two-way talk, video subtitles (paste SRT), flashcards, and chat translation are all unlocked, with unlimited AI precise translation."],
+["拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。","Menu photos, Japanese orders, two-way talk, video subtitles (paste SRT), flashcards, and chat translation are all unlocked."],
 ["年費 NT$790／年，平均每月不到 NT$66。"," Annual NT$790/year, under NT$66/month on average."],
 ["月費 NT$129／月。"," Monthly NT$129/month."],
 ["目前是年費訂閱中，本期到","Annual plan active, current period until"],
 ["目前是月費訂閱中，本期到","Monthly plan active, current period until"],
-["，全部功能解鎖、AI 精準翻譯不限次數。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。",". All features unlocked, unlimited AI precise translation. After renewal, enter your activation code again to extend the next period; manage or cancel auto-renewal on Gumroad."],
+["，全部功能解鎖。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。",". All features unlocked. After renewal, enter your activation code again to extend the next period; manage or cancel auto-renewal on Gumroad."],
 ["，續訂成功後再輸入一次開通碼延長；取消自動續訂請到 Gumroad 辦理。",". After renewal, enter your activation code again to extend; manage or cancel auto-renewal on Gumroad."],
 ["本期到"," Current period until"],
 ["年費訂閱中","Annual plan active"],["月費訂閱中","Monthly plan active"],
 ["，全部功能都能用",", all features unlocked"],
 ["天旅遊通行證使用中","-day travel pass active"],
 ["天通行證到","-day pass until"],
-[" 結束，全部功能解鎖、AI 精準翻譯不限次數。到期自動結束，不用取消、不用怕忘記退訂。",". All features unlocked, unlimited AI precise translation. Ends automatically — nothing to cancel, no forgotten renewal."],
+[" 結束，全部功能解鎖。到期自動結束，不用取消、不用怕忘記退訂。",". All features unlocked. Ends automatically — nothing to cancel, no forgotten renewal."],
 ["目前是 ","You have a "],
 [" 天旅遊通行證，到 ","-day travel pass until "],
 [" 結束。到期自動結束，不自動續訂、不用取消。",". It ends automatically, with no auto-renewal and nothing to cancel."],
 ["試用到 ","Trial until "],
 [" 結束，全部功能都能用、AI 精準翻譯不限次數。",". All features unlocked, unlimited AI precise translation."],
-["到期後沒買方案就回到免費版（每天 5 次精準翻譯），出國可以先看旅遊通行證 NT$129 起。"," After it ends without a plan you return to Free (5 precise translations/day). Traveling abroad? See travel passes from NT$129."],
+["到期後沒買方案就回到免費版（每天 5 次精準翻譯），出國可以先看旅遊通行證 NT$99／10 天。"," After it ends without a plan you return to Free (5 precise translations/day). Traveling abroad? See travel passes NT$99 / 10 days."],
 ["提醒：免費試用剩不到 1 天，","Reminder: your free trial ends in less than 1 day — time remaining: "],
 ["免費試用中，","Free trial active, "],
 ["（到 "," (until "],
@@ -2741,7 +2875,7 @@ var PHRASES_EN=[
 [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，已經領過了。",". All features unlocked, unlimited AI precise translation. One per person — already claimed."],
 ["目前是分享獎勵期間：免費多送的 1 天到 ","Share bonus active: your free extra day runs until "],
 [" 結束，全部功能解鎖、AI 精準翻譯不限次數。",". All features unlocked, unlimited AI precise translation."],
-["：AI 精準翻譯不限次數，全部功能都能用。",": unlimited AI precise translation, all features unlocked."],
+["：全部功能都能用。",": all features unlocked."],
 ["免費試用中","Free trial active"],["分享獎勵使用中","Share bonus active"],
 ["分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ","Share bonus claimed: your free extra day starts automatically when the current period ends, until "],
 ["分享獎勵使用中：免費多送的 1 天到 ","Share bonus active: your free extra day runs until "],
@@ -2749,10 +2883,10 @@ var PHRASES_EN=[
 [" 結束，全部功能解鎖。每人限一次，不能再領。",". All features unlocked. One per person — can't claim again."],
 ["已領取・使用中：免費多送的 1 天到 ","Claimed · active: your free extra day runs until "],
 [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，不能再領。",". All features unlocked, unlimited AI precise translation. One per person — can't claim again."],
-[" 結束。到期後沒買方案就回到免費版：每天 5 次 AI 精準翻譯，基本翻譯和常用短句照常；拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框會鎖起來。出國可以買旅遊通行證 7 天 NT$129，一次買斷、到期自動結束。",". After it ends without a plan you return to Free: 5 AI precise translations a day, with basic translation and travel phrases still available; menu photos, Japanese orders, two-way talk, video subtitles (paste SRT), flashcards, and chat translation will lock. For trips abroad, get the 7-day travel pass for NT$129 — one-time payment, ends automatically."],
+[" 結束。到期後沒買方案就回到免費版：每天 5 次 AI 精準翻譯，基本翻譯和常用短句照常；拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框會鎖起來。出國可以買旅遊通行證 10 天 NT$99，一次買斷、到期自動結束。",". After it ends without a plan you return to Free: 5 AI precise translations a day, with basic translation and travel phrases still available; menu photos, Japanese orders, two-way talk, video subtitles (paste SRT), flashcards, and chat translation will lock. For trips abroad, get the 10-day travel pass for NT$99 — one-time payment, ends automatically."],
 ["取消自動續訂請到 Gumroad 辦理（用付款 Email 登入，在購買紀錄／會員管理裡取消）。在 App 裡按取消不會停止 Gumroad 扣款。取消後可以用到本期結束（","Cancel auto-renewal on Gumroad (sign in with your payment email and cancel under Purchases / Membership). Canceling in the app won't stop Gumroad charges. After canceling, you can use it until the current period ends ("],
 ["），之後回到免費版。","), then you return to Free."],
-["」需要解鎖：旅遊通行證 NT$129 起，或月費／年費訂閱；已付費就輸入 Email 收到的開通碼","” needs unlocking: travel pass from NT$129, or a monthly/annual subscription. Already paid? Enter the activation code from your email."],
+["」需要解鎖：旅遊通行證 NT$99／10 天；已付費就輸入 Email 收到的開通碼","” needs unlocking: travel pass NT$99 / 10 days. Already paid? Enter the activation code from your email."],
 ["我在用 interpretation（旅遊我翻譯）🐥","I'm using interpretation (travel translator) 🐥"],
 ["出國拍菜單直接翻中文、做日文大字訂單給店員看，還能雙向對話、學單字。","Abroad, snap a menu to translate it, make a large-text Japanese order for staff, talk two-way, and learn words."],
 ["免費試用 2 天，分享給你一起用！","2-day free trial — sharing it with you!"],
@@ -2794,8 +2928,8 @@ var PHRASES_EN=[
 ["分享給好友免費多送的 1 天，到 ","Your free extra day for sharing, until "],
 ["提醒：免費試用剩不到 1 天，還剩 ","Reminder: your free trial ends in less than 1 day — time remaining: "],
 [" 天通行證到 ","-day pass until "],
-["到期後沒買方案，全部功能會鎖定，要買方案輸入開通碼才能再啟動；出國可以先看旅遊通行證 NT$129 起。"," After it ends without a plan, all features lock — buy a plan and enter your activation code to reactivate. Traveling abroad? See travel passes from NT$129."],
-[" 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 7 天 NT$129 或訂閱月費／年費，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。",". After it ends without a plan, all features lock: translation, two-way talk, photo ordering, learning, and chat phrases all stop working, with no free plan of 5 uses a day. Get the 7-day travel pass for NT$129 or subscribe monthly/yearly, then enter your activation code to reactivate. Haven't claimed the share bonus yet? Share successfully for 1 extra day free."],
+["到期後沒買方案，全部功能會鎖定，要買方案輸入開通碼才能再啟動；出國可以先看旅遊通行證 NT$99／10 天。"," After it ends without a plan, all features lock — buy a plan and enter your activation code to reactivate. Traveling abroad? See travel passes NT$99 / 10 days."],
+[" 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 10 天 NT$99 ，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。",". After it ends without a plan, all features lock: translation, two-way talk, photo ordering, learning, and chat phrases all stop working, with no free plan of 5 uses a day. Get the 10-day travel pass for NT$99, then enter your activation code to reactivate. Haven't claimed the share bonus yet? Share successfully for 1 extra day free."],
 ["），之後全部功能會鎖定，要再買方案才能啟動。","), then all features lock until you buy a plan again."],
 ["，之後全部功能會鎖定。）",", then all features lock.)"],
 ["聊天短句（聊天翻譯框＋旅遊常用短句）","Chat phrases (chat translator + travel phrases)"]
@@ -2818,7 +2952,7 @@ var EXACT_TH={
 "免費試用中，全部功能都能用":"กำลังทดลองใช้ฟรี ใช้ได้ทุกฟีเจอร์",
 "免費試用中，全部功能都能用。":"กำลังทดลองใช้ฟรี ใช้ได้ทุกฟีเจอร์",
 "拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。":"ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ และกล่องแปลแชท ปลดล็อกทั้งหมด",
-"看方案・通行證 NT$129 起":"ดูแพ็กเกจ · พาสเริ่มต้น NT$129",
+"看方案・通行證 NT$99／10 天":"ดูแพ็กเกจ · พาสNT$99 / 10 วัน",
 "已付費？輸入開通碼":"จ่ายแล้ว? กรอกรหัสเปิดใช้งาน",
 "interpretation 黃色小鴨圖示":"ไอคอนเป็ดเหลือง interpretation",
 "分享給好友，免費多送 1 天":"แชร์ให้เพื่อน รับฟรีเพิ่ม 1 วัน",
@@ -2832,12 +2966,16 @@ var EXACT_TH={
 "打字、貼上，或按麥克風用講的。長文會自動分段翻譯。":"พิมพ์ วาง หรือแตะไมโครโฟนเพื่อพูด ข้อความยาวจะแบ่งแปลให้อัตโนมัติ",
 "翻譯模式":"โหมดการแปล",
 "AI 精準翻譯":"แปลแม่นยำด้วย AI",
-"AI 精準翻譯（不限次數）":"แปลแม่นยำด้วย AI (ไม่จำกัดครั้ง)",
+"AI 精準翻譯":"แปลแม่นยำด้วย AI",
 "AI 精準翻譯（今日已用完）":"แปลแม่นยำด้วย AI (วันนี้ใช้ครบแล้ว)",
+"試用期間菜單翻譯 3 次已用完，買旅遊通行證 NT$99／10 天不限次數":"แปลเมนูช่วงทดลองใช้ครบ 3 ครั้งแล้ว ซื้อพาสท่องเที่ยว NT$99 / 10 วัน แปลเมนูไม่จำกัดครั้ง",
+"試用期間學語言翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數":"แปลสำหรับการเรียนช่วงทดลองใช้ครบ 15 ครั้งแล้ว ซื้อพาสท่องเที่ยว NT$99 / 10 วัน ใช้ได้ไม่จำกัดครั้ง",
+"試用期間聊天翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數":"แปลแชทช่วงทดลองใช้ครบ 15 ครั้งแล้ว ซื้อพาสท่องเที่ยว NT$99 / 10 วัน ใช้ได้ไม่จำกัดครั้ง",
+"試用期間 AI 精準翻譯 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數":"ใช้การแปลแม่นยำด้วย AI ช่วงทดลองใช้ครบ 10 ครั้งแล้ว สลับเป็นการแปลพื้นฐาน (ไม่จำกัดครั้ง) ซื้อพาสท่องเที่ยว NT$99 / 10 วัน แปลแม่นยำด้วย AI ไม่จำกัดครั้ง",
 "基本翻譯（免費不限）":"แปลพื้นฐาน (ฟรี ไม่จำกัด)",
-"免費試用 2 天期間，AI 精準翻譯不限次數。":"ระหว่างทดลองใช้ฟรี 2 วัน แปลแม่นยำด้วย AI ได้ไม่จำกัดครั้ง",
+"免費試用 2 天期間，一般翻譯不限次數，AI 精準翻譯共 10 次。":"ระหว่างทดลองใช้ฟรี 2 วัน การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI รวม 10 ครั้ง",
 "今日 AI 精準翻譯已用完（5／5 次）":"วันนี้ใช้การแปลแม่นยำด้วย AI ครบแล้ว (5/5 ครั้ง)",
-"精準翻譯今天先鎖定，明天自動重置。基本翻譯和旅遊常用短句照常能用；出國想不限次數，買旅遊通行證 NT$129 起，一次買斷、到期自動結束。":"การแปลแม่นยำล็อกไว้วันนี้ก่อน จะรีเซ็ตอัตโนมัติพรุ่งนี้ การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยยังใช้ได้ตามปกติ ถ้าอยากใช้ไม่จำกัดตอนไปต่างประเทศ ซื้อพาสท่องเที่ยวเริ่มต้น NT$129 จ่ายครั้งเดียว หมดอายุแล้วจบอัตโนมัติ",
+"精準翻譯今天先鎖定，明天自動重置。基本翻譯和旅遊常用短句照常能用；出國想不限次數，買旅遊通行證 NT$99／10 天，一次買斷、到期自動結束。":"การแปลแม่นยำล็อกไว้วันนี้ก่อน จะรีเซ็ตอัตโนมัติพรุ่งนี้ การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยยังใช้ได้ตามปกติ ถ้าอยากใช้ไม่จำกัดตอนไปต่างประเทศ ซื้อพาสท่องเที่ยวNT$99 / 10 วัน จ่ายครั้งเดียว หมดอายุแล้วจบอัตโนมัติ",
 "看旅遊通行證":"ดูพาสท่องเที่ยว",
 "改用基本翻譯":"ใช้การแปลพื้นฐานแทน",
 "例如：請問這班電車會到新宿嗎？":"เช่น รถไฟขบวนนี้ไปชินจูกุไหม?",
@@ -3045,7 +3183,7 @@ var EXACT_TH={
 "把網頁文章或漫畫對白貼進來…":"วางบทความเว็บหรือบทพูดมังงะที่นี่…",
 "整段翻譯":"แปลทั้งบทความ",
 "聊天翻譯框已鎖定":"กล่องแปลแชทถูกล็อก",
-"免費試用已結束。買旅遊通行證（NT$129 起）或訂閱月費／年費就能繼續用聊天翻譯框；下面的旅遊常用短句免費版照常能用。":"ทดลองใช้ฟรีสิ้นสุดแล้ว ซื้อพาสท่องเที่ยว (เริ่มต้น NT$129) หรือสมัครรายเดือน/รายปีเพื่อใช้กล่องแปลแชทต่อ ส่วนประโยคท่องเที่ยวที่ใช้บ่อยด้านล่าง เวอร์ชันฟรียังใช้ได้ตามปกติ",
+"免費試用已結束。買旅遊通行證（NT$99／10 天）就能繼續用聊天翻譯框；下面的旅遊常用短句免費版照常能用。":"ทดลองใช้ฟรีสิ้นสุดแล้ว ซื้อพาสท่องเที่ยว (NT$99 / 10 วัน) เพื่อใช้กล่องแปลแชทต่อ ส่วนประโยคท่องเที่ยวที่ใช้บ่อยด้านล่าง เวอร์ชันฟรียังใช้ได้ตามปกติ",
 "聊天翻譯框 💬":"กล่องแปลแชท 💬",
 "聊天翻譯框":"กล่องแปลแชท",
 "在 App 裡打中文、按送出，馬上變成對方語言，再按「複製」貼到 LINE／訊息就能用。":"พิมพ์ในแอปแล้วกดส่ง จะกลายเป็นภาษาของอีกฝ่ายทันที แล้วแตะ “คัดลอก” ไปวางใน LINE/ข้อความได้เลย",
@@ -3082,7 +3220,7 @@ var EXACT_TH={
 "知道了":"เข้าใจแล้ว",
 "interpretation 方案":"แพ็กเกจ interpretation",
 "出國買通行證，長期用訂閱":"ไปต่างประเทศซื้อพาส ใช้ยาวสมัครสมาชิก",
-"先免費試用 2 天，全部功能、AI 精準翻譯不限次數。":"ทดลองใช้ฟรีก่อน 2 วัน ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง",
+"先免費試用 2 天，全部功能、一般翻譯不限次數，AI 精準翻譯共 10 次。":"ทดลองใช้ฟรีก่อน 2 วัน ทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI รวม 10 ครั้ง",
 "分享給好友再免費多送 1 天（每人限一次，以本裝置記錄為準）。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。":"แชร์ให้เพื่อนรับฟรีเพิ่มอีก 1 วัน (คนละครั้ง ยึดตามบันทึกในเครื่องนี้) ชำระเงินที่ Gumroad จ่ายเสร็จ Gumroad จะส่งรหัสเปิดใช้งานไปที่อีเมลของคุณอัตโนมัติ กลับมากรอกด้านล่างก็ปลดล็อก ไม่ต้องรอคนส่งรหัส",
 "🔑 已付費？輸入開通碼解鎖":"🔑 จ่ายแล้ว? กรอกรหัสเปิดใช้งานเพื่อปลดล็อก",
 "開通碼怎麼來：":"รหัสเปิดใช้งานมาจากไหน: ",
@@ -3093,7 +3231,7 @@ var EXACT_TH={
 "4 組、每組 8 個英文字母或數字，用「-」連起來，共 32 碼，例如":"4 กลุ่ม กลุ่มละ 8 ตัวอักษรภาษาอังกฤษหรือตัวเลข เชื่อมด้วย “-” รวม 32 ตัว เช่น",
 "（這只是格式範例，不能使用）。貼上時大小寫、有沒有空白都沒關係，App 會自動整理。":"(นี่เป็นเพียงตัวอย่างรูปแบบ ใช้ไม่ได้) ตอนวาง ตัวพิมพ์เล็ก/ใหญ่หรือมีช่องว่างหรือไม่ ไม่สำคัญ แอปจะจัดให้อัตโนมัติ",
 "怎麼驗證：":"วิธีตรวจสอบ: ",
-"按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（通行證 7／14 天、月費 30 天、年費 365 天），":"หลังแตะ “ตรวจสอบและปลดล็อก” แอปจะส่งรหัสไปให้ Gumroad ตรวจสอบอย่างเป็นทางการ ยืนยันว่าเป็นแพ็กเกจไหน ยังไม่คืนเงิน และสมาชิกยังไม่สิ้นสุด ตรวจสอบสำเร็จจึงปลดล็อกตามจำนวนวัน (พาส 7/14 วัน รายเดือน 30 วัน รายปี 365 วัน)",
+"按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），":"หลังแตะ “ตรวจสอบและปลดล็อก” แอปจะส่งรหัสไปให้ Gumroad ตรวจสอบอย่างเป็นทางการ ยืนยันว่าเป็นแพ็กเกจไหน ยังไม่คืนเงิน และสมาชิกยังไม่สิ้นสุด ตรวจสอบสำเร็จจึงปลดล็อกตามจำนวนวัน (พาส 10 วัน แพ็กเกจเก่ายังนับวันเดิม)",
 "從輸入成功當下開始算":"นับจากตอนกรอกสำเร็จทันที",
 "，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費試用也不受影響。":"ดังนั้นกรอกก่อนออกเดินทางหรือเมื่อต้องการก็พอ ตรวจสอบไม่ผ่านจะไม่หักจำนวนครั้งใด ๆ ทดลองใช้ฟรีไม่ได้รับผลกระทบ",
 "貼上 Email 收到的開通碼":"วางรหัสเปิดใช้งานที่ได้รับทางอีเมล",
@@ -3102,37 +3240,37 @@ var EXACT_TH={
 "向 Gumroad 驗證中…":"กำลังตรวจสอบกับ Gumroad…",
 "✈️ 旅遊通行證・一次買斷":"✈️ พาสท่องเที่ยว · จ่ายครั้งเดียวจบ",
 "出國那幾天全部功能解鎖：拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框，AI 精準翻譯不限次數。點按鈕到 Gumroad 付款，開通碼會自動寄到你的 Email，回來輸入解鎖。到期自動結束，不自動續訂、不用取消、不用怕忘記退訂。":"ช่วงไปต่างประเทศปลดล็อกทุกฟีเจอร์: ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ กล่องแปลแชท แปลแม่นยำด้วย AI ไม่จำกัดครั้ง แตะปุ่มเพื่อจ่ายที่ Gumroad รหัสเปิดใช้งานจะส่งไปที่อีเมลของคุณอัตโนมัติ กลับมากรอกเพื่อปลดล็อก หมดอายุแล้วจบอัตโนมัติ ไม่ต่ออายุอัตโนมัติ ไม่ต้องยกเลิก ไม่ต้องกลัวลืมยกเลิกสมาชิก",
-"7 天通行證":"พาส 7 วัน",
-"一次買斷":"จ่ายครั้งเดียวจบ",
-"平均每天約 NT$18":"เฉลี่ยวันละประมาณ NT$18",
-"適合一週旅行":"เหมาะกับทริปหนึ่งสัปดาห์",
-"到 Gumroad 購買 7 天通行證":"ซื้อพาส 7 วันที่ Gumroad",
-"玩久一點更划算":"เที่ยวนานกว่าคุ้มกว่า",
-"14 天通行證":"พาส 14 วัน",
-"平均每天約 NT$13":"เฉลี่ยวันละประมาณ NT$13",
-"適合兩週旅行":"เหมาะกับทริปสองสัปดาห์",
-"到 Gumroad 購買 14 天通行證":"ซื้อพาส 14 วันที่ Gumroad",
-"📖 月費 vs 年費・每天學語言":"📖 รายเดือน vs รายปี · เรียนภาษาทุกวัน",
-"每天都在用的人選訂閱：全部功能解鎖，AI 精準翻譯不限次數。點按鈕到 Gumroad 訂閱，開通碼會自動寄到你的 Email，回來輸入解鎖；隨時可以在 Gumroad 取消自動續訂。":"คนที่ใช้ทุกวันเลือกสมัครสมาชิก: ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง แตะปุ่มเพื่อสมัครที่ Gumroad รหัสเปิดใช้งานจะส่งไปที่อีเมลของคุณอัตโนมัติ กลับมากรอกเพื่อปลดล็อก ยกเลิกการต่ออายุอัตโนมัติที่ Gumroad ได้ทุกเมื่อ",
-"月費訂閱":"สมาชิกรายเดือน",
-"／月":"/เดือน",
-"每月自動續訂":"ต่ออายุอัตโนมัติทุกเดือน",
-"隨時可以取消":"ยกเลิกได้ทุกเมื่อ",
-"先用短期、彈性最高":"ใช้ระยะสั้นก่อน ยืดหยุ่นที่สุด",
-"到 Gumroad 訂閱月費 NT$129／月":"สมัครรายเดือนที่ Gumroad NT$129/เดือน",
-"推薦・最划算":"แนะนำ · คุ้มที่สุด",
-"年費訂閱":"สมาชิกรายปี",
-"／年":"/ปี",
-"平均每月不到 NT$66":"เฉลี่ยเดือนละไม่ถึง NT$66",
-"比月費付滿一年省 NT$758":"ประหยัดกว่า NT$758 เมื่อเทียบกับจ่ายรายเดือนครบปี",
-"用一年、省最多":"ใช้หนึ่งปี ประหยัดที่สุด",
-"到 Gumroad 訂閱年費 NT$790／年":"สมัครรายปีที่ Gumroad NT$790/ปี",
-"年費 NT$790，平均每月不到 NT$66，比月費付滿一年省 NT$758——":"รายปี NT$790 เฉลี่ยเดือนละไม่ถึง NT$66 ประหยัดกว่า NT$758 เมื่อเทียบกับจ่ายรายเดือนครบปี——",
-"打算用超過半年，直接選年費最划算。":"ถ้าตั้งใจใช้เกินครึ่งปี เลือกรายปีคุ้มที่สุดเลย",
-"免費版、旅遊通行證、月費與年費功能比較":"เปรียบเทียบฟีเจอร์เวอร์ชันฟรี พาสท่องเที่ยว รายเดือน และรายปี",
-"功能":"ฟีเจอร์",
-"免費版":"เวอร์ชันฟรี",
-"通行證":"พาส",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 "月費":"รายเดือน",
 "年費":"รายปี",
 "每天 5 次":"วันละ 5 ครั้ง",
@@ -3156,17 +3294,21 @@ var EXACT_TH={
 "長期學習":"เรียนระยะยาว",
 "到 Gumroad 管理／取消自動續訂":"จัดการ/ยกเลิกการต่ออายุอัตโนมัติที่ Gumroad",
 "免費試用 2 天：":"ทดลองใช้ฟรี 2 วัน: ",
-"第一次打開 App 就開始，試用期全部功能都能用、AI 精準翻譯不限次數。到期前會提醒你。":"เริ่มตั้งแต่เปิดแอปครั้งแรก ช่วงทดลองใช้ใช้ได้ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง จะเตือนก่อนหมดอายุ",
+"第一次打開 App 就開始，試用期全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次。到期前會提醒你。":"เริ่มตั้งแต่เปิดแอปครั้งแรก ช่วงทดลองใช้ใช้ได้ทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI รวม 10 ครั้ง จะเตือนก่อนหมดอายุ",
 "每日免費額度：":"โควตาฟรีรายวัน: ",
 "試用結束後回到免費版，每天有 5 次 AI 精準翻譯；用完當天精準翻譯先鎖定，只剩基本翻譯和旅遊常用短句，隔天自動重置。":"ทดลองใช้จบแล้วกลับไปเวอร์ชันฟรี ทุกวันแปลแม่นยำด้วย AI ได้ 5 ครั้ง ใช้ครบแล้ววันนั้นการแปลแม่นยำจะล็อกก่อน เหลือการแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อย วันถัดไปรีเซ็ตอัตโนมัติ",
 "旅遊通行證：":"พาสท่องเที่ยว: ",
-"7 天 NT$129、14 天 NT$179，一次買斷。期間全部功能解鎖，到期自動結束，不會自動續訂、不用取消。":"7 วัน NT$129, 14 วัน NT$179 จ่ายครั้งเดียวจบ ช่วงพาสปลดล็อกทุกฟีเจอร์ หมดอายุจบอัตโนมัติ ไม่ต่ออายุอัตโนมัติ ไม่ต้องยกเลิก",
-"月費／年費：":"รายเดือน/รายปี: ",
-"月費 NT$129／月，年費 NT$790／年（平均每月不到 NT$66）。訂閱和取消都在 Gumroad 辦理：隨時可以在 Gumroad 取消自動續訂，取消後可以用到當期結束，之後全部功能鎖定、要再買方案才能啟動，不會再扣下一期。續訂成功後，再把同一組開通碼輸入一次，就會延長下一期。":"รายเดือน NT$129/เดือน รายปี NT$790/ปี (เฉลี่ยเดือนละไม่ถึง NT$66) สมัครและยกเลิกที่ Gumroad ทั้งหมด: ยกเลิกการต่ออายุอัตโนมัติที่ Gumroad ได้ทุกเมื่อ ยกเลิกแล้วยังใช้ได้ถึงสิ้นรอบปัจจุบัน จากนั้นทุกฟีเจอร์จะถูกล็อก ต้องซื้อแพ็กเกจอีกครั้งจึงจะเปิดใช้ได้ จะไม่หักรอบถัดไปอีก ต่ออายุสำเร็จแล้ว กรอกรหัสเปิดใช้งานเดิมอีกครั้ง จะต่อรอบถัดไปให้",
+"✈️ 10 天旅遊通行證":"✈️ พาสท่องเที่ยว 10 วัน",
+"全部功能解鎖 10 天，一次買斷、不自動續訂。":"ปลดล็อกทุกฟีเจอร์ 10 วัน จ่ายครั้งเดียว ไม่ต่ออายุอัตโนมัติ",
+"到 Gumroad 購買 10 天通行證":"ซื้อพาส 10 วันที่ Gumroad",
+"10 天通行證 NT$99，在 Gumroad 以美金結帳（實際金額以結帳頁為準）。付款後開通碼會寄到你的 Email，回到這裡輸入即可解鎖。":"พาส 10 วัน NT$99 ชำระเป็นดอลลาร์ที่ Gumroad (ดูยอดจริงหน้าชำระเงิน) รหัสจะส่งทางอีเมล นำมากรอกที่นี่เพื่อปลดล็อก",
+
+
+
 "分享獎勵：":"โบนัสแชร์: ",
 "把 interpretation 分享給好友，透過系統分享選單分享成功就免費多送 1 天全功能，每人限領一次、以本裝置記錄為準，領過不能再領；只複製訊息不算分享成功、不入帳。試用期或旅遊通行證期間領取，1 天會接在目前期間結束後自動開始；訂閱期間領取，1 天會接在訂閱結束後；試用已到期領取直接開始 1 天。":"แชร์ interpretation ให้เพื่อน แชร์สำเร็จผ่านเมนูแชร์ของระบบ รับฟีเจอร์ครบฟรีเพิ่ม 1 วัน จำกัดคนละครั้ง ยึดตามบันทึกในเครื่องนี้ รับแล้วรับซ้ำไม่ได้ แค่คัดลอกข้อความไม่นับว่าแชร์สำเร็จ ไม่เข้าบัญชี รับช่วงทดลองใช้หรือพาสท่องเที่ยว 1 วันนั้นจะเริ่มอัตโนมัติหลังช่วงปัจจุบันจบ รับช่วงสมาชิก 1 วันนั้นจะต่อหลังสมาชิกจบ ทดลองใช้หมดแล้วรับแล้วเริ่ม 1 วันทันที",
 "付費與開通碼：":"การชำระเงินและรหัสเปิดใช้งาน: ",
-"4 個方案都在 Gumroad 付款（Gumroad 以美金結帳：7 天 US$4、14 天 US$6、月費 US$4／月、年費 US$25／年，約等於上面台幣價格，實際金額以 Gumroad 結帳頁和匯率為準）。付費完成後，Gumroad 會自動把開通碼寄到你付款用的 Email，不用等人工發碼；回 App 在上面「輸入開通碼」貼上，App 向 Gumroad 官方驗證成功後自動解鎖對應方案，天數從輸入成功當下起算。同一組通行證開通碼在同一台裝置只能啟用一次；開通碼請自己保管，不要分享給別人。退款、爭議或訂閱已結束的開通碼，驗證時會被擋下、不能解鎖。":"ทั้ง 4 แพ็กเกจจ่ายที่ Gumroad (Gumroad คิดเป็นดอลลาร์สหรัฐ: 7 วัน US$4, 14 วัน US$6, รายเดือน US$4/เดือน, รายปี US$25/ปี ประมาณเท่าราคาเงินไต้หวันด้านบน จำนวนจริงยึดตามหน้าชำระเงินของ Gumroad และอัตราแลกเปลี่ยน) จ่ายเสร็จ Gumroad จะส่งรหัสเปิดใช้งานไปที่อีเมลที่ใช้จ่ายของคุณอัตโนมัติ ไม่ต้องรอคนส่งรหัส กลับมาที่แอปวางที่ “กรอกรหัสเปิดใช้งาน” ด้านบน แอปตรวจสอบกับ Gumroad อย่างเป็นทางการสำเร็จแล้วปลดล็อกแพ็กเกจที่ตรงกันอัตโนมัติ นับวันจากตอนกรอกสำเร็จ รหัสพาสชุดเดียวกันเปิดใช้ในเครื่องเดียวกันได้ครั้งเดียว เก็บรหัสไว้เอง อย่าแชร์ให้คนอื่น รหัสที่คืนเงิน มีข้อพิพาท หรือสมาชิกสิ้นสุดแล้ว จะถูกกันตอนตรวจสอบ ปลดล็อกไม่ได้",
+
 "沒收到開通碼：":"ไม่ได้รับรหัสเปิดใช้งาน: ",
 "先檢查付款 Email 的收件匣和垃圾信匣，找 Gumroad 寄的收據信；也可以登入 Gumroad 在你的購買紀錄裡查看。找到後回來貼上就能解鎖；試用期間在這之前照常能用，試用已到期就先買方案，拿到開通碼輸入後全部功能馬上再啟動。":"เช็กกล่องจดหมายและจดหมายขยะของอีเมลที่ใช้จ่ายก่อน หาอีเมลใบเสร็จที่ Gumroad ส่งมา หรือล็อกอิน Gumroad ดูในประวัติการซื้อของคุณ เจอแล้วกลับมาวางก็ปลดล็อกได้ ระหว่างนี้ช่วงทดลองใช้ยังใช้ได้ตามปกติ ถ้าทดลองใช้หมดแล้วให้ซื้อแพ็กเกจก่อน กรอกรหัสแล้วทุกฟีเจอร์จะกลับมาใช้ได้ทันที",
 "試用到期提醒":"เตือนทดลองใช้ใกล้หมดอายุ",
@@ -3190,7 +3332,7 @@ var EXACT_TH={
 "今日 AI 精準翻譯已用完，明天重置；或買旅遊通行證不限次數":"วันนี้ใช้การแปลแม่นยำด้วย AI ครบแล้ว พรุ่งนี้รีเซ็ต หรือซื้อพาสท่องเที่ยวใช้ไม่จำกัด",
 "已切換基本翻譯，免費不限次數":"สลับเป็นการแปลพื้นฐานแล้ว ฟรีไม่จำกัดครั้ง",
 "先輸入要翻譯的文字":"กรอกข้อความที่จะแปลก่อน",
-"今日 AI 精準翻譯 5 次已用完，今天先鎖定、明天自動重置。可以改用基本翻譯（免費不限），或買旅遊通行證 NT$129 起不限次數。":"วันนี้ใช้การแปลแม่นยำด้วย AI ครบ 5 ครั้งแล้ว วันนี้ล็อกก่อน พรุ่งนี้รีเซ็ตอัตโนมัติ ใช้การแปลพื้นฐานแทนได้ (ฟรีไม่จำกัด) หรือซื้อพาสท่องเที่ยวเริ่มต้น NT$129 ใช้ไม่จำกัด",
+"今日 AI 精準翻譯 5 次已用完，今天先鎖定、明天自動重置。可以改用基本翻譯（免費不限），或買旅遊通行證 NT$99／10 天不限次數。":"วันนี้ใช้การแปลแม่นยำด้วย AI ครบ 5 ครั้งแล้ว วันนี้ล็อกก่อน พรุ่งนี้รีเซ็ตอัตโนมัติ ใช้การแปลพื้นฐานแทนได้ (ฟรีไม่จำกัด) หรือซื้อพาสท่องเที่ยวNT$99 / 10 วัน ใช้ไม่จำกัด",
 "翻譯中…":"กำลังแปล…",
 "今日 AI 精準翻譯 5 次已用完，已切換基本翻譯，明天重置":"วันนี้ใช้การแปลแม่นยำด้วย AI ครบ 5 ครั้งแล้ว สลับเป็นการแปลพื้นฐานแล้ว พรุ่งนี้รีเซ็ต",
 "先翻譯一句再收藏":"แปลสักประโยคก่อนแล้วค่อยเก็บ",
@@ -3221,8 +3363,8 @@ var EXACT_TH={
 "先打一句話":"พิมพ์สักประโยคก่อน",
 "管理方案":"จัดการแพ็กเกจ",
 "免費版・今日 AI 精準翻譯已用完":"เวอร์ชันฟรี · วันนี้ใช้การแปลแม่นยำด้วย AI ครบแล้ว",
-"每天 5 次 AI 精準翻譯，用完今天就鎖精準翻譯，基本翻譯和旅遊常用短句照常，明天重置。出國想全部解鎖：旅遊通行證 7 天 NT$129、14 天 NT$179，一次買斷。":"แปลแม่นยำด้วย AI วันละ 5 ครั้ง ใช้ครบแล้ววันนี้ล็อกการแปลแม่นยำ การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยยังใช้ได้ตามปกติ พรุ่งนี้รีเซ็ต ไปต่างประเทศอยากปลดล็อกทั้งหมด: พาสท่องเที่ยว 7 วัน NT$129, 14 วัน NT$179 จ่ายครั้งเดียวจบ",
-"精準翻譯今天先鎖定，明天自動重置；基本翻譯和旅遊常用短句照常能用。出國想不限次數：旅遊通行證 7 天 NT$129、14 天 NT$179，一次買斷、到期自動結束。":"การแปลแม่นยำล็อกไว้วันนี้ก่อน พรุ่งนี้รีเซ็ตอัตโนมัติ การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยยังใช้ได้ตามปกติ ไปต่างประเทศอยากใช้ไม่จำกัด: พาสท่องเที่ยว 7 วัน NT$129, 14 วัน NT$179 จ่ายครั้งเดียวจบ หมดอายุจบอัตโนมัติ",
+"每天 5 次 AI 精準翻譯，用完今天就鎖精準翻譯，基本翻譯和旅遊常用短句照常，明天重置。出國想全部解鎖：旅遊通行證 10 天 NT$99，一次買斷。":"แปลแม่นยำด้วย AI วันละ 5 ครั้ง ใช้ครบแล้ววันนี้ล็อกการแปลแม่นยำ การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยยังใช้ได้ตามปกติ พรุ่งนี้รีเซ็ต ไปต่างประเทศอยากปลดล็อกทั้งหมด: พาสท่องเที่ยว 10 วัน NT$99 จ่ายครั้งเดียวจบ",
+"精準翻譯今天先鎖定，明天自動重置；基本翻譯和旅遊常用短句照常能用。出國想不限次數：旅遊通行證 10 天 NT$99，一次買斷、到期自動結束。":"การแปลแม่นยำล็อกไว้วันนี้ก่อน พรุ่งนี้รีเซ็ตอัตโนมัติ การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยยังใช้ได้ตามปกติ ไปต่างประเทศอยากใช้ไม่จำกัด: พาสท่องเที่ยว 10 วัน NT$99 จ่ายครั้งเดียวจบ หมดอายุจบอัตโนมัติ",
 "免費版：今日 AI 精準翻譯已用完，明天自動重置。基本翻譯和旅遊常用短句照常能用。":"เวอร์ชันฟรี: วันนี้ใช้การแปลแม่นยำด้วย AI ครบแล้ว พรุ่งนี้รีเซ็ตอัตโนมัติ การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยยังใช้ได้ตามปกติ",
 "分享獎勵已領取：免費多送的 1 天會在訂閱結束後自動接續使用。":"รับโบนัสแชร์แล้ว: ฟรีเพิ่ม 1 วันจะต่อใช้หลังสมาชิกสิ้นสุดอัตโนมัติ",
 "分享獎勵已領取並用完（每人限一次，不能再領）。":"รับโบนัสแชร์และใช้หมดแล้ว (คนละครั้ง รับซ้ำไม่ได้)",
@@ -3243,32 +3385,32 @@ var EXACT_TH={
 "這組開通碼驗證不通過：可能貼錯碼、不是 interpretation 的開通碼，或已經退款。請對照 Gumroad 寄到你付款 Email 的收據信再貼一次；還沒收到信先看垃圾信匣。免費試用不受影響。":"รหัสนี้ตรวจสอบไม่ผ่าน: อาจวางรหัสผิด ไม่ใช่รหัสของ interpretation หรือคืนเงินไปแล้ว เทียบกับอีเมลใบเสร็จที่ Gumroad ส่งไปอีเมลที่ใช้จ่ายของคุณแล้ววางอีกครั้ง ยังไม่ได้รับอีเมลให้ดูก่อนในจดหมายขยะ ทดลองใช้ฟรีไม่ได้รับผลกระทบ",
 "這組開通碼對應的購買已經退款或有爭議，不能解鎖。如果你沒有退款，請用付款 Email 聯絡賣家確認。":"การซื้อที่ตรงกับรหัสนี้คืนเงินหรือมีข้อพิพาทแล้ว ปลดล็อกไม่ได้ ถ้าคุณไม่ได้คืนเงิน กรุณาใช้อีเมลที่ใช้จ่ายติดต่อผู้ขายเพื่อยืนยัน",
 "驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費試用照常能用。":"เกิดปัญหาระหว่างตรวจสอบ รหัสยังไม่ถูกใช้ เช็กเน็ตแล้วลองอีกครั้ง ทดลองใช้ฟรียังใช้ได้ตามปกติ",
-"免費試用 2 天已開始，全部功能都能用、精準翻譯不限次數":"ทดลองใช้ฟรี 2 วันเริ่มแล้ว ใช้ได้ทุกฟีเจอร์ แปลแม่นยำไม่จำกัดครั้ง",
+"免費試用 2 天已開始，全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次":"ทดลองใช้ฟรี 2 วันเริ่มแล้ว ใช้ได้ทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI รวม 10 ครั้ง",
 "解鎖期間已結束，已回到免費版：每天 5 次 AI 精準翻譯":"ช่วงปลดล็อกสิ้นสุดแล้ว กลับไปเวอร์ชันฟรี: แปลแม่นยำด้วย AI วันละ 5 ครั้ง",
 "安裝完成，去主畫面打開它吧":"ติดตั้งเสร็จแล้ว ไปเปิดที่หน้าจอหลักเลย",
 "免費試用已結束，全部功能已鎖定":"ทดลองใช้ฟรีสิ้นสุดแล้ว ทุกฟีเจอร์ถูกล็อก",
-"2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"ทดลองใช้ฟรี 2 วันหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยวหรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
+"2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"ทดลองใช้ฟรี 2 วันหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
 "方案狀態、輸入開通碼和分享獎勵都在頁面最下面，往下滑就看得到。":"สถานะแพ็กเกจ การกรอกรหัสเปิดใช้งาน และโบนัสแชร์ อยู่ล่างสุดของหน้านี้ เลื่อนลงไปก็เห็น",
-"2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（7 天 NT$129、14 天 NT$179）或訂閱月費／年費，輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"ทดลองใช้ฟรี 2 วันหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว (7 วัน NT$129, 14 วัน NT$179) หรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง จ่ายแล้วแตะ \u201cจ่ายแล้ว? กรอกรหัสเปิดใช้งาน\u201d",
-"免費試用已結束，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"ทดลองใช้ฟรีสิ้นสุดแล้ว ทุกฟีเจอร์ถูกล็อก ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยวหรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
-"免費試用已結束，全部功能已鎖定。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動。":"ทดลองใช้ฟรีสิ้นสุดแล้ว ทุกฟีเจอร์ถูกล็อก ซื้อพาสท่องเที่ยวหรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง",
+"2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"ทดลองใช้ฟรี 2 วันหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง จ่ายแล้วแตะ “จ่ายแล้ว? กรอกรหัสเปิดใช้งาน”",
+"免費試用已結束，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"ทดลองใช้ฟรีสิ้นสุดแล้ว ทุกฟีเจอร์ถูกล็อก ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
+"免費試用已結束，全部功能已鎖定。買旅遊通行證，輸入開通碼就能再啟動。":"ทดลองใช้ฟรีสิ้นสุดแล้ว ทุกฟีเจอร์ถูกล็อก ซื้อพาสท่องเที่ยว แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง",
 "AI 精準翻譯（已鎖定）":"แปลแม่นยำด้วย AI (ถูกล็อก)",
-"免費試用已結束，全部功能已鎖定。買旅遊通行證（NT$129 起）或訂閱月費／年費，輸入開通碼就能再啟動；下面的旅遊常用短句也一併鎖定，解鎖後就能用。":"ทดลองใช้ฟรีสิ้นสุดแล้ว ทุกฟีเจอร์ถูกล็อก ซื้อพาสท่องเที่ยว (เริ่มต้น NT$129) หรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง ประโยคท่องเที่ยวที่ใช้บ่อยด้านล่างก็ถูกล็อกด้วย ปลดล็อกแล้วใช้ได้",
+"免費試用已結束，全部功能已鎖定。買旅遊通行證（NT$99／10 天），輸入開通碼就能再啟動；下面的旅遊常用短句也一併鎖定，解鎖後就能用。":"ทดลองใช้ฟรีสิ้นสุดแล้ว ทุกฟีเจอร์ถูกล็อก ซื้อพาสท่องเที่ยว (NT$99 / 10 วัน)  แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง ประโยคท่องเที่ยวที่ใช้บ่อยด้านล่างก็ถูกล็อกด้วย ปลดล็อกแล้วใช้ได้",
 "試用 2 天":"ทดลองใช้ 2 วัน",
 "先試用 2 天":"ทดลองใช้ฟรีก่อน 2 วัน",
 "免費試用":"ทดลองใช้ฟรี",
-"試用 2 天、旅遊通行證、月費與年費功能比較":"เปรียบเทียบฟีเจอร์ทดลองใช้ 2 วัน พาสท่องเที่ยว รายเดือน และรายปี",
+
 "試用到期全鎖：":"ทดลองใช้หมดอายุล็อกทั้งหมด: ",
-"免費試用 2 天到期後，全部功能鎖定（翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用），沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"ทดลองใช้ฟรี 2 วันหมดอายุแล้ว ทุกฟีเจอร์จะถูกล็อก (การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา ประโยคแชท ใช้ไม่ได้ทั้งหมด) ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยวหรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
+"免費試用 2 天到期後，全部功能鎖定（翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用），沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"ทดลองใช้ฟรี 2 วันหมดอายุแล้ว ทุกฟีเจอร์จะถูกล็อก (การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา ประโยคแชท ใช้ไม่ได้ทั้งหมด) ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
 "解鎖期間已結束，全部功能已鎖定。買方案並輸入開通碼就能再啟動":"ช่วงปลดล็อกสิ้นสุดแล้ว ทุกฟีเจอร์ถูกล็อก ซื้อแพ็กเกจแล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง",
 "旅遊通行證已到期，全部功能已鎖定":"พาสท่องเที่ยวหมดอายุแล้ว ทุกฟีเจอร์ถูกล็อก",
 "訂閱已到期，全部功能已鎖定":"สมาชิกหมดอายุแล้ว ทุกฟีเจอร์ถูกล็อก",
-"旅遊通行證已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（7 天 NT$129、14 天 NT$179）或訂閱月費／年費，輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"พาสท่องเที่ยวหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว (7 วัน NT$129, 14 วัน NT$179) หรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง จ่ายแล้วแตะ \u201cจ่ายแล้ว? กรอกรหัสเปิดใช้งาน\u201d",
-"訂閱已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（7 天 NT$129、14 天 NT$179）或訂閱月費／年費，輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"สมาชิกหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว (7 วัน NT$129, 14 วัน NT$179) หรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง จ่ายแล้วแตะ \u201cจ่ายแล้ว? กรอกรหัสเปิดใช้งาน\u201d",
-"旅遊通行證已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"พาสท่องเที่ยวหมดอายุแล้ว ทุกฟีเจอร์ถูกล็อก ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยวหรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
-"訂閱已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證或訂閱月費／年費，輸入開通碼就能再啟動全部功能。":"สมาชิกหมดอายุแล้ว ทุกฟีเจอร์ถูกล็อก ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยวหรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง"
+"旅遊通行證已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"พาสท่องเที่ยวหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง จ่ายแล้วแตะ “จ่ายแล้ว? กรอกรหัสเปิดใช้งาน”",
+"訂閱已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"สมาชิกหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง จ่ายแล้วแตะ “จ่ายแล้ว? กรอกรหัสเปิดใช้งาน”",
+"旅遊通行證已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"พาสท่องเที่ยวหมดอายุแล้ว ทุกฟีเจอร์ถูกล็อก ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
+"訂閱已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"สมาชิกหมดอายุแล้ว ทุกฟีเจอร์ถูกล็อก ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง"
 };
-var PHRASES_TH=[["拍照點餐（拍菜單＋日文訂單）", "ถ่ายรูปสั่งอาหาร (ถ่ายเมนู + ออเดอร์ภาษาญี่ปุ่น)"], ["學語言（單字卡＋影片字幕貼 SRT）", "เรียนภาษา (การ์ดคำศัพท์ + ซับวิดีโอวาง SRT)"], ["拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖，AI 精準翻譯不限次數。", "ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ กล่องแปลแชท ปลดล็อกทั้งหมด แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["年費 NT$790／年，平均每月不到 NT$66。", " รายปี NT$790/ปี เฉลี่ยเดือนละไม่ถึง NT$66"], ["月費 NT$129／月。", " รายเดือน NT$129/เดือน"], ["目前是年費訂閱中，本期到", "ตอนนี้เป็นสมาชิกรายปี รอบนี้ถึง"], ["目前是月費訂閱中，本期到", "ตอนนี้เป็นสมาชิกรายเดือน รอบนี้ถึง"], ["，全部功能解鎖、AI 精準翻譯不限次數。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง ต่ออายุสำเร็จแล้วกรอกรหัสเปิดใช้งานอีกครั้งเพื่อต่อรอบถัดไป ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad"], ["，續訂成功後再輸入一次開通碼延長；取消自動續訂請到 Gumroad 辦理。", " ต่ออายุสำเร็จแล้วกรอกรหัสเปิดใช้งานอีกครั้งเพื่อต่ออายุ ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad"], ["本期到", " รอบนี้ถึง"], ["年費訂閱中", "สมาชิกรายปีอยู่"], ["月費訂閱中", "สมาชิกรายเดือนอยู่"], ["，全部功能都能用", " ใช้ได้ทุกฟีเจอร์"], ["天旅遊通行證使用中", " วันพาสท่องเที่ยวกำลังใช้งาน"], ["天通行證到", " วันพาสถึง"], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。到期自動結束，不用取消、不用怕忘記退訂。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง หมดอายุจบอัตโนมัติ ไม่ต้องยกเลิก ไม่ต้องกลัวลืมยกเลิกสมาชิก"], ["目前是 ", "ตอนนี้คุณใช้ "], [" 天旅遊通行證，到 ", " วันพาสท่องเที่ยว ถึง "], [" 結束。到期自動結束，不自動續訂、不用取消。", " หมดอายุจบอัตโนมัติ ไม่ต่ออายุอัตโนมัติ ไม่ต้องยกเลิก"], ["試用到 ", "ทดลองใช้ถึง "], [" 結束，全部功能都能用、AI 精準翻譯不限次數。", " ใช้ได้ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["到期後沒買方案就回到免費版（每天 5 次精準翻譯），出國可以先看旅遊通行證 NT$129 起。", " หมดอายุแล้วไม่ซื้อแพ็กเกจจะกลับไปเวอร์ชันฟรี (แปลแม่นยำวันละ 5 ครั้ง) ไปต่างประเทศดูพาสท่องเที่ยวเริ่มต้น NT$129 ก่อนได้"], ["提醒：免費試用剩不到 1 天，", "เตือน: ทดลองใช้ฟรีเหลือไม่ถึง 1 วัน เหลือเวลา "], ["免費試用中，", "กำลังทดลองใช้ฟรี "], ["（到 ", " (ถึง "], ["）。全部功能都能用、AI 精準翻譯不限次數。", ") ใช้ได้ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["分享給好友免費多送的 1 天，到 ", "ฟรีเพิ่ม 1 วันจากการแชร์ให้เพื่อน ถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，已經領過了。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง คนละครั้ง รับไปแล้ว"], ["目前是分享獎勵期間：免費多送的 1 天到 ", "ตอนนี้เป็นช่วงโบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["：AI 精準翻譯不限次數，全部功能都能用。", ": แปลแม่นยำด้วย AI ไม่จำกัดครั้ง ใช้ได้ทุกฟีเจอร์"], ["免費試用中", "กำลังทดลองใช้ฟรี"], ["分享獎勵使用中", "กำลังใช้โบนัสแชร์"], ["分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับโบนัสแชร์แล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享獎勵使用中：免費多送的 1 天到 ", "กำลังใช้โบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับแล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], [" 結束，全部功能解鎖。每人限一次，不能再領。", " ปลดล็อกทุกฟีเจอร์ คนละครั้ง รับซ้ำไม่ได้"], ["已領取・使用中：免費多送的 1 天到 ", "รับแล้ว · กำลังใช้: ฟรีเพิ่ม 1 วันถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，不能再領。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง คนละครั้ง รับซ้ำไม่ได้"], [" 結束。到期後沒買方案就回到免費版：每天 5 次 AI 精準翻譯，基本翻譯和常用短句照常；拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框會鎖起來。出國可以買旅遊通行證 7 天 NT$129，一次買斷、到期自動結束。", " หมดอายุแล้วไม่ซื้อแพ็กเกจจะกลับไปเวอร์ชันฟรี: แปลแม่นยำด้วย AI วันละ 5 ครั้ง การแปลพื้นฐานและประโยคที่ใช้บ่อยยังใช้ได้ตามปกติ ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ กล่องแปลแชทจะถูกล็อก ไปต่างประเทศซื้อพาสท่องเที่ยว 7 วัน NT$129 ได้ จ่ายครั้งเดียวจบ หมดอายุจบอัตโนมัติ"], ["取消自動續訂請到 Gumroad 辦理（用付款 Email 登入，在購買紀錄／會員管理裡取消）。在 App 裡按取消不會停止 Gumroad 扣款。取消後可以用到本期結束（", "ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad (ล็อกอินด้วยอีเมลที่ใช้จ่าย ยกเลิกในประวัติการซื้อ/จัดการสมาชิก) กดยกเลิกในแอปจะไม่หยุดการหักเงินของ Gumroad ยกเลิกแล้วยังใช้ได้ถึงสิ้นรอบปัจจุบัน ("], ["），之後回到免費版。", ") จากนั้นกลับไปเวอร์ชันฟรี"], ["」需要解鎖：旅遊通行證 NT$129 起，或月費／年費訂閱；已付費就輸入 Email 收到的開通碼", "” ต้องปลดล็อก: พาสท่องเที่ยวเริ่มต้น NT$129 หรือสมัครรายเดือน/รายปี จ่ายแล้วกรอกรหัสเปิดใช้งานที่ได้รับทางอีเมล"], ["我在用 interpretation（旅遊我翻譯）🐥", "ฉันใช้ interpretation อยู่ (ผู้ช่วยแปลเวลาเที่ยว) 🐥"], ["出國拍菜單直接翻中文、做日文大字訂單給店員看，還能雙向對話、學單字。", "ไปต่างประเทศถ่ายเมนูแปลเป็นภาษาจีนได้เลย ทำออเดอร์ภาษาญี่ปุ่นตัวใหญ่ให้พนักงานดู สนทนาสองทาง และเรียนคำศัพท์ได้ด้วย"], ["免費試用 2 天，分享給你一起用！", "ทดลองใช้ฟรี 2 วัน แชร์ให้คุณใช้ด้วยกัน!"], ["下載連結：", "ลิงก์ดาวน์โหลด: "], ["怎麼開始用：用手機瀏覽器打開 interpretation，點上方「安裝 App」把 App 加到主畫面", "วิธีเริ่มใช้: เปิด interpretation ด้วยเบราว์เซอร์มือถือ แตะ “ติดตั้งแอป” ด้านบนเพื่อเพิ่มแอปไปหน้าจอหลัก"], ["（iPhone：Safari 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式／加到主畫面），", " (iPhone: Safari แชร์ → เพิ่มไปยังหน้าจอหลัก; Android: เมนู Chrome → ติดตั้งแอป/เพิ่มไปยังหน้าจอหลัก) "], ["之後從桌面圖示打開就能用，免費試用 2 天。", "จากนั้นเปิดจากไอคอนบนหน้าจอหลักก็ใช้ได้ ทดลองใช้ฟรี 2 วัน"], ["分享成功！免費多送 1 天已入帳，目前期間結束後自動接續，到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเข้าบัญชีแล้ว จะต่ออัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享成功！免費多送 1 天已開始，全部功能解鎖到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเริ่มแล้ว ปลดล็อกทุกฟีเจอร์ถึง "], ["這組開通碼的訂閱已經結束（到 ", "สมาชิกของรหัสนี้สิ้นสุดแล้ว (ถึง "], ["）。在 Gumroad 續訂成功後，再把同一組開通碼輸入一次就能延長。", ") ต่ออายุที่ Gumroad สำเร็จแล้ว กรอกรหัสเดิมอีกครั้งก็ต่ออายุได้"], ["這組開通碼已經在這台裝置啟用過（", "รหัสนี้เปิดใช้ในเครื่องนี้ไปแล้ว ("], ["），不能重複啟用延長。全部功能在期限內照常解鎖。", ") ใช้ซ้ำเพื่อต่ออายุไม่ได้ ทุกฟีเจอร์ยังปลดล็อกตามปกติภายในกำหนด"], ["這組開通碼已經啟用（", "รหัสนี้เปิดใช้แล้ว ("], ["，本期到 ", " รอบนี้ถึง "], ["）。續訂成功、下一期開始後，再輸入一次就會延長。", ") ต่ออายุสำเร็จ รอบถัดไปเริ่มแล้ว กรอกอีกครั้งก็จะต่ออายุให้"], ["（這筆訂閱已取消自動續訂，可以用到 ", " (สมาชิกนี้ยกเลิกการต่ออายุอัตโนมัติแล้ว ใช้ได้ถึง "], ["，之後回到免費版。）", " จากนั้นกลับไปเวอร์ชันฟรี)"], ["解鎖成功：", "ปลดล็อกสำเร็จ: "], ["，全部功能解鎖、AI 精準翻譯不限次數，到 ", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง ถึง "], ["開通成功：", "เปิดใช้สำเร็จ: "], ["加入訂單：", "เพิ่มลงออเดอร์: "], ["已加入訂單：", "เพิ่มลงออเดอร์แล้ว: "], ["已切換到", "สลับเป็นเมนูตัวอย่าง"], ["範例菜單，訂單已清空，請重新點餐", "แล้ว ล้างออเดอร์แล้ว กรุณาสั่งใหม่"], ["已讀入：", "โหลดแล้ว: "], ["（只在本機讀取）", " (อ่านในเครื่องนี้เท่านั้น)"], ["對方（", "อีกฝ่าย ("], [" ・ 給對方看", " · ให้อีกฝ่ายดู"], [" ・ 給店員看", " · ให้พนักงานดู"], ["，到 ", " ถึง "], [" 結束。", " สิ้นสุด"], [" 結束", ""], ["還剩 ", ""], ["合計 ", "รวม "], ["旅遊通行證 7 天", "พาสท่องเที่ยว 7 วัน"], ["旅遊通行證 14 天", "พาสท่องเที่ยว 14 วัน"], ["月費會員", "สมาชิกรายเดือน"], ["年費會員", "สมาชิกรายปี"], ["免費試用 2 天，分享給你一起用！", "ทดลองใช้ฟรี 2 วัน แชร์ให้คุณใช้ด้วยกัน!"], ["之後從桌面圖示打開就能用，免費試用 2 天。", "จากนั้นเปิดจากไอคอนบนหน้าจอหลักก็ใช้ได้ ทดลองใช้ฟรี 2 วัน"], ["分享成功！免費多送 1 天已入帳，目前期間結束後自動接續，到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเข้าบัญชีแล้ว จะต่ออัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享成功！免費多送 1 天已開始，全部功能解鎖到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเริ่มแล้ว ปลดล็อกทุกฟีเจอร์ถึง "], ["已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับแล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["已領取・使用中：免費多送的 1 天到 ", "รับแล้ว · กำลังใช้: ฟรีเพิ่ม 1 วันถึง "], ["目前是分享獎勵期間：免費多送的 1 天到 ", "ตอนนี้เป็นช่วงโบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับโบนัสแชร์แล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享獎勵使用中：免費多送的 1 天到 ", "กำลังใช้โบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["分享給好友免費多送的 1 天，到 ", "ฟรีเพิ่ม 1 วันจากการแชร์ให้เพื่อน ถึง "], ["提醒：免費試用剩不到 1 天，還剩 ", "เตือน: ทดลองใช้ฟรีเหลือไม่ถึง 1 วัน เหลือเวลา "], [" 天通行證到 ", " วันพาสถึง "], ["到期後沒買方案，全部功能會鎖定，要買方案輸入開通碼才能再啟動；出國可以先看旅遊通行證 NT$129 起。", " หมดอายุแล้วไม่ซื้อแพ็กเกจ ทุกฟีเจอร์จะถูกล็อก ต้องซื้อแพ็กเกจแล้วกรอกรหัสเปิดใช้งานจึงจะเปิดใช้ได้อีกครั้ง ไปต่างประเทศดูพาสท่องเที่ยวเริ่มต้น NT$129 ก่อนได้"], [" 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 7 天 NT$129 或訂閱月費／年費，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจ ทุกฟีเจอร์จะถูกล็อก: การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา ประโยคแชท ใช้ไม่ได้ทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 7 วัน NT$129 หรือสมัครรายเดือน/รายปี แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง ถ้ายังไม่ได้รับโบนัสแชร์ แชร์สำเร็จก็รับฟรีเพิ่ม 1 วันได้"], ["），之後全部功能會鎖定，要再買方案才能啟動。", ") จากนั้นทุกฟีเจอร์จะถูกล็อก ต้องซื้อแพ็กเกจอีกครั้งจึงจะเปิดใช้ได้"], ["，之後全部功能會鎖定。）", " จากนั้นทุกฟีเจอร์จะถูกล็อก)"], ["聊天短句（聊天翻譯框＋旅遊常用短句）", "ประโยคแชท (กล่องแปลแชท + ประโยคท่องเที่ยวที่ใช้บ่อย)"]];
+var PHRASES_TH=[["拍照點餐（拍菜單＋日文訂單）", "ถ่ายรูปสั่งอาหาร (ถ่ายเมนู + ออเดอร์ภาษาญี่ปุ่น)"], ["學語言（單字卡＋影片字幕貼 SRT）", "เรียนภาษา (การ์ดคำศัพท์ + ซับวิดีโอวาง SRT)"], ["拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。", "ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ กล่องแปลแชท ปลดล็อกทั้งหมด"], ["年費 NT$790／年，平均每月不到 NT$66。", " รายปี NT$790/ปี เฉลี่ยเดือนละไม่ถึง NT$66"], ["月費 NT$129／月。", " รายเดือน NT$129/เดือน"], ["目前是年費訂閱中，本期到", "ตอนนี้เป็นสมาชิกรายปี รอบนี้ถึง"], ["目前是月費訂閱中，本期到", "ตอนนี้เป็นสมาชิกรายเดือน รอบนี้ถึง"], ["，全部功能解鎖。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。", " ปลดล็อกทุกฟีเจอร์ ต่ออายุสำเร็จแล้วกรอกรหัสเปิดใช้งานอีกครั้งเพื่อต่อรอบถัดไป ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad"], ["，續訂成功後再輸入一次開通碼延長；取消自動續訂請到 Gumroad 辦理。", " ต่ออายุสำเร็จแล้วกรอกรหัสเปิดใช้งานอีกครั้งเพื่อต่ออายุ ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad"], ["本期到", " รอบนี้ถึง"], ["年費訂閱中", "สมาชิกรายปีอยู่"], ["月費訂閱中", "สมาชิกรายเดือนอยู่"], ["，全部功能都能用", " ใช้ได้ทุกฟีเจอร์"], ["天旅遊通行證使用中", " วันพาสท่องเที่ยวกำลังใช้งาน"], ["天通行證到", " วันพาสถึง"], [" 結束，全部功能解鎖。到期自動結束，不用取消、不用怕忘記退訂。", " ปลดล็อกทุกฟีเจอร์ หมดอายุจบอัตโนมัติ ไม่ต้องยกเลิก ไม่ต้องกลัวลืมยกเลิกสมาชิก"], ["目前是 ", "ตอนนี้คุณใช้ "], [" 天旅遊通行證，到 ", " วันพาสท่องเที่ยว ถึง "], [" 結束。到期自動結束，不自動續訂、不用取消。", " หมดอายุจบอัตโนมัติ ไม่ต่ออายุอัตโนมัติ ไม่ต้องยกเลิก"], ["試用到 ", "ทดลองใช้ถึง "], [" 結束，全部功能都能用、AI 精準翻譯不限次數。", " ใช้ได้ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["到期後沒買方案就回到免費版（每天 5 次精準翻譯），出國可以先看旅遊通行證 NT$99／10 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจจะกลับไปเวอร์ชันฟรี (แปลแม่นยำวันละ 5 ครั้ง) ไปต่างประเทศดูพาสท่องเที่ยวNT$99 / 10 วัน ก่อนได้"], ["提醒：免費試用剩不到 1 天，", "เตือน: ทดลองใช้ฟรีเหลือไม่ถึง 1 วัน เหลือเวลา "], ["免費試用中，", "กำลังทดลองใช้ฟรี "], ["（到 ", " (ถึง "], ["）。全部功能都能用、AI 精準翻譯不限次數。", ") ใช้ได้ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["分享給好友免費多送的 1 天，到 ", "ฟรีเพิ่ม 1 วันจากการแชร์ให้เพื่อน ถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，已經領過了。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง คนละครั้ง รับไปแล้ว"], ["目前是分享獎勵期間：免費多送的 1 天到 ", "ตอนนี้เป็นช่วงโบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["：全部功能都能用。", ": ใช้ได้ทุกฟีเจอร์"], ["免費試用中", "กำลังทดลองใช้ฟรี"], ["分享獎勵使用中", "กำลังใช้โบนัสแชร์"], ["分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับโบนัสแชร์แล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享獎勵使用中：免費多送的 1 天到 ", "กำลังใช้โบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับแล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], [" 結束，全部功能解鎖。每人限一次，不能再領。", " ปลดล็อกทุกฟีเจอร์ คนละครั้ง รับซ้ำไม่ได้"], ["已領取・使用中：免費多送的 1 天到 ", "รับแล้ว · กำลังใช้: ฟรีเพิ่ม 1 วันถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，不能再領。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง คนละครั้ง รับซ้ำไม่ได้"], [" 結束。到期後沒買方案就回到免費版：每天 5 次 AI 精準翻譯，基本翻譯和常用短句照常；拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框會鎖起來。出國可以買旅遊通行證 10 天 NT$99，一次買斷、到期自動結束。", " หมดอายุแล้วไม่ซื้อแพ็กเกจจะกลับไปเวอร์ชันฟรี: แปลแม่นยำด้วย AI วันละ 5 ครั้ง การแปลพื้นฐานและประโยคที่ใช้บ่อยยังใช้ได้ตามปกติ ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ กล่องแปลแชทจะถูกล็อก ไปต่างประเทศซื้อพาสท่องเที่ยว 10 วัน NT$99 ได้ จ่ายครั้งเดียวจบ หมดอายุจบอัตโนมัติ"], ["取消自動續訂請到 Gumroad 辦理（用付款 Email 登入，在購買紀錄／會員管理裡取消）。在 App 裡按取消不會停止 Gumroad 扣款。取消後可以用到本期結束（", "ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad (ล็อกอินด้วยอีเมลที่ใช้จ่าย ยกเลิกในประวัติการซื้อ/จัดการสมาชิก) กดยกเลิกในแอปจะไม่หยุดการหักเงินของ Gumroad ยกเลิกแล้วยังใช้ได้ถึงสิ้นรอบปัจจุบัน ("], ["），之後回到免費版。", ") จากนั้นกลับไปเวอร์ชันฟรี"], ["」需要解鎖：旅遊通行證 NT$99／10 天；已付費就輸入 Email 收到的開通碼", "” ต้องปลดล็อก: พาสท่องเที่ยว NT$99 / 10 วัน จ่ายแล้วกรอกรหัสเปิดใช้งานที่ได้รับทางอีเมล"], ["我在用 interpretation（旅遊我翻譯）🐥", "ฉันใช้ interpretation อยู่ (ผู้ช่วยแปลเวลาเที่ยว) 🐥"], ["出國拍菜單直接翻中文、做日文大字訂單給店員看，還能雙向對話、學單字。", "ไปต่างประเทศถ่ายเมนูแปลเป็นภาษาจีนได้เลย ทำออเดอร์ภาษาญี่ปุ่นตัวใหญ่ให้พนักงานดู สนทนาสองทาง และเรียนคำศัพท์ได้ด้วย"], ["免費試用 2 天，分享給你一起用！", "ทดลองใช้ฟรี 2 วัน แชร์ให้คุณใช้ด้วยกัน!"], ["下載連結：", "ลิงก์ดาวน์โหลด: "], ["怎麼開始用：用手機瀏覽器打開 interpretation，點上方「安裝 App」把 App 加到主畫面", "วิธีเริ่มใช้: เปิด interpretation ด้วยเบราว์เซอร์มือถือ แตะ “ติดตั้งแอป” ด้านบนเพื่อเพิ่มแอปไปหน้าจอหลัก"], ["（iPhone：Safari 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式／加到主畫面），", " (iPhone: Safari แชร์ → เพิ่มไปยังหน้าจอหลัก; Android: เมนู Chrome → ติดตั้งแอป/เพิ่มไปยังหน้าจอหลัก) "], ["之後從桌面圖示打開就能用，免費試用 2 天。", "จากนั้นเปิดจากไอคอนบนหน้าจอหลักก็ใช้ได้ ทดลองใช้ฟรี 2 วัน"], ["分享成功！免費多送 1 天已入帳，目前期間結束後自動接續，到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเข้าบัญชีแล้ว จะต่ออัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享成功！免費多送 1 天已開始，全部功能解鎖到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเริ่มแล้ว ปลดล็อกทุกฟีเจอร์ถึง "], ["這組開通碼的訂閱已經結束（到 ", "สมาชิกของรหัสนี้สิ้นสุดแล้ว (ถึง "], ["）。在 Gumroad 續訂成功後，再把同一組開通碼輸入一次就能延長。", ") ต่ออายุที่ Gumroad สำเร็จแล้ว กรอกรหัสเดิมอีกครั้งก็ต่ออายุได้"], ["這組開通碼已經在這台裝置啟用過（", "รหัสนี้เปิดใช้ในเครื่องนี้ไปแล้ว ("], ["），不能重複啟用延長。全部功能在期限內照常解鎖。", ") ใช้ซ้ำเพื่อต่ออายุไม่ได้ ทุกฟีเจอร์ยังปลดล็อกตามปกติภายในกำหนด"], ["這組開通碼已經啟用（", "รหัสนี้เปิดใช้แล้ว ("], ["，本期到 ", " รอบนี้ถึง "], ["）。續訂成功、下一期開始後，再輸入一次就會延長。", ") ต่ออายุสำเร็จ รอบถัดไปเริ่มแล้ว กรอกอีกครั้งก็จะต่ออายุให้"], ["（這筆訂閱已取消自動續訂，可以用到 ", " (สมาชิกนี้ยกเลิกการต่ออายุอัตโนมัติแล้ว ใช้ได้ถึง "], ["，之後回到免費版。）", " จากนั้นกลับไปเวอร์ชันฟรี)"], ["解鎖成功：", "ปลดล็อกสำเร็จ: "], ["，全部功能解鎖、AI 精準翻譯不限次數，到 ", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง ถึง "], ["開通成功：", "เปิดใช้สำเร็จ: "], ["加入訂單：", "เพิ่มลงออเดอร์: "], ["已加入訂單：", "เพิ่มลงออเดอร์แล้ว: "], ["已切換到", "สลับเป็นเมนูตัวอย่าง"], ["範例菜單，訂單已清空，請重新點餐", "แล้ว ล้างออเดอร์แล้ว กรุณาสั่งใหม่"], ["已讀入：", "โหลดแล้ว: "], ["（只在本機讀取）", " (อ่านในเครื่องนี้เท่านั้น)"], ["對方（", "อีกฝ่าย ("], [" ・ 給對方看", " · ให้อีกฝ่ายดู"], [" ・ 給店員看", " · ให้พนักงานดู"], ["，到 ", " ถึง "], [" 結束。", " สิ้นสุด"], [" 結束", ""], ["還剩 ", ""], ["合計 ", "รวม "], ["旅遊通行證 7 天", "พาสท่องเที่ยว 7 วัน"], ["旅遊通行證 14 天", "พาสท่องเที่ยว 14 วัน"], ["月費會員", "สมาชิกรายเดือน"], ["年費會員", "สมาชิกรายปี"], ["免費試用 2 天，分享給你一起用！", "ทดลองใช้ฟรี 2 วัน แชร์ให้คุณใช้ด้วยกัน!"], ["之後從桌面圖示打開就能用，免費試用 2 天。", "จากนั้นเปิดจากไอคอนบนหน้าจอหลักก็ใช้ได้ ทดลองใช้ฟรี 2 วัน"], ["分享成功！免費多送 1 天已入帳，目前期間結束後自動接續，到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเข้าบัญชีแล้ว จะต่ออัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享成功！免費多送 1 天已開始，全部功能解鎖到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเริ่มแล้ว ปลดล็อกทุกฟีเจอร์ถึง "], ["已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับแล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["已領取・使用中：免費多送的 1 天到 ", "รับแล้ว · กำลังใช้: ฟรีเพิ่ม 1 วันถึง "], ["目前是分享獎勵期間：免費多送的 1 天到 ", "ตอนนี้เป็นช่วงโบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับโบนัสแชร์แล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享獎勵使用中：免費多送的 1 天到 ", "กำลังใช้โบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["分享給好友免費多送的 1 天，到 ", "ฟรีเพิ่ม 1 วันจากการแชร์ให้เพื่อน ถึง "], ["提醒：免費試用剩不到 1 天，還剩 ", "เตือน: ทดลองใช้ฟรีเหลือไม่ถึง 1 วัน เหลือเวลา "], [" 天通行證到 ", " วันพาสถึง "], ["到期後沒買方案，全部功能會鎖定，要買方案輸入開通碼才能再啟動；出國可以先看旅遊通行證 NT$99／10 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจ ทุกฟีเจอร์จะถูกล็อก ต้องซื้อแพ็กเกจแล้วกรอกรหัสเปิดใช้งานจึงจะเปิดใช้ได้อีกครั้ง ไปต่างประเทศดูพาสท่องเที่ยวNT$99 / 10 วัน ก่อนได้"], [" 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 10 天 NT$99 ，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจ ทุกฟีเจอร์จะถูกล็อก: การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา ประโยคแชท ใช้ไม่ได้ทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง ถ้ายังไม่ได้รับโบนัสแชร์ แชร์สำเร็จก็รับฟรีเพิ่ม 1 วันได้"], ["），之後全部功能會鎖定，要再買方案才能啟動。", ") จากนั้นทุกฟีเจอร์จะถูกล็อก ต้องซื้อแพ็กเกจอีกครั้งจึงจะเปิดใช้ได้"], ["，之後全部功能會鎖定。）", " จากนั้นทุกฟีเจอร์จะถูกล็อก)"], ["聊天短句（聊天翻譯框＋旅遊常用短句）", "ประโยคแชท (กล่องแปลแชท + ประโยคท่องเที่ยวที่ใช้บ่อย)"]];
 /* 語言名稱等短詞也走片語替換（長詞優先，避免先吃掉一部分） */
 [["en",EXACT_EN,PHRASES_EN],["th",EXACT_TH,PHRASES_TH]].forEach(function(t){
   Object.keys(t[1]).forEach(function(k){
@@ -3294,6 +3436,17 @@ var PRE_PATTERNS_EN=[
 [/免費版：今日 AI 精準翻譯還剩 (\d+)／5 次，用完今天就鎖精準翻譯（基本翻譯和常用短句照常），明天自動重置。/g,"Free plan: $1/5 AI precise translations left today. Once used up, precise translation locks for today (basic translation and travel phrases still work) and resets tomorrow."],
 [/免費版・今日 AI 精準翻譯還剩 (\d+) 次/g,"Free plan · $1 AI precise translations left today"],
 [/目前是免費版：每天 5 次 AI 精準翻譯（今日還剩 (\d+) 次），基本翻譯和旅遊常用短句不限。拍菜單、雙向對話等功能買通行證或訂閱解鎖。/g,"You're on Free: 5 AI precise translations a day ($1 left today), with unlimited basic translation and travel phrases. Menu photos, two-way talk, and more unlock with a pass or subscription."],
+[/AI 精準翻譯（還剩 (\d+)／10 次）/g,"AI precise translation ($1/10 left)"],
+[/AI 精準翻譯（10 次已用完）/g,"AI precise translation (10 uses used up)"],
+[/全部功能都能用、一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"all features work, basic translation is unlimited, and AI precise translation is limited to 10 uses during the trial ($1 left)"],
+[/全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 (\d+)／10 次）/g,"all features unlocked, basic translation is unlimited, and AI precise translation follows the trial balance ($1/10 left)"],
+[/免費試用中：一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"Free trial: basic translation is unlimited, AI precise translation is limited to 10 uses during the trial ($1 left)"],
+[/免費試用：菜單翻譯還剩 (\d+)／3 次/g,"Free trial: menu translation ($1/3 left)"],
+[/菜單翻譯不限次數/g,"Unlimited menu translation"],
+[/免費試用：學語言翻譯還剩 (\d+)／15 次/g,"Free trial: learn translation ($1/15 left)"],
+[/學語言翻譯不限次數/g,"Unlimited learn translation"],
+[/免費試用：聊天翻譯還剩 (\d+)／15 次/g,"Free trial: chat translation ($1/15 left)"],
+[/聊天翻譯不限次數/g,"Unlimited chat translation"],
 ];
 var POST_PATTERNS_EN=[
 [/^(\d+) 天 (\d+) 小時$/,"$1d $2h"],
@@ -3318,7 +3471,18 @@ var PRE_PATTERNS_TH=[
 [/AI 精準翻譯完成，今日還剩 (\d+) 次/g,"แปลแม่นยำด้วย AI เสร็จแล้ว วันนี้เหลือ $1 ครั้ง"],
 [/免費版：今日 AI 精準翻譯還剩 (\d+)／5 次，用完今天就鎖精準翻譯（基本翻譯和常用短句照常），明天自動重置。/g,"เวอร์ชันฟรี: วันนี้แปลแม่นยำด้วย AI เหลือ $1/5 ครั้ง ใช้ครบแล้ววันนี้ล็อกการแปลแม่นยำ (การแปลพื้นฐานและประโยคที่ใช้บ่อยยังใช้ได้ตามปกติ) พรุ่งนี้รีเซ็ตอัตโนมัติ"],
 [/免費版・今日 AI 精準翻譯還剩 (\d+) 次/g,"เวอร์ชันฟรี · วันนี้แปลแม่นยำด้วย AI เหลือ $1 ครั้ง"],
-[/目前是免費版：每天 5 次 AI 精準翻譯（今日還剩 (\d+) 次），基本翻譯和旅遊常用短句不限。拍菜單、雙向對話等功能買通行證或訂閱解鎖。/g,"ตอนนี้เป็นเวอร์ชันฟรี: แปลแม่นยำด้วย AI วันละ 5 ครั้ง (วันนี้เหลือ $1 ครั้ง) การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยไม่จำกัด ถ่ายเมนู สนทนาสองทาง และฟีเจอร์อื่น ๆ ปลดล็อกด้วยพาสหรือการสมัครสมาชิก"]
+[/目前是免費版：每天 5 次 AI 精準翻譯（今日還剩 (\d+) 次），基本翻譯和旅遊常用短句不限。拍菜單、雙向對話等功能買通行證或訂閱解鎖。/g,"ตอนนี้เป็นเวอร์ชันฟรี: แปลแม่นยำด้วย AI วันละ 5 ครั้ง (วันนี้เหลือ $1 ครั้ง) การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยไม่จำกัด ถ่ายเมนู สนทนาสองทาง และฟีเจอร์อื่น ๆ ปลดล็อกด้วยพาสหรือการสมัครสมาชิก"],
+[/AI 精準翻譯（還剩 (\d+)／10 次）/g,"แปลแม่นยำด้วย AI (เหลือ $1/10 ครั้ง)"],
+[/AI 精準翻譯（10 次已用完）/g,"แปลแม่นยำด้วย AI (ใช้ครบ 10 ครั้งแล้ว)"],
+[/全部功能都能用、一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"ใช้ได้ทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ช่วงทดลองใช้รวม 10 ครั้ง (เหลือ $1 ครั้ง)"],
+[/全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 (\d+)／10 次）/g,"ปลดล็อกทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ตามยอดคงเหลือช่วงทดลองใช้ (เหลือ $1/10 ครั้ง)"],
+[/免費試用中：一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"ทดลองใช้ฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ช่วงทดลองใช้รวม 10 ครั้ง (เหลือ $1 ครั้ง)"],
+[/免費試用：菜單翻譯還剩 (\d+)／3 次/g,"ทดลองใช้ฟรี: แปลเมนู (เหลือ $1/3 ครั้ง)"],
+[/菜單翻譯不限次數/g,"แปลเมนูไม่จำกัดครั้ง"],
+[/免費試用：學語言翻譯還剩 (\d+)／15 次/g,"ทดลองใช้ฟรี: แปลสำหรับการเรียน (เหลือ $1/15 ครั้ง)"],
+[/學語言翻譯不限次數/g,"แปลสำหรับการเรียนไม่จำกัดครั้ง"],
+[/免費試用：聊天翻譯還剩 (\d+)／15 次/g,"ทดลองใช้ฟรี: แปลแชท (เหลือ $1/15 ครั้ง)"],
+[/聊天翻譯不限次數/g,"แปลแชทไม่จำกัดครั้ง"]
 ];
 var POST_PATTERNS_TH=[
 [/^(\d+) 天 (\d+) 小時$/,"$1 วัน $2 ชม."],
@@ -3359,7 +3523,7 @@ var NEEDS=/[\u3400-\u9fff\uff08\uff09\uff1a\uff0c\u3002\uff0f\u30fb\u300c\u300d]
 var textOrig=new WeakMap(),textShown=new WeakMap(),attrState=new WeakMap();
 function isExcluded(el){
   if(!el||!el.closest)return true;
-  if(el.closest("#uiLangToggle,script,style,#bigText,#orderSheet,#orderSheetNotes,#topOut,#bottomOut,#articleOutput,#flashWord,#flashRead,#widgetWord,.bubble-strip,#exampleChips,#subInput"))return true;
+  if(el.closest("#uiLangToggle,script,style,#bigText,#orderSheet,#orderSheetNotes,#topOut,#bottomOut,#articleOutput,#flashWord,#flashRead,#widgetWord,.bubble-strip,#exampleChips,#subInput,#buySteps,#bigTtsNote"))return true;
   if(el.closest("#menuGrid .jp,#orderList .a,#ocrLines .grow,#historyList .grow,#favList .grow,#chatBox .trans,#phraseGrid .tr"))return true;
   if(el.matches&&el.matches("nav.tabs button"))return true;
   var rt=el.closest("#resultText");
