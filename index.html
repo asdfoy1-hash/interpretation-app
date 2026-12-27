@@ -806,7 +806,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
       <h4>🔑 已付費？輸入開通碼解鎖</h4>
       <p><b>開通碼怎麼來：</b>點下面任一方案到 Gumroad 付款，付費完成後 Gumroad 會<b>自動把開通碼寄到你付款用的 Email</b>（收據信裡也有），不用等人工寄送。把信裡的開通碼貼到這裡，就會自動解鎖你買的方案。</p>
       <p><b>開通碼格式：</b>4 組、每組 8 個英文字母或數字，用「-」連起來，共 32 碼，例如 <code>A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD</code>（這只是格式範例，不能使用）。貼上時大小寫、有沒有空白都沒關係，App 會自動整理。</p>
-      <p><b>怎麼驗證：</b>按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），<b>從輸入成功當下開始算</b>，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費版也不受影響。</p>
+      <p><b>怎麼驗證：</b>按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、還沒過期；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），<b>從輸入成功當下開始算</b>，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費版也不受影響。</p>
       <div class="activate-row">
         <input type="text" id="activateInput" placeholder="貼上 Email 收到的開通碼" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="開通碼">
         <button class="btn" id="activateBtn">驗證並解鎖</button>
@@ -1296,8 +1296,9 @@ function doTranslate(){
   translateText(text,src(),tgt(),modeAtStart).then(function(out){
     lastResult=out;var r=$("resultText");r.textContent=out;r.classList.remove("empty");
     $("favBtn").textContent="☆";$("favBtn").classList.remove("on");
-    var _last=history[0];
-    if(!(_last&&_last.a===text&&_last.b===out&&_last.from===src()&&_last.to===tgt()))history.unshift({a:text,b:out,from:src(),to:tgt()});
+    /* 最近翻譯去重：比對整個清單（不只上一筆），已翻過的移到最前面，不留重複 */
+    history=history.filter(function(h){return !(h.a===text&&h.from===src()&&h.to===tgt())});
+    history.unshift({a:text,b:out,from:src(),to:tgt()});
     history=history.slice(0,12);
     renderList($("historyList"),history,"還沒有紀錄。");
   }).catch(function(){showErr("translateErr",NET_ERR)})
@@ -1309,24 +1310,29 @@ $("speakBtn").addEventListener("click",function(){speak(lastResult,tgt())});
 $("copyBtn").addEventListener("click",function(){copyText(lastResult)});
 $("favBtn").addEventListener("click",function(){
   if(!lastResult){toast("先翻譯一句再收藏");return}
-  favorites.unshift({a:$("srcText").value.trim(),b:lastResult,from:src(),to:tgt()});
+  /* 收藏去重：同一句（同原文、同語言方向）只留一筆，已收藏的移到最前面 */
+  var _fa=$("srcText").value.trim();
+  favorites=favorites.filter(function(f){return !(f.a===_fa&&f.from===src()&&f.to===tgt())});
+  favorites.unshift({a:_fa,b:lastResult,from:src(),to:tgt()});
   $("favBtn").textContent="★";$("favBtn").classList.add("on");
   renderList($("favList"),favorites,"還沒有收藏。");toast("已收藏");
 });
 
 /* ---------- 大字卡 ---------- */
 var bigLang="ja";
+/* 大字卡朗讀提示：#bigTtsNote 不走自動翻譯，在這裡直接翻（中文介面保持原文） */
+function locNote(s){return uiLang==="zh"?s:translateString(s)}
 function updateBigTtsNote(){
   var n=$("bigTtsNote");if(!n)return;
   if(!("speechSynthesis" in window)){
-    n.textContent="這台裝置沒有內建朗讀，改用線上語音朗讀（需要網路）。";
+    n.textContent=locNote("這台裝置沒有內建朗讀，改用線上語音朗讀（需要網路）。");
     n.style.display="block";return;
   }
   _ttsLoadVoices();
   if(!_ttsVoicesReady){n.style.display="none";return}
   var tag=speechLang[bigLang]||bigLang;
   if(_ttsPickVoice(tag)){n.style.display="none";return}
-  n.textContent="這台手機沒有安裝「"+(langName[bigLang]||bigLang)+"」語音，改用線上語音朗讀（需要網路）。";
+  n.textContent=locNote("這台手機沒有安裝「"+locNote(langName[bigLang]||bigLang)+"」語音，改用線上語音朗讀（需要網路）。");
   n.style.display="block";
 }
 function showBig(text,lang,title){
@@ -1887,7 +1893,8 @@ $("articleBtn").addEventListener("click",function(){
     return chain.then(function(){return {out:out,failed:failed}});
   }
   function articleDone(res){
-    learnUseOnce();renderEntitlement();
+    /* 失敗不計次：至少一段成功才扣 1 次，整篇全失敗不扣次數 */
+    if(res.failed.length<paras.length){learnUseOnce();renderEntitlement();}
     var o=$("articleOutput");o.textContent=res.out.join("\n\n");o.style.display="block";
     if(res.failed.length)toast("第 "+res.failed.join("、")+" 段翻譯失敗，已保留原文，稍後可再按一次");
     else toast("文章翻譯完成");
@@ -2390,7 +2397,7 @@ document.addEventListener("keydown",function(e){
    版本號 APP_VERSION 每次上架改一次；Service Worker 的快取名稱跟著版本走。
    新版上線後：開啟 App 時自動檢查，有新版就提示並自動重整；App 開著時每 30 分鐘
    檢查一次，切回來時也檢查一次。離線時照常用快取的舊版，不會卡住。 */
-var APP_VERSION="2026-12-27.7";
+var APP_VERSION="2026-12-27.8";
 window.APP_VERSION=APP_VERSION;
 (function(){var _av=document.getElementById("appVersion");if(_av)_av.textContent=APP_VERSION;})();
 var SW_TEMPLATE="/* interpretation offline cache.\n   App shell is cached so the installed app opens offline and repeat\n   visits load instantly; translation, OCR language data, and Gumroad\n   verification always go to the network and are never cached here.\n   Phrasebook + word cards are built into the page and work offline. */\nvar CACHE = \"interpretation-__APP_VERSION__\";\nvar SHELL = [\n  \"../index.html\",\n  \"manifest.webmanifest\",\n  \"app-duck.jpg\",\n  \"icon-192.png\",\n  \"icon-512.png\",\n  \"icon-maskable-512.png\",\n  \"apple-touch-icon.png\"\n];\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(CACHE).then(function (c) {\n      /* One missing asset must not block the whole offline shell. */\n      return Promise.all(SHELL.map(function (url) {\n        return c.add(url).catch(function () { return null; });\n      }));\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.map(function (k) {\n        return k === CACHE ? null : caches.delete(k);\n      }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  /* Cross-origin (translation APIs, OCR CDN, fonts, Gumroad):\n     let the browser handle it directly, never intercept or cache. */\n  if (url.origin !== self.location.origin) return;\n\n  if (e.request.mode === \"navigate\") {\n    /* Page: network first so updates arrive immediately,\n       cached shell as the offline fallback. */\n    e.respondWith(\n      fetch(e.request).then(function (res) {\n        if (res && res.ok) {\n          var copy = res.clone();\n          caches.open(CACHE).then(function (c) { c.put(\"../index.html\", copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"../index.html\", { ignoreSearch: true });\n      })\n    );\n    return;\n  }\n\n  /* Same-origin static assets: cache first for instant repeat loads,\n     refreshed in the background (stale-while-revalidate). */\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      var refresh = fetch(e.request).then(function (res) {\n        if (res && res.ok) {\n          var copy = res.clone();\n          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () { return hit; });\n      return hit || refresh;\n    })\n  );\n});\n";
@@ -2442,6 +2449,19 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
 (function(){
 "use strict";
 var EXACT_EN={
+"免費版：一般翻譯不限次數，AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩一般翻譯免費。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。":"Free plan: basic translation is unlimited. AI precision translation: 10 uses. Menu translation: 5 uses. Language learning: 30 uses. Chat translation: 20 uses. When they run out, only basic translation stays free. Payment is done on Gumroad. After you pay, Gumroad automatically emails the activation code to your email — come back and enter it below to unlock, no waiting for manual delivery.",
+"免費版：":"Free plan: ",
+"分享訊息會附上安裝說明：點上方「安裝 App」，把 interpretation 加到主畫面就能開始用，免費版不用付費就能試。":"The share message includes install instructions: tap “Install App” above to add interpretation to your home screen and start using it. The free plan works without paying.",
+"次 AI 免費":"free AI uses",
+"已取消分享":"Sharing canceled",
+"已經翻過這句了，直接用上次的結果，不扣次數":"Already translated this sentence — using the last result, no uses deducted",
+"已複製分享訊息，貼給好友吧":"Share message copied — send it to a friend",
+"文章翻譯完成":"Article translation done",
+"朗讀啟動失敗，請再試一次":"Couldn't start read-aloud. Please try again.",
+"線上語音播放失敗，請檢查網路後再試一次":"Online voice playback failed. Please check your connection and try again.",
+"語音輸入啟動失敗，請用打字的":"Couldn't start voice input. Please type instead.",
+"這台裝置沒有內建朗讀，改用線上語音朗讀（需要網路）。":"This device has no built-in read-aloud. Online voice will be used instead (internet required).",
+"免費版：基本翻譯不限次數，AI 精準翻譯 10 次；買通行證解鎖全部功能":"Free plan: basic translation is unlimited, AI precision translation 10 uses. Buy a pass to unlock everything.",
 "隱私權政策":"Privacy Policy",
 "創作者簡介":"About the creator",
 "摸魚大隊｜黃色小鴨翻譯 App，中英泰一支搞定。":"Moyu Team | Yellow Duck Translation App — Chinese, English and Thai in one app.",
@@ -2606,7 +2626,7 @@ var EXACT_EN={
 "4 組、每組 8 個英文字母或數字，用「-」連起來，共 32 碼，例如":"4 groups of 8 letters or numbers, joined by “-” (32 characters total), e.g. ",
 "（這只是格式範例，不能使用）。貼上時大小寫、有沒有空白都沒關係，App 會自動整理。":" (format example only — it won't work). Upper/lowercase and spaces don't matter when pasting; the app tidies it up automatically.",
 "怎麼驗證：":"How verification works: ",
-"按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），":"After you tap “Verify & unlock”, the app sends the code to Gumroad for official verification — checking which plan it belongs to, that it hasn't been refunded, and that the subscription hasn't ended. Only a successful check unlocks the matching period (10-day pass; older plans keep their original duration), ",
+"按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、還沒過期；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），":"After you tap “Verify & unlock”, the app sends the code to Gumroad for official verification — checking which plan it belongs to, that it hasn't been refunded, and that it hasn't expired. Only a successful check unlocks the matching period (10-day pass; older plans keep their original duration), ",
 "從輸入成功當下開始算":"starting from the moment you enter it successfully",
 "，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費版也不受影響。":", so enter it before departure or whenever you need it. Failed verification doesn't use up anything, and your free plan is unaffected.",
 "貼上 Email 收到的開通碼":"Paste your activation code","開通碼":"Activation code",
@@ -2833,6 +2853,19 @@ var PHRASES_EN=[
 ["先前的訂閱／通行證已到期，已回到免費版。","Your previous subscription/pass has ended. You're back on the Free plan. "]
 ];
 var EXACT_TH={
+"免費版：一般翻譯不限次數，AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩一般翻譯免費。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。":"เวอร์ชันฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI 10 ครั้ง แปลเมนู 5 ครั้ง แปลเพื่อเรียนภาษา 30 ครั้ง แปลแชท 20 ครั้ง ใช้หมดแล้วจะเหลือแค่การแปลพื้นฐานฟรี ชำระเงินผ่าน Gumroad เมื่อชำระเงินเสร็จ Gumroad จะส่งรหัสเปิดใช้งานไปยังอีเมลของคุณโดยอัตโนมัติ กลับมากรอกด้านล่างเพื่อปลดล็อก ไม่ต้องรอคนส่งรหัสให้",
+"免費版：":"เวอร์ชันฟรี: ",
+"分享訊息會附上安裝說明：點上方「安裝 App」，把 interpretation 加到主畫面就能開始用，免費版不用付費就能試。":"ข้อความแชร์จะมีวิธีติดตั้งแนบไปด้วย: แตะ “ติดตั้งแอป” ด้านบน เพิ่ม interpretation ไปที่หน้าจอหลักแล้วเริ่มใช้ได้เลย เวอร์ชันฟรีใช้ได้โดยไม่ต้องจ่ายเงิน",
+"次 AI 免費":"ครั้ง AI ฟรี",
+"已取消分享":"ยกเลิกการแชร์แล้ว",
+"已經翻過這句了，直接用上次的結果，不扣次數":"แปลประโยคนี้ไปแล้ว ใช้ผลลัพธ์เดิม ไม่หักจำนวนครั้ง",
+"已複製分享訊息，貼給好友吧":"คัดลอกข้อความแชร์แล้ว ส่งให้เพื่อนได้เลย",
+"文章翻譯完成":"แปลบทความเสร็จแล้ว",
+"朗讀啟動失敗，請再試一次":"เริ่มอ่านออกเสียงไม่สำเร็จ โปรดลองอีกครั้ง",
+"線上語音播放失敗，請檢查網路後再試一次":"เล่นเสียงออนไลน์ไม่สำเร็จ โปรดตรวจสอบเครือข่ายแล้วลองอีกครั้ง",
+"語音輸入啟動失敗，請用打字的":"เริ่มป้อนเสียงไม่สำเร็จ โปรดพิมพ์แทน",
+"這台裝置沒有內建朗讀，改用線上語音朗讀（需要網路）。":"อุปกรณ์นี้ไม่มีเสียงอ่านในตัว จะใช้เสียงออนไลน์อ่านแทน (ต้องใช้อินเทอร์เน็ต)",
+"免費版：基本翻譯不限次數，AI 精準翻譯 10 次；買通行證解鎖全部功能":"เวอร์ชันฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI 10 ครั้ง ซื้อพาสเพื่อปลดล็อกทุกฟีเจอร์",
 "隱私權政策":"นโยบายความเป็นส่วนตัว",
 "創作者簡介":"เกี่ยวกับผู้สร้าง",
 "摸魚大隊｜黃色小鴨翻譯 App，中英泰一支搞定。":"摸魚大隊 | แอปแปลภาษาเป็ดเหลือง แปลจีน อังกฤษ และไทยได้ในแอปเดียว",
@@ -2851,7 +2884,7 @@ var EXACT_TH={
 "免費試用中，全部功能都能用":"กำลังทดลองใช้ฟรี ใช้ได้ทุกฟีเจอร์",
 "免費試用中，全部功能都能用。":"กำลังทดลองใช้ฟรี ใช้ได้ทุกฟีเจอร์",
 "拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。":"ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ และกล่องแปลแชท ปลดล็อกทั้งหมด",
-"看方案・通行證 NT$99／10 天":"ดูแพ็กเกจ · พาสNT$99 / 10 วัน",
+"看方案・通行證 NT$99／10 天":"ดูแพ็กเกจ · พาส NT$99 / 10 วัน",
 "已付費？輸入開通碼":"จ่ายแล้ว? กรอกรหัสเปิดใช้งาน",
 "interpretation 黃色小鴨圖示":"ไอคอนเป็ดเหลือง interpretation",
 "分享給好友，免費多送 1 天":"แชร์ให้เพื่อน รับฟรีเพิ่ม 1 วัน",
@@ -3131,7 +3164,7 @@ var EXACT_TH={
 "4 組、每組 8 個英文字母或數字，用「-」連起來，共 32 碼，例如":"4 กลุ่ม กลุ่มละ 8 ตัวอักษรภาษาอังกฤษหรือตัวเลข เชื่อมด้วย “-” รวม 32 ตัว เช่น",
 "（這只是格式範例，不能使用）。貼上時大小寫、有沒有空白都沒關係，App 會自動整理。":"(นี่เป็นเพียงตัวอย่างรูปแบบ ใช้ไม่ได้) ตอนวาง ตัวพิมพ์เล็ก/ใหญ่หรือมีช่องว่างหรือไม่ ไม่สำคัญ แอปจะจัดให้อัตโนมัติ",
 "怎麼驗證：":"วิธีตรวจสอบ: ",
-"按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），":"หลังแตะ “ตรวจสอบและปลดล็อก” แอปจะส่งรหัสไปให้ Gumroad ตรวจสอบอย่างเป็นทางการ ยืนยันว่าเป็นแพ็กเกจไหน ยังไม่คืนเงิน และสมาชิกยังไม่สิ้นสุด ตรวจสอบสำเร็จจึงปลดล็อกตามจำนวนวัน (พาส 10 วัน แพ็กเกจเก่ายังนับวันเดิม)",
+"按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、還沒過期；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），":"หลังแตะ “ตรวจสอบและปลดล็อก” แอปจะส่งรหัสไปให้ Gumroad ตรวจสอบอย่างเป็นทางการ ยืนยันว่าเป็นแพ็กเกจไหน ยังไม่คืนเงิน และยังไม่หมดอายุ ตรวจสอบสำเร็จจึงปลดล็อกตามจำนวนวัน (พาส 10 วัน แพ็กเกจเก่ายังนับวันเดิม)",
 "從輸入成功當下開始算":"นับจากตอนกรอกสำเร็จทันที",
 "，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費版也不受影響。":"ดังนั้นกรอกก่อนออกเดินทางหรือเมื่อต้องการก็พอ ตรวจสอบไม่ผ่านจะไม่หักจำนวนครั้งใด ๆ เวอร์ชันฟรีไม่ได้รับผลกระทบ",
 "貼上 Email 收到的開通碼":"วางรหัสเปิดใช้งานที่ได้รับทางอีเมล",
@@ -3281,10 +3314,10 @@ var EXACT_TH={
 "年費會員":"สมาชิกรายปี",
 "開通碼格式不對：應該是 4 組、每組 8 個英文字母或數字，用「-」連起來（共 32 碼），例如 A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD。請確認貼上的是 Gumroad Email 裡的開通碼，不是訂單編號。免費版不受影響。":"รูปแบบรหัสเปิดใช้งานไม่ถูก: ควรเป็น 4 กลุ่ม กลุ่มละ 8 ตัวอักษรภาษาอังกฤษหรือตัวเลข เชื่อมด้วย “-” (รวม 32 ตัว) เช่น A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD กรุณายืนยันว่าที่วางคือรหัสเปิดใช้งานในอีเมล Gumroad ไม่ใช่เลขคำสั่งซื้อ เวอร์ชันฟรีไม่ได้รับผลกระทบ",
 "正在向 Gumroad 驗證這組開通碼屬於哪個方案，請稍等…":"กำลังตรวจสอบกับ Gumroad ว่ารหัสนี้เป็นแพ็กเกจไหน กรุณารอสักครู่…",
-"連不上 Gumroad 驗證服務，開通碼還沒有被使用。請確認網路後再按一次「驗證並解鎖」；免費版照常能用。":"เชื่อมต่อบริการตรวจสอบของ Gumroad ไม่ได้ รหัสยังไม่ถูกใช้ เช็กเน็ตแล้วแตะ “ตรวจสอบและปลดล็อก” อีกครั้ง ทดลองใช้ฟรียังใช้ได้ตามปกติ",
+"連不上 Gumroad 驗證服務，開通碼還沒有被使用。請確認網路後再按一次「驗證並解鎖」；免費版照常能用。":"เชื่อมต่อบริการตรวจสอบของ Gumroad ไม่ได้ รหัสยังไม่ถูกใช้ เช็กเน็ตแล้วแตะ “ตรวจสอบและปลดล็อก” อีกครั้ง เวอร์ชันฟรียังใช้ได้ตามปกติ",
 "這組開通碼驗證不通過：可能貼錯碼、不是 interpretation 的開通碼，或已經退款。請對照 Gumroad 寄到你付款 Email 的收據信再貼一次；還沒收到信先看垃圾信匣。免費版不受影響。":"รหัสนี้ตรวจสอบไม่ผ่าน: อาจวางรหัสผิด ไม่ใช่รหัสของ interpretation หรือคืนเงินไปแล้ว เทียบกับอีเมลใบเสร็จที่ Gumroad ส่งไปอีเมลที่ใช้จ่ายของคุณแล้ววางอีกครั้ง ยังไม่ได้รับอีเมลให้ดูก่อนในจดหมายขยะ เวอร์ชันฟรีไม่ได้รับผลกระทบ",
 "這組開通碼對應的購買已經退款或有爭議，不能解鎖。如果你沒有退款，請用付款 Email 聯絡賣家確認。":"การซื้อที่ตรงกับรหัสนี้คืนเงินหรือมีข้อพิพาทแล้ว ปลดล็อกไม่ได้ ถ้าคุณไม่ได้คืนเงิน กรุณาใช้อีเมลที่ใช้จ่ายติดต่อผู้ขายเพื่อยืนยัน",
-"驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費版照常能用。":"เกิดปัญหาระหว่างตรวจสอบ รหัสยังไม่ถูกใช้ เช็กเน็ตแล้วลองอีกครั้ง ทดลองใช้ฟรียังใช้ได้ตามปกติ",
+"驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費版照常能用。":"เกิดปัญหาระหว่างตรวจสอบ รหัสยังไม่ถูกใช้ เช็กเน็ตแล้วลองอีกครั้ง เวอร์ชันฟรียังใช้ได้ตามปกติ",
 "免費試用 2 天已開始，全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次":"ทดลองใช้ฟรี 2 วันเริ่มแล้ว ใช้ได้ทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI รวม 10 ครั้ง",
 "解鎖期間已結束，已回到免費版（基本翻譯不限次數，AI 精準翻譯 10 次）":"ช่วงปลดล็อกสิ้นสุดแล้ว กลับไปเวอร์ชันฟรี (การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI 10 ครั้ง)",
 "安裝完成，去主畫面打開它吧":"ติดตั้งเสร็จแล้ว ไปเปิดที่หน้าจอหลักเลย",
@@ -3362,6 +3395,7 @@ var PRE_PATTERNS_EN=[
 [/菜單翻譯 5 次已用完/g,"Menu translation: 5 free uses used up"],
 [/學語言翻譯 30 次已用完/g,"Language learning: 30 free uses used up"],
 [/聊天翻譯 20 次已用完/g,"Chat translation: 20 free uses used up"],
+[/^這台手機沒有安裝「(.+?)」語音，改用線上語音朗讀（需要網路）。$/,"This phone doesn't have the $1 voice installed. Using online voice instead (internet required)."]
 ];
 var POST_PATTERNS_EN=[
 [/^(\d+) 天 (\d+) 小時$/,"$1d $2h"],
@@ -3392,18 +3426,19 @@ var PRE_PATTERNS_TH=[
 [/全部功能都能用、一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"ใช้ได้ทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ช่วงทดลองใช้รวม 10 ครั้ง (เหลือ $1 ครั้ง)"],
 [/全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 (\d+)／10 次）/g,"ปลดล็อกทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ตามยอดคงเหลือช่วงทดลองใช้ (เหลือ $1/10 ครั้ง)"],
 [/免費試用中：一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"ทดลองใช้ฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ช่วงทดลองใช้รวม 10 ครั้ง (เหลือ $1 ครั้ง)"],
-[/菜單翻譯還剩 (\d+)／5 次/g,"แปลเมนู: เหลือฟรี $1/5 ครั้ง"],
+[/菜單翻譯還剩 (\d+)／5 次/g,"แปลเมนู: เหลืออีก $1/5 ครั้ง"],
 [/菜單翻譯不限次數/g,"แปลเมนูไม่จำกัดครั้ง"],
-[/學語言翻譯還剩 (\d+)／30 次/g,"แปลเพื่อเรียนภาษา: เหลือฟรี $1/30 ครั้ง"],
+[/學語言翻譯還剩 (\d+)／30 次/g,"แปลเพื่อเรียนภาษา: เหลืออีก $1/30 ครั้ง"],
 [/學語言翻譯不限次數/g,"แปลสำหรับการเรียนไม่จำกัดครั้ง"],
-[/聊天翻譯還剩 (\d+)／20 次/g,"แปลแชท: เหลือฟรี $1/20 ครั้ง"],
+[/聊天翻譯還剩 (\d+)／20 次/g,"แปลแชท: เหลืออีก $1/20 ครั้ง"],
 [/聊天翻譯不限次數/g,"แปลแชทไม่จำกัดครั้ง"],
 [/免費版：基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 (\d+) 次）、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。雙向對話免費（一般翻譯）。/g,"เวอร์ชันฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ฟรี 10 ครั้ง (เหลือ $1 ครั้ง) แปลเมนู 5 ครั้ง แปลเพื่อเรียนภาษา 30 ครั้ง แปลแชท 20 ครั้ง ใช้หมดแล้วจะเหลือแค่การแปลพื้นฐานฟรี สนทนาสองทางใช้ฟรี (แปลพื้นฐาน)"],
 [/基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 (\d+) 次）、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。/g,"การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ฟรี 10 ครั้ง (เหลือ $1 ครั้ง) แปลเมนู 5 ครั้ง แปลเพื่อเรียนภาษา 30 ครั้ง แปลแชท 20 ครั้ง ใช้หมดแล้วจะเหลือแค่การแปลพื้นฐานฟรี"],
 [/免費版：基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 (\d+) 次）。/g,"เวอร์ชันฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ฟรี 10 ครั้ง (เหลือ $1 ครั้ง)"],
 [/菜單翻譯 5 次已用完/g,"แปลเมนู: ใช้ฟรี 5 ครั้งหมดแล้ว"],
 [/學語言翻譯 30 次已用完/g,"แปลเพื่อเรียนภาษา: ใช้ฟรี 30 ครั้งหมดแล้ว"],
-[/聊天翻譯 20 次已用完/g,"แปลแชท: ใช้ฟรี 20 ครั้งหมดแล้ว"]
+[/聊天翻譯 20 次已用完/g,"แปลแชท: ใช้ฟรี 20 ครั้งหมดแล้ว"],
+[/^這台手機沒有安裝「(.+?)」語音，改用線上語音朗讀（需要網路）。$/,"โทรศัพท์เครื่องนี้ไม่ได้ติดตั้งเสียง「$1」 จะใช้เสียงออนไลน์อ่านแทน (ต้องใช้อินเทอร์เน็ต)"]
 ];
 var POST_PATTERNS_TH=[
 [/^(\d+) 天 (\d+) 小時$/,"$1 วัน $2 ชม."],
