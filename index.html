@@ -239,7 +239,7 @@ nav.tabs button:nth-child(5).on{color:var(--pink)}
   body{display:flex;flex-direction:column;padding-bottom:48px}
   header.langbar{order:0}
   nav.tabs{order:1;position:sticky;top:132px;left:auto;right:auto;bottom:auto;transform:none;
-    align-self:center;margin:14px auto 0;z-index:29;border:1px solid var(--line);
+    align-self:center;width:100%;max-width:1080px;justify-content:center;margin:14px auto 0;z-index:29;border:1px solid var(--line);
     border-radius:999px;box-shadow:var(--shadow);padding:5px}
   main.wrap{order:2;width:100%}
   nav.tabs button{flex:none;padding:8px 20px;border-radius:999px;flex-direction:row;font-size:14px;min-height:46px}
@@ -986,17 +986,22 @@ function translateAI(text,from,to){
 function translateGoogle(text,from,to){
   /* 來源語言用 auto：之前強制指定 sl 時，輸入文字跟選的語言對不上就會翻出亂碼
      （例如來源選泰文、輸入中文「你好，謝謝你」，Google 會回 "It's the same thing"），
-     改讓 Google 自己判斷輸入是什麼語言。 */
-  var url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto"+
-    "&tl="+encodeURIComponent(to)+"&dt=t&q="+encodeURIComponent(text);
-  return fetchWithTimeout(url,{credentials:"omit"},12000)
-  .then(function(r){if(!r.ok)throw new Error("gtx "+r.status);return r.json()})
-  .then(function(d){
-    if(!d||!d[0])throw new Error("no result");
-    var out=d[0].map(function(seg){return seg&&seg[0]?seg[0]:""}).join("");
-    if(!out)throw new Error("empty");
-    return out;
-  });
+     改讓 Google 自己判斷輸入是什麼語言。
+     兩個主機輪著試：translate.googleapis.com 常被擋或限流（429），
+     translate.google.com 是同一服務、不同主機，實測擋的情況不一樣，互為備援。 */
+  var tryHost=function(host){
+    var url="https://"+host+"/translate_a/single?client=gtx&sl=auto"+
+      "&tl="+encodeURIComponent(to)+"&dt=t&q="+encodeURIComponent(text);
+    return fetchWithTimeout(url,{credentials:"omit"},12000)
+    .then(function(r){if(!r.ok)throw new Error("gtx "+r.status);return r.json()})
+    .then(function(d){
+      if(!d||!d[0])throw new Error("no result");
+      var out=d[0].map(function(seg){return seg&&seg[0]?seg[0]:""}).join("");
+      if(!out)throw new Error("empty");
+      return out;
+    });
+  };
+  return tryHost("translate.googleapis.com").catch(function(){return tryHost("translate.google.com")});
 }
 function translateMyMemory(text,from,to){
   var url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+
@@ -1910,12 +1915,17 @@ $("articleBtn").addEventListener("click",function(){
     var o=$("articleOutput");o.textContent=out.join("\n\n");o.style.display="block";
   }
   function articleFinish(){btn.disabled=false;btn.textContent="整段翻譯"}
-  runArticle().then(function(out){articleDone(out);articleFinish()}).catch(function(){
-    btn.textContent="重試中…";
-    setTimeout(function(){
-      runArticle().then(function(out){articleDone(out);articleFinish()}).catch(function(){showErr("articleErr",NET_ERR);articleFinish()});
-    },1500);
-  });
+  /* 免費接口常被短時間限流：失敗就隔 3 秒再試，最多重試 2 次；
+     已翻好的段落會走快取重用，只重翻失敗的段落。 */
+  var tries=0;
+  function tryArticle(){
+    runArticle().then(function(out){articleDone(out);articleFinish()}).catch(function(){
+      tries++;
+      if(tries<=2){btn.textContent="重試中…（第"+tries+"次）";setTimeout(tryArticle,3000);}
+      else{showErr("articleErr",NET_ERR);articleFinish();}
+    });
+  }
+  tryArticle();
 });
 
 /* ---------- 聊天翻譯框 ---------- */
