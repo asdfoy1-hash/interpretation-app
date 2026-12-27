@@ -764,6 +764,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
   <p class="creator-text">摸魚大隊｜黃色小鴨翻譯 App，中英泰一支搞定。</p>
 </section>
 </main>
+<footer style="text-align:center;color:#9a8f7a;font-size:12px;padding:18px 0 96px">interpretation ・ v<span id="appVersion"></span></footer>
 
 <nav class="tabs" aria-label="主要功能">
   <button data-tab="translate" data-premium="1" class="on"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M5.5 8.5c1.2 3 4 5.8 7 7M13 21l4.5-10L22 21M14.8 17h5.4"/></svg>翻譯</button>
@@ -1905,27 +1906,36 @@ $("articleBtn").addEventListener("click",function(){
   if(!text){toast("先貼上文章");return}
   var btn=this;btn.disabled=true;btn.textContent="翻譯中…";showErr("articleErr","");
   var paras=text.split(/\n\s*\n/).filter(Boolean);
-  function runArticle(){
-    return mapLimit(paras,3,function(para){
-      return translateText(para.replace(/\n/g," "),src(),tgt(),null,true);
-    });
+  /* 文章逐段依序翻譯（段與段之間停 600ms），避免一次併發太多請求被免費接口限流；
+     單一段失敗時隔 3 秒重試一次，再失敗就保留原文繼續翻其他段，不要整篇失敗。 */
+  function translatePara(para){
+    return translateText(para.replace(/\n/g," "),src(),tgt(),null,true)
+      .catch(function(){
+        return new Promise(function(res){setTimeout(res,3000)}).then(function(){
+          return translateText(para.replace(/\n/g," "),src(),tgt(),null,true);
+        });
+      });
   }
-  function articleDone(out){
+  function runArticle(){
+    var out=new Array(paras.length),failed=[];
+    var chain=Promise.resolve();
+    paras.forEach(function(para,i){
+      chain=chain.then(function(){
+        return translatePara(para).then(function(r){out[i]=r},function(){out[i]=para;failed.push(i+1)});
+      }).then(function(){
+        if(i<paras.length-1)return new Promise(function(res){setTimeout(res,600)});
+      });
+    });
+    return chain.then(function(){return {out:out,failed:failed}});
+  }
+  function articleDone(res){
     learnUseOnce();renderEntitlement();
-    var o=$("articleOutput");o.textContent=out.join("\n\n");o.style.display="block";
+    var o=$("articleOutput");o.textContent=res.out.join("\n\n");o.style.display="block";
+    if(res.failed.length)toast("第 "+res.failed.join("、")+" 段翻譯失敗，已保留原文，稍後可再按一次");
+    else toast("文章翻譯完成");
   }
   function articleFinish(){btn.disabled=false;btn.textContent="整段翻譯"}
-  /* 免費接口常被短時間限流：失敗就隔 3 秒再試，最多重試 2 次；
-     已翻好的段落會走快取重用，只重翻失敗的段落。 */
-  var tries=0;
-  function tryArticle(){
-    runArticle().then(function(out){articleDone(out);articleFinish()}).catch(function(){
-      tries++;
-      if(tries<=2){btn.textContent="重試中…（第"+tries+"次）";setTimeout(tryArticle,3000);}
-      else{showErr("articleErr",NET_ERR);articleFinish();}
-    });
-  }
-  tryArticle();
+  runArticle().then(function(res){articleDone(res);articleFinish()});
 });
 
 /* ---------- 聊天翻譯框 ---------- */
@@ -2570,12 +2580,51 @@ document.addEventListener("keydown",function(e){
   if(e.key!=="Escape")return;
   document.querySelectorAll(".modal.open").forEach(function(m){m.classList.remove("open")});
 });
+/* ---------- 自動更新 ----------
+   版本號 APP_VERSION 每次上架改一次；Service Worker 的快取名稱跟著版本走。
+   新版上線後：開啟 App 時自動檢查，有新版就提示並自動重整；App 開著時每 30 分鐘
+   檢查一次，切回來時也檢查一次。離線時照常用快取的舊版，不會卡住。 */
+var APP_VERSION="2026-12-27.4";
+window.APP_VERSION=APP_VERSION;
+(function(){var _av=document.getElementById("appVersion");if(_av)_av.textContent=APP_VERSION;})();
+var SW_TEMPLATE="/* interpretation offline cache.\n   App shell is cached so the installed app opens offline and repeat\n   visits load instantly; translation, OCR language data, and Gumroad\n   verification always go to the network and are never cached here.\n   Phrasebook + word cards are built into the page and work offline. */\nvar CACHE = \"interpretation-__APP_VERSION__\";\nvar SHELL = [\n  \"../index.html\",\n  \"manifest.webmanifest\",\n  \"app-duck.jpg\",\n  \"icon-192.png\",\n  \"icon-512.png\",\n  \"icon-maskable-512.png\",\n  \"apple-touch-icon.png\"\n];\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(CACHE).then(function (c) {\n      /* One missing asset must not block the whole offline shell. */\n      return Promise.all(SHELL.map(function (url) {\n        return c.add(url).catch(function () { return null; });\n      }));\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.map(function (k) {\n        return k === CACHE ? null : caches.delete(k);\n      }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  /* Cross-origin (translation APIs, OCR CDN, fonts, Gumroad):\n     let the browser handle it directly, never intercept or cache. */\n  if (url.origin !== self.location.origin) return;\n\n  if (e.request.mode === \"navigate\") {\n    /* Page: network first so updates arrive immediately,\n       cached shell as the offline fallback. */\n    e.respondWith(\n      fetch(e.request).then(function (res) {\n        if (res && res.ok) {\n          var copy = res.clone();\n          caches.open(CACHE).then(function (c) { c.put(\"../index.html\", copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"../index.html\", { ignoreSearch: true });\n      })\n    );\n    return;\n  }\n\n  /* Same-origin static assets: cache first for instant repeat loads,\n     refreshed in the background (stale-while-revalidate). */\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      var refresh = fetch(e.request).then(function (res) {\n        if (res && res.ok) {\n          var copy = res.clone();\n          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () { return hit; });\n      return hit || refresh;\n    })\n  );\n});\n";
+function swUrlFor(version){
+  var src=SW_TEMPLATE.split("__APP_VERSION__").join(version);
+  return "data:application/javascript;base64,"+btoa(unescape(encodeURIComponent(src)));
+}
+window.swUrlFor=swUrlFor;
+function applyAppUpdate(){
+  /* 新版 Service Worker 接管後重整一次，之後這個版本不再重整，避免循環 */
+  try{
+    if(sessionStorage.getItem("sw-updated-to")===APP_VERSION)return;
+    sessionStorage.setItem("sw-updated-to",APP_VERSION);
+  }catch(e){}
+  toast("發現新版本，正在自動更新…");
+  setTimeout(function(){location.reload()},1200);
+}
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
   /* 等首屏載入完再註冊離線快取，不跟翻譯介面搶頻寬 */
   window.addEventListener("load",function(){
-    navigator.serviceWorker.register("data:application/javascript;base64,LyogaW50ZXJwcmV0YXRpb24gb2ZmbGluZSBjYWNoZS4KICAgQXBwIHNoZWxsIGlzIGNhY2hlZCBzbyB0aGUgaW5zdGFsbGVkIGFwcCBvcGVucyBvZmZsaW5lIGFuZCByZXBlYXQKICAgdmlzaXRzIGxvYWQgaW5zdGFudGx5OyB0cmFuc2xhdGlvbiwgT0NSIGxhbmd1YWdlIGRhdGEsIGFuZCBHdW1yb2FkCiAgIHZlcmlmaWNhdGlvbiBhbHdheXMgZ28gdG8gdGhlIG5ldHdvcmsgYW5kIGFyZSBuZXZlciBjYWNoZWQgaGVyZS4KICAgUGhyYXNlYm9vayArIHdvcmQgY2FyZHMgYXJlIGJ1aWx0IGludG8gdGhlIHBhZ2UgYW5kIHdvcmsgb2ZmbGluZS4gKi8KdmFyIENBQ0hFID0gImludGVycHJldGF0aW9uLXY2IjsKdmFyIFNIRUxMID0gWwogICIuLi9pbmRleC5odG1sIiwKICAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICJhcHAtZHVjay5qcGciLAogICJpY29uLTE5Mi5wbmciLAogICJpY29uLTUxMi5wbmciLAogICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhcHBsZS10b3VjaC1pY29uLnBuZyIKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIE9uZSBtaXNzaW5nIGFzc2V0IG11c3Qgbm90IGJsb2NrIHRoZSB3aG9sZSBvZmZsaW5lIHNoZWxsLiAqLwogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoU0hFTEwubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gYy5hZGQodXJsKS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBudWxsOyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGUpIHsKICBpZiAoZS5yZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChlLnJlcXVlc3QudXJsKTsKICAvKiBDcm9zcy1vcmlnaW4gKHRyYW5zbGF0aW9uIEFQSXMsIE9DUiBDRE4sIGZvbnRzLCBHdW1yb2FkKToKICAgICBsZXQgdGhlIGJyb3dzZXIgaGFuZGxlIGl0IGRpcmVjdGx5LCBuZXZlciBpbnRlcmNlcHQgb3IgY2FjaGUuICovCiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CgogIGlmIChlLnJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgLyogUGFnZTogbmV0d29yayBmaXJzdCBzbyB1cGRhdGVzIGFycml2ZSBpbW1lZGlhdGVseSwKICAgICAgIGNhY2hlZCBzaGVsbCBhcyB0aGUgb2ZmbGluZSBmYWxsYmFjay4gKi8KICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dCgiLi4vaW5kZXguaHRtbCIsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiBTYW1lLW9yaWdpbiBzdGF0aWMgYXNzZXRzOiBjYWNoZSBmaXJzdCBmb3IgaW5zdGFudCByZXBlYXQgbG9hZHMsCiAgICAgcmVmcmVzaGVkIGluIHRoZSBiYWNrZ3JvdW5kIChzdGFsZS13aGlsZS1yZXZhbGlkYXRlKS4gKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciByZWZyZXNoID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IHJlZnJlc2g7CiAgICB9KQogICk7Cn0pOwo=",{scope:"./"}).catch(function(){
-      return navigator.serviceWorker.register("data:application/javascript;base64,LyogaW50ZXJwcmV0YXRpb24gb2ZmbGluZSBjYWNoZS4KICAgQXBwIHNoZWxsIGlzIGNhY2hlZCBzbyB0aGUgaW5zdGFsbGVkIGFwcCBvcGVucyBvZmZsaW5lIGFuZCByZXBlYXQKICAgdmlzaXRzIGxvYWQgaW5zdGFudGx5OyB0cmFuc2xhdGlvbiwgT0NSIGxhbmd1YWdlIGRhdGEsIGFuZCBHdW1yb2FkCiAgIHZlcmlmaWNhdGlvbiBhbHdheXMgZ28gdG8gdGhlIG5ldHdvcmsgYW5kIGFyZSBuZXZlciBjYWNoZWQgaGVyZS4KICAgUGhyYXNlYm9vayArIHdvcmQgY2FyZHMgYXJlIGJ1aWx0IGludG8gdGhlIHBhZ2UgYW5kIHdvcmsgb2ZmbGluZS4gKi8KdmFyIENBQ0hFID0gImludGVycHJldGF0aW9uLXY2IjsKdmFyIFNIRUxMID0gWwogICIuLi9pbmRleC5odG1sIiwKICAibWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICJhcHAtZHVjay5qcGciLAogICJpY29uLTE5Mi5wbmciLAogICJpY29uLTUxMi5wbmciLAogICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhcHBsZS10b3VjaC1pY29uLnBuZyIKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIE9uZSBtaXNzaW5nIGFzc2V0IG11c3Qgbm90IGJsb2NrIHRoZSB3aG9sZSBvZmZsaW5lIHNoZWxsLiAqLwogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoU0hFTEwubWFwKGZ1bmN0aW9uICh1cmwpIHsKICAgICAgICByZXR1cm4gYy5hZGQodXJsKS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBudWxsOyB9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGUpIHsKICBpZiAoZS5yZXF1ZXN0Lm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChlLnJlcXVlc3QudXJsKTsKICAvKiBDcm9zcy1vcmlnaW4gKHRyYW5zbGF0aW9uIEFQSXMsIE9DUiBDRE4sIGZvbnRzLCBHdW1yb2FkKToKICAgICBsZXQgdGhlIGJyb3dzZXIgaGFuZGxlIGl0IGRpcmVjdGx5LCBuZXZlciBpbnRlcmNlcHQgb3IgY2FjaGUuICovCiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CgogIGlmIChlLnJlcXVlc3QubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgLyogUGFnZTogbmV0d29yayBmaXJzdCBzbyB1cGRhdGVzIGFycml2ZSBpbW1lZGlhdGVseSwKICAgICAgIGNhY2hlZCBzaGVsbCBhcyB0aGUgb2ZmbGluZSBmYWxsYmFjay4gKi8KICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKGUucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dCgiLi4vaW5kZXguaHRtbCIsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2goIi4uL2luZGV4Lmh0bWwiLCB7IGlnbm9yZVNlYXJjaDogdHJ1ZSB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiBTYW1lLW9yaWdpbiBzdGF0aWMgYXNzZXRzOiBjYWNoZSBmaXJzdCBmb3IgaW5zdGFudCByZXBlYXQgbG9hZHMsCiAgICAgcmVmcmVzaGVkIGluIHRoZSBiYWNrZ3JvdW5kIChzdGFsZS13aGlsZS1yZXZhbGlkYXRlKS4gKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciByZWZyZXNoID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IHJlZnJlc2g7CiAgICB9KQogICk7Cn0pOwo=");
+    var hadController=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register(swUrlFor(APP_VERSION),{scope:"./"}).then(function(reg){
+      if(reg.waiting&&navigator.serviceWorker.controller)applyAppUpdate();
+      reg.addEventListener("updatefound",function(){
+        var nw=reg.installing;
+        if(!nw)return;
+        nw.addEventListener("statechange",function(){
+          if(nw.state==="installed"&&navigator.serviceWorker.controller)applyAppUpdate();
+        });
+      });
+      setInterval(function(){reg.update().catch(function(){})},30*60*1000);
+      document.addEventListener("visibilitychange",function(){
+        if(!document.hidden)reg.update().catch(function(){});
+      });
+    }).catch(function(){
+      return navigator.serviceWorker.register(swUrlFor(APP_VERSION));
     }).catch(function(){/* 靜態託管若限制範圍，App 本體照常運作 */});
+    navigator.serviceWorker.addEventListener("controllerchange",function(){
+      if(hadController)applyAppUpdate();
+    });
   });
 }
 })();
