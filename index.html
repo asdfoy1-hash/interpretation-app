@@ -235,12 +235,12 @@ nav.tabs button:nth-child(5).on{color:var(--pink)}
 .talk.flip{background:linear-gradient(135deg,#35b35c,#1e7d3c);border-color:#1e7d3c}
 @media(min-width:900px){
   html{scroll-padding-top:202px;scroll-padding-bottom:60px}
-  button,textarea,input,select,.card{scroll-margin-top:202px;scroll-margin-bottom:60px}
+  button,textarea,input,select,.card,.panel{scroll-margin-top:202px;scroll-margin-bottom:60px}
   body{display:flex;flex-direction:column;padding-bottom:48px}
   header.langbar{order:0}
-  nav.tabs{order:1;position:sticky;top:132px;left:auto;right:auto;bottom:auto;transform:none;
-    align-self:center;width:100%;max-width:1080px;justify-content:center;margin:14px auto 0;z-index:29;border:1px solid var(--line);
-    border-radius:999px;box-shadow:var(--shadow);padding:5px}
+  nav.tabs{order:1;position:sticky;top:132px;left:0;right:0;bottom:auto;transform:none;
+    align-self:stretch;width:100%;max-width:none;justify-content:center;margin:0;z-index:29;border:1px solid var(--line);
+    border-left:none;border-right:none;border-radius:0;box-shadow:var(--shadow);padding:5px}
   main.wrap{order:2;width:100%}
   nav.tabs button{flex:none;padding:8px 20px;border-radius:999px;flex-direction:row;font-size:14px;min-height:46px}
   nav.tabs button.on{background:var(--teal-soft)}
@@ -302,7 +302,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .activate-msg.show{display:block}
 .activate-msg.ok{background:var(--teal-soft);color:#145c2c}
 .activate-msg.bad{background:var(--coral-soft);color:#8a3d00}
-/* 分享獎勵 */
+/* 分享給好友 */
 .share-card{margin-top:14px;border:2px solid var(--duck-deep);border-radius:22px;padding:15px 16px;
   background:linear-gradient(120deg,#fff,#fff8dc 55%,#eaf9ec);box-shadow:var(--shadow);
   display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -345,7 +345,7 @@ nav.tabs button.locked{opacity:.72}
   background:var(--duck);border:2px solid var(--duck-deep);display:grid;place-items:center}
 .lock-overlay h3{margin:0 0 5px;font-size:18px;font-weight:900}
 .lock-overlay p{margin:0 0 13px;color:#5c4a08;font-size:13.5px;font-weight:700;line-height:1.55}
-/* 試用到期全鎖：覆蓋全部功能分頁，方案/分享卡片在頁面最下面不受影響 */
+/* 已移除：免費版永久可用，不再鎖定功能分頁 */
 .feature-lock{align-items:flex-start;border-radius:0;padding:26px 16px}
 .feature-lock .lock-box{position:sticky;top:218px;background:rgba(255,255,255,.94);
   border:2px solid var(--duck-deep);border-radius:22px;padding:22px 20px;
@@ -469,7 +469,8 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
         <button class="chip on" id="preciseChip">AI 精準翻譯</button>
         <button class="chip" id="basicChip">基本翻譯</button>
       </div>
-      <p class="access-note" id="accessNote">免費試用 2 天期間，一般翻譯不限次數，AI 精準翻譯共 10 次。</p>
+      <p class="access-note" id="accessNote">免費版：一般翻譯不限次數，AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩一般翻譯免費。</p>
+      <p class="access-note">提醒：免費翻譯會把文字傳給 Google／MyMemory，Google 可能用來改善服務，請勿輸入姓名、電話、地址、密碼等個人資料。</p>
       <div class="row" style="margin-top:11px">
         <button class="iconbtn" id="micBtn" aria-label="語音輸入" title="語音輸入">🎙</button>
         <button class="iconbtn" id="clearBtn" aria-label="清除" title="清除">✕</button>
@@ -616,6 +617,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
     <div class="badge">App 內每日單字卡<b id="widgetStreak"></b>每天一字</div>
   </div>
   <p class="count" style="margin:8px 4px 0">這是 App 內每日單字卡：每天打開 interpretation 就看到一個新單字。這張卡只在 App 裡顯示，不能放到手機桌面；想從桌面快速打開，請用上方「安裝 App」把 interpretation 加到主畫面。</p>
+  <p class="count" id="learnQuotaNote" style="margin:6px 4px 0"></p>
 
   <div class="card">
     <h2>單字卡 📖</h2>
@@ -642,7 +644,6 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
     </div>
   </div>
 
-  <p class="count" id="learnQuotaNote" style="margin:6px 4px 0"></p>
   <div class="grid2">
     <div class="card">
       <h2>影片字幕翻譯（貼 SRT）</h2>
@@ -689,17 +690,8 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
 <!-- ============ 聊天短句 ============ -->
 <section class="panel" id="panel-chat">
   <div class="card lock-wrap" id="keyboardCard">
-    <div class="lock-overlay" id="keyboardLock">
-      <div class="lock-box">
-        <div class="lock-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2e00" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>聊天翻譯框已鎖定</h3>
-        <p>免費試用已結束，全部功能已鎖定。買旅遊通行證（NT$99／10 天），輸入開通碼就能再啟動；下面的旅遊常用短句也一併鎖定，解鎖後就能用。</p>
-        <button class="btn coral" data-open-sub="keyboard">看方案・通行證 NT$99／10 天</button>
-      </div>
-    </div>
     <h2>聊天翻譯框 💬</h2>
     <p class="sub">在 App 裡打中文、按送出，馬上變成對方語言，再按「複製」貼到 LINE／訊息就能用。語言在最上方選：<span class="count" id="chatPair"></span></p>
-    <p class="count" id="chatQuotaNote" style="margin:6px 2px 0"></p>
     <div class="notice"><b>先說清楚：</b>這是 App 內的聊天翻譯框，不是可安裝的系統鍵盤。只能在 interpretation 裡打字翻譯，不能在 LINE 裡打字就自動翻；翻完請按每句下面的「複製」，再貼到 LINE 送出。</div>
     <div class="chatbox" id="chatBox">
       <div class="bubble"><div class="orig">範例</div><div class="trans" id="chatExample">こんにちは、元気ですか？</div></div>
@@ -709,6 +701,7 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
       <button class="btn coral" id="chatSend">翻譯送出</button>
     </div>
     <div class="err" id="chatErr"></div>
+    <p class="count" id="chatQuotaNote" style="margin:6px 2px 0"></p>
   </div>
 
   <div class="card">
@@ -720,42 +713,29 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
 </section>
 
 </div>
-<div class="lock-overlay feature-lock" id="featureLock" role="alertdialog" aria-labelledby="featureLockTitle">
-  <div class="lock-box">
-    <div class="lock-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2e00" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-    <h3 id="featureLockTitle">免費試用已結束，全部功能已鎖定</h3>
-    <p>2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。</p>
-    <div class="row" style="justify-content:center">
-      <button class="btn coral" data-open-sub="">看方案・通行證 NT$99／10 天</button>
-      <button class="btn ghost" id="featureLockCodeBtn">已付費？輸入開通碼</button>
-    </div>
-    <p class="lock-hint">方案狀態、輸入開通碼和分享獎勵都在頁面最下面，往下滑就看得到。</p>
-  </div>
-</div>
-</div>
 
 <p class="foot">即時翻譯由線上翻譯服務提供（雙引擎自動備援），需要網路；常用短句與單字卡離線可用。<br>語音輸入與朗讀使用你裝置內建功能，支援程度依瀏覽器而異。</p>
 
-<!-- ============ 試用 / 訂閱狀態 ============ -->
+<!-- ============ 免費版 / 訂閱狀態 ============ -->
 <section class="trial-banner" id="trialBanner" aria-live="polite">
-  <div class="trial-days"><b id="trialDaysNum">2</b><span id="trialDaysUnit">天試用</span></div>
+  <div class="trial-days"><b id="trialDaysNum">10</b><span id="trialDaysUnit">次 AI 免費</span></div>
   <div class="trial-main">
-    <div class="trial-title" id="trialTitle">免費試用中，全部功能都能用</div>
-    <div class="trial-detail" id="trialDetail">拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。</div>
+    <div class="trial-title" id="trialTitle">免費版</div>
+    <div class="trial-detail" id="trialDetail">基本翻譯不限次數，AI 精準翻譯免費 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。</div>
     <div class="trial-track" id="trialTrack"><div class="trial-fill" id="trialFill" style="width:100%"></div></div>
   </div>
   <div class="trial-cta"><button class="btn coral" id="trialCta">看方案・通行證 NT$99／10 天</button><button class="btn ghost small" id="codeCta">已付費？輸入開通碼</button></div>
 </section>
 
-<!-- ============ 分享獎勵 ============ -->
+<!-- ============ 分享給好友 ============ -->
 <section class="share-card" data-share-card aria-live="polite">
   <img class="share-duck" src="data:image/jpeg;base64,/9j/4QD7RXhpZgAATU0AKgAAAAgABQEAAAQAAAABAAABYgEBAAQAAAABAAABJodpAAQAAAABAAAAXgESAAQAAAABAAAAAAEyAAIAAAAUAAAASgAAAAAyMDI2OjEyOjIzIDIwOjU0OjMyAAAEkAMAAgAAABQAAACUkpEAAgAAAAQ2OTAApCAAAgAAACUAAACokggABAAAAAEAAAAAAAAAADIwMjY6MTI6MjMgMjA6NTQ6MzIAY2Y5MjQxYTMtN2I4MC00M2YxLTk5ODYtNzVkYWY4Njk0ZjgyAAABATIAAgAAABQAAADfAAAAADIwMjY6MTI6MjMgMjA6NTQ6MzIA/+AAEEpGSUYAAQEAAAEAAQAA/+IB2ElDQ19QUk9GSUxFAAEBAAAByAAAAAAEMAAAbW50clJHQiBYWVogB+AAAQABAAAAAAAAYWNzcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAPbWAAEAAAAA0y0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJZGVzYwAAAPAAAAAkclhZWgAAARQAAAAUZ1hZWgAAASgAAAAUYlhZWgAAATwAAAAUd3RwdAAAAVAAAAAUclRSQwAAAWQAAAAoZ1RSQwAAAWQAAAAoYlRSQwAAAWQAAAAoY3BydAAAAYwAAAA8bWx1YwAAAAAAAAABAAAADGVuVVMAAAAIAAAAHABzAFIARwBCWFlaIAAAAAAAAG+iAAA49QAAA5BYWVogAAAAAAAAYpkAALeFAAAY2lhZWiAAAAAAAAAkoAAAD4QAALbPWFlaIAAAAAAAAPbWAAEAAAAA0y1wYXJhAAAAAAAEAAAAAmZmAADypwAADVkAABPQAAAKWwAAAAAAAAAAbWx1YwAAAAAAAAABAAAADGVuVVMAAAAgAAAAHABHAG8AbwBnAGwAZQAgAEkAbgBjAC4AIAAyADAAMQA2/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYcFxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgBJgFiAwEiAAIRAQMRAf/EABwAAQABBQEBAAAAAAAAAAAAAAAGAQIEBQcDCP/EAD8QAAEEAQIEBAQDBQYFBQAAAAEAAgMEBQYRBxIhMRNBUWEUIjJxCEKBFSNSkaEWFyRDYrEzNHLB0SVFU3OS/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAQFAgMGAQf/xAAuEQACAgIBAwMDAwQDAQAAAAAAAQIDBBESBSExBhNBFCJRFTJhQnGR0SMzUrH/2gAMAwEAAhEDEQA/APsJERZmIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAERU36oBufJRTWfELTelLbKWTsTPtvZztggiMj+X1IHktNxL4g5LT2o6GmsDgxlMpdidK0SScjA0d+vmVyLXmr9QYrW2J1dmdH2cbMwfC33xnxYZYD5+zgeqrM7qEaItRf3fgl0Yzm9vwd20fxE0jquZ1bEZVjrLe9eVpjk/8AyVK+o91xvWGjMNqnGx5PGctHKBgmo5Ct8rt9t27kdwVgac40348RDgZ8Fayurqz3QWa0XQfL08Qn0PdQem9fpyovn9rRsuwpR/b3O57qqiXDDWkWtcLNbNKSjarTOgs13ncxvHupZ5K+hOM4qUfBClFxemVRU3VVmYhERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAVN0PfYKE8TuIWP0bXiqxxOv5m2eWpRi6veT5n0HusLLI1rlIyjFyekS6/dqY+s6zesxV4mDdzpHAALnOc4w4xlr4LTWIyGobG+29aM+GD/1LQ4/RWa1PZbmeJWRllc888WIrv5Yoh3Adt3KndKpUoVxXxtWGpA0bBkTA1ct1D1JGl8a+7LCnDT/AHHJ9dUuJ2uvhLY03jsFapSiWrZfZ/fs/wBPTyK6DgJchk9PivqfGxR2S0xTxHZ7JOm3MPYrddzuTumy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" width="68" height="68" loading="lazy" decoding="async" alt="interpretation 黃色小鴨圖示">
   <div class="share-main">
-    <div class="share-title">分享給好友，免費多送 1 天 <span class="share-pill" data-share-status>未領取</span></div>
-    <div class="share-detail" data-share-detail>還沒領取：透過系統分享選單分享成功，馬上多送 1 天全功能，試用期、旅遊通行證、舊訂閱都會接續加 1 天；試用已到期也會直接開始 1 天。每人限一次，以本裝置記錄為準，領過就不能再領。</div>
-    <div class="share-link-note">分享訊息會附上安裝說明：點上方「安裝 App」，把 interpretation 加到主畫面就能開始用，免費試用 2 天。</div>
+    <div class="share-title">分享給好友</div>
+    <div class="share-detail">把 interpretation 分享給好友：免費版就能試，基本翻譯不限次數、AI 精準翻譯 10 次。</div>
+    <div class="share-link-note">分享訊息會附上安裝說明：點上方「安裝 App」，把 interpretation 加到主畫面就能開始用，免費版不用付費就能試。</div>
   </div>
-  <div class="share-cta"><button class="btn coral" data-share-btn>分享給好友・領 1 天</button></div>
+  <div class="share-cta"><button class="btn coral" data-share-btn>分享給好友</button></div>
 </section>
 
 <!-- ============ 創作者簡介 ============ -->
@@ -767,11 +747,11 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
 <footer style="text-align:center;color:#9a8f7a;font-size:12px;padding:18px 0 96px">interpretation ・ v<span id="appVersion"></span></footer>
 
 <nav class="tabs" aria-label="主要功能">
-  <button data-tab="translate" data-premium="1" class="on"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M5.5 8.5c1.2 3 4 5.8 7 7M13 21l4.5-10L22 21M14.8 17h5.4"/></svg>翻譯</button>
+  <button data-tab="translate" class="on"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M5.5 8.5c1.2 3 4 5.8 7 7M13 21l4.5-10L22 21M14.8 17h5.4"/></svg>翻譯</button>
   <button data-tab="talk" data-premium="1"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8M8 8h5M21 12a9 9 0 1 1-4-7.5L21 3v5h-5"/></svg>雙向對話</button>
-  <button data-tab="photo" data-premium="1"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>拍照點餐</button>
-  <button data-tab="learn" data-premium="1"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg>學語言</button>
-  <button data-tab="chat" data-premium="1"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>聊天短句</button>
+  <button data-tab="photo"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>拍照點餐</button>
+  <button data-tab="learn"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg>學語言</button>
+  <button data-tab="chat"><span class="lock-badge" aria-hidden="true">解鎖</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>聊天短句</button>
 </nav>
 
 <div class="modal" id="bigModal" role="dialog" aria-modal="true">
@@ -819,23 +799,14 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
   <div class="sheet">
     <h3>interpretation 方案</h3>
     <p id="subTitle" style="font-size:23px;font-weight:900;text-align:center;margin:4px 0 6px">出國買通行證，一次買斷</p>
-    <p style="text-align:center;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.6;margin:0">先免費試用 2 天，全部功能、一般翻譯不限次數，AI 精準翻譯共 10 次。<br>分享給好友再免費多送 1 天（每人限一次，以本裝置記錄為準）。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。</p>
-    <div class="sub-status" id="subStatus">免費試用中，全部功能都能用。</div>
-
-    <div class="share-box" data-share-card>
-      <img class="share-duck" src="data:image/jpeg;base64,/9j/4QD7RXhpZgAATU0AKgAAAAgABQEAAAQAAAABAAABYgEBAAQAAAABAAABJodpAAQAAAABAAAAXgESAAQAAAABAAAAAAEyAAIAAAAUAAAASgAAAAAyMDI2OjEyOjIzIDIwOjU0OjMyAAAEkAMAAgAAABQAAACUkpEAAgAAAAQ2OTAApCAAAgAAACUAAACokggABAAAAAEAAAAAAAAAADIwMjY6MTI6MjMgMjA6NTQ6MzIAY2Y5MjQxYTMtN2I4MC00M2YxLTk5ODYtNzVkYWY4Njk0ZjgyAAABATIAAgAAABQAAADfAAAAADIwMjY6MTI6MjMgMjA6NTQ6MzIA/+AAEEpGSUYAAQEAAAEAAQAA/+IB2ElDQ19QUk9GSUxFAAEBAAAByAAAAAAEMAAAbW50clJHQiBYWVogB+AAAQABAAAAAAAAYWNzcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAPbWAAEAAAAA0y0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJZGVzYwAAAPAAAAAkclhZWgAAARQAAAAUZ1hZWgAAASgAAAAUYlhZWgAAATwAAAAUd3RwdAAAAVAAAAAUclRSQwAAAWQAAAAoZ1RSQwAAAWQAAAAoYlRSQwAAAWQAAAAoY3BydAAAAYwAAAA8bWx1YwAAAAAAAAABAAAADGVuVVMAAAAIAAAAHABzAFIARwBCWFlaIAAAAAAAAG+iAAA49QAAA5BYWVogAAAAAAAAYpkAALeFAAAY2lhZWiAAAAAAAAAkoAAAD4QAALbPWFlaIAAAAAAAAPbWAAEAAAAA0y1wYXJhAAAAAAAEAAAAAmZmAADypwAADVkAABPQAAAKWwAAAAAAAAAAbWx1YwAAAAAAAAABAAAADGVuVVMAAAAgAAAAHABHAG8AbwBnAGwAZQAgAEkAbgBjAC4AIAAyADAAMQA2/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYcFxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgBJgFiAwEiAAIRAQMRAf/EABwAAQABBQEBAAAAAAAAAAAAAAAGAQIEBQcDCP/EAD8QAAEEAQIEBAQDBQYFBQAAAAEAAgMEBQYRBxIhMRNBUWEUIjJxCEKBFSNSkaEWFyRDYrEzNHLB0SVFU3OS/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAQFAgMGAQf/xAAuEQACAgIBAwMDAwQDAQAAAAAAAQIDBBESBSExBhNBFCJRFTJhQnGR0SMzUrH/2gAMAwEAAhEDEQA/APsJERZmIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAERU36oBufJRTWfELTelLbKWTsTPtvZztggiMj+X1IHktNxL4g5LT2o6GmsDgxlMpdidK0SScjA0d+vmVyLXmr9QYrW2J1dmdH2cbMwfC33xnxYZYD5+zgeqrM7qEaItRf3fgl0Yzm9vwd20fxE0jquZ1bEZVjrLe9eVpjk/8AyVK+o91xvWGjMNqnGx5PGctHKBgmo5Ct8rt9t27kdwVgac40348RDgZ8Fayurqz3QWa0XQfL08Qn0PdQem9fpyovn9rRsuwpR/b3O57qqiXDDWkWtcLNbNKSjarTOgs13ncxvHupZ5K+hOM4qUfBClFxemVRU3VVmYhERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAVN0PfYKE8TuIWP0bXiqxxOv5m2eWpRi6veT5n0HusLLI1rlIyjFyekS6/dqY+s6zesxV4mDdzpHAALnOc4w4xlr4LTWIyGobG+29aM+GD/1LQ4/RWa1PZbmeJWRllc888WIrv5Yoh3Adt3KndKpUoVxXxtWGpA0bBkTA1ct1D1JGl8a+7LCnDT/AHHJ9dUuJ2uvhLY03jsFapSiWrZfZ/fs/wBPTyK6DgJchk9PivqfGxR2S0xTxHZ7JOm3MPYrddzuTumy4nqHVrcyW2tMsq61BaNTpjDRYHER4uvNLLBE53heIdyxpO4b9h2WBi9MVcZq7K6igY34jIMY1/T6eX0+6k2xXhfsMp0bFuT6IYnSO+wG6rIzscuz7s3ckjimj9Rasw+p9R6G05jtsrcyJsfGSDdkMTvPbzKlOTv6/wBDZBlz9tuz0TWh9upO3Y7efKR5rU8L7NsOs6rd/wA/kp3SB7hvszfZrR7bKQ6g1FVxOoqU2rILJitkfMI/lA9/ZfQaM22NcYp91r+xy+TlcrWor5Oq6Rz9DU+n6uaxsgfBO3fbzY7zafcLbDqFwbhtrvTGlNQ5zG/4ivgbd7xKVrwya7XEfMOYdAN12N+ptPMijlfmqDWStDmOM7QHA+Y6rqsfJjZBPfc9cfwbdFiUMjQyDOejdgstB7xSB3+yyvupKafgx0VREXp4EREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBUJ2VVb5k+iAi3FLWdPQ2k5stO3xrL3CGnWb1dPM7o1oH3UM4daUsY+R+rdUu+M1VkW88jn9W1GnqI2Dy2CwYHt1/xktZqceJgtJE1qbT9Mtw/U/35eyn8jnPeXOO5K4T1J1ZxftVst8SjS2zV6j1Di9P1PjMtdbA1x2aNi57z6NaOpKx9K6pxOpYpX4uWcmI7PZNC6Nzd/YhbCbHUJr8eQlqRSWo28scj27lg9vRZWzd9wAD5nZcU7IOPfyWOi7puh69NlTpsmx8+i0gqD91jZSo2/jLVKRxayeJ0ZPpuNlkjsUI9Ei3FpoaOPuz+R0nhKmm8vpW68UXFseQpxeIyVm/ykgdQfutDxO4gf2l0y2iMffcISB48lB7RC09C4uPsuyarzkOBpssS4vIZAPdyhlSHxHD3PsvHT+WwGrMdM6m3na393YrzxcskZ/hc0q9h1a5Q5OOyvn06mc+Xg5fQzOKwXD+zHvDaxroBG2LYOEnpt7krWcPcXoW7gYMXbwM/wDaUudLM2y13Jyb78rOu2w3CzuJ+hsNpO9jtTUcef2fHbHxsIcTGwO6B4b2Gx6roLXafmw1V+Lx7TknDd07G7l426nfzVxi5StqcoPyU2TTPF3Dfkj2X0VQwWlpdVaWyrsPmKoMghikPI8D8rmnuuw8O87LqTROMzU0fhzWYA57dunN5/ouIavsuuCDSVB0hzWYlETAP8uL/Me706Lv+n8bBhcFTxVYbRVomxtH2C6To8pzi2/AqcnWnI2A6gKqBFenoREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARFQnogK+afqonxW1SdI6Ms5SFoktuIhrMP5pHdAub47SOt7cEOZta5uwZmVokMQG8LSeoaQq3N6nTiSUZ/JJpxpWLZ3PcgdVHuI+Zdp/QmXzDNvEr1XuZv/ABbbD+uyiWiuIOQrZxmlNd12Ucm//lbbekNoex8j7K/8RsrX6Cjxgl5X5C7DA1g7v3eDsP5LbPKhOh2wfweRpasUWYnCPEuwnDfE1ph/irLDcsnbqZJDzdf0IUpAJOwG5KtEYhijgZ9MTGxtHoAAF70ntjfJYkG7YInSEfYbr5RZyzc3j+WXf/XXsjOuNbaV0X4Ueocq2CxKN2V4288m3qQFk6S1Pg9VY438HdbZhaeVw22cw+hHkvlHS+tqE3HB2r9Z133aBsSA8zOYM8m9D06ei6dwl1Rjc3x41BNpmr8NhbdYP8MN5QXN/Nt5bq96h0WirGc4eUYVzk5aZ3dV3KoEXH7JJXdVBVq1WrdRYvS+Gly2Wn8OBnRoA3c9x7NA8ysoQlZJRj5PHpG3G/qsCPE0Ys0/LwxCO1LH4cjm9A8eW48yoBh+MuFm1BVw+bw+TwTrhHw01tmzX79v5rqE0bonbO26jcEdiFNvwMnFjymtJmEbIt6MTJU6uSozUrsLJq8zCyRjhuHArmWJ05rjQWVkfpN9HLYtwLYK94kOrg+QcO4C6oi1Y2ZbjPcGLKYWL71s4hqXSmbwlL+8a7c+I1LTuNtzeCNo2w77OjaPTZfRuAyVfNYKlla7g6KzC2VpB37hRPN1GX8RcpSNDmzwPjII77haz8M92SxwxhpTkGShYlrEega47f0XcelOoWZHOFjIGfTGMU4o6giozsFVdqVIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAVHeX3VVR3kPVGDkP4lR4kGlIZB+4fl2CQb9+2yl7CAxoA6AABQz8T2Rou0/Rw0Ec9rPGw21RggZzO+Q9SfQbLfaUyRy+n6d10ckUkkTS+N7dnNdt1BC+cesO18WmXuAn7R5a201j9WYR+Pv/ALuRvz1rDej4Hjs4Fc94ZOzWq9WT5DVFuO7W0mDUrOb1bLN/8h9SAusWd/hpNh15Dt/Jc54CxsdoHKtZ/wAeTKWPF6dd9+irOn51scacW+xIdUXJErt5ieWVwhdys8j5lZGGyxE5iufNBIwxvIHUAjZaMxua4tcNiFfExxeGMBJd6LZUo1NTiu6LyzFqlU46Pmzijw01TpzPWadapNexEth01aWFu7fmPTf0K6bwE0/Q4f4S5qLVN6rUuXGhrIjIHOYweWw8z6KQ8YLJr5jBVcs+aPCPjf4pa8sY6XyDiPLZanHYjTGzbNKvUlaerHl/Pt/MlOo9YdlXGUXp/ghYnT/d/qN/Z19qLLh8ml8LFHTb2tXncpePUN77LFh1/rDEv8TO4OveqDq+Si752D15T3Xox8RIa1zD6AEI+JrpWPcXbs32G/Tr6rm31BRenX2LZdKq4633Oh6ezOPz2JhyeLsNnrSjoR3afMEeRHouCfic1XLi+IWmq8kPjU8eW3HwkdJTv/4CkVEZjSeamyunImWqdo81zGudyhzv42HyPqFGOMFBvE6zSdQpWMXqKCMtbTuN5RYZ3+R3YkeivOjypjkK2L+3/wCFLlYdlW012In+IjirQ4iXMO/DY6SpFRZ9UjdnF5I6DbyC+tNOzT2NC6es2xtYkpRl/r9IXzJwx4Iaiv5Cs7V0ceLwtWbxpWvcPEkI8ht6r6Yt5rHgxV6zS2vCwRxjbsB0XS9YyIWYjS7tldVRKU0oLsjLVCrK80c7OeJwcPZei4CSaemS2tPTLTtvuVE/wy9cRqRzT8n7amDR6dVI8tYZTxtizI4NZFE55PsButB+FqtKzh1LkJP/AHC9NYb9i47LsfRsG75yIWe/+I6uzfr18yrlY0co+YjqVcTsvoyfwURVERegIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCpv8wVVR3Tr6IwcW1mDD+IzHSWiAybEubWJ9Qfm2U1jjax5c0bc3dabj3pPJZnF0dRaeaXZrCS+PCwd5WfmZ+qx9BasoaoxLZoXGK3H8lmtINnxPHcEL5l6swrIZHvf0sv8ABsUqtIkrjuNtuhXMeGcg0xxE1Fo607kZdk/aFAu/OD9QHuum7nZQTixpi3mK9TMYV4gzuMf41OX+Lbuw+xXOYdsU3XN9pEvjsmtmjWndzPj+b1HRK1GtA7mjZ18ieqjXDjW1PVVAwzj4TNVfku0n9HxvHcgebT6qXdF5a7a3wkzLnLWtmNksfRylN9LI1IbVaQbOjlYHAr5S1dpivhrGSbFFJA2hkHNmYyRwHhO6tO2/YL62C5pxW04WWpNQwU3W6s0Xg5Ku1u5LPJ4HmQpGDkyrfH4N2LNRs+75OIYTSGZzcQtYtklGsR+7syzuDne7W7/1UqpUNZ4KNkbM627sNjHdh6fo4blbHBZDK0KTIcbDFnca0bQPilDJY2/wuB9FXJ5TUNyu9k9epgKv5rM8wfIB/pHYFX07cayGpaf9/JdQSS38mBDrLUL71nH/ALBpunrRCSWUWj4bRtv6enXZbPh1jdR6ty2MylmCaKhVsm0bUg5Wu8hHED1I9156N03LqbfF4uGxBgucPvZKYESWzv1a3fqd/MrvFOvDUqRVa8YjhiYGMaOwAGwVLdOnH37UEmyBmZbf2J7NLqF7zbaBuAButUQ76vVSjJUW22Ag8rx2K1L8TaDtuVp991txsiHBJs9xr61DT7DT0r23BED8rh1CkS1+LxxrHxZCDIRt08lnvcGjmPYKvzLIynuJDyJxnZuJoeILY36My0cr+RhqSbnft8pWf+Hl5k4Q4IlobtCQABt0BXPOP+posZo+XHMkAuZQ/Dws8w0/U7Yeix+GmvM1pbGYipYu4/Mad3ZW8SCHw5K5PQf9XXvuuu9IzVMZSn4l4KjqX7VH5Ot6vmt3M3Dia4l25A/5DsN9+5PspPHLDXhigsWWeIGgfO4Akq/ljePiI2NMjmfK7bqR5KOx4Waaw6bJzRsBdv0PU+257BdNkWXYtnKtcnL/AAkVdNUZbcnok/uqqxnKYwI3AtG223VXNO43V1CXJJmlrTKoiLI8CIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIUVD5ICjAQNj28lwDSdOnjuLGq6WQaGZV8/jwydvEhd22Hnsu2Xcu2rqCnjHs+W1G5zX+48lEOLnD6XUzq+dwNoUNQ0Oteb8sg/gf7Kj6zh/qGNKqD7onYdvsTTl4ZnsJ5R1Vz2B8exXN8PxAtY+9FhNa42fDZRz/CY5zCYZj6td7qV6izYxWAu5N7hy14HSdPYdF8muw7ce1VWx0y/j9y5RZyPXONvZ/iTYuaTlGMsYOLa1kIx1llPURkDuAO6kvD/AIuVrlo4PVEXweSh2DrDATC/fsT/AAk+hUWoZ/KaY0/iMfUqmxl8+yS4NxuZrEp2aPs0Hc/ZdQ0RoPG4LAGrdijuXrJMt6eRoJkkPU/oPJdDnV1U40YzW38fkh1WSsm2/BLopWSND2Oa5pG4IPQr0Ozhs4Ag+RWHFTEDGsg+RrRsAOwVxknj7t3C5dT0yW4J+CMZvhtpbJ23XBWlo2Hnd76khj5j7gdF5YzhhpSpK2aetNkJGncG3KZAD9j0UvZZYR16FXiRjuzt1IWXZrSkNzXbYgiigibFDG2NjRsGtGwCuPZUB/kvN88be5K0OfyzFJs9QiiGr+IWndLlrMlNIJX9GRsjJLj6BRTJcU8tNDzYbSN+RrvofY/dtKlU4d9y3CPYxnOFf7no6rLM1nTfc+ig/ELiLgdKVXOvWmzWiD4VSFwL3Hy39Fyi7qTiVq+/JisfK2BwO0kdIdGD0dJ6/ZW5Tgnqh2GktxWqk+R6vLJN3Pd07c581Oq6bVXYvqZpfwPd3Hda2RzLXdUZ7VDdSZGGcSFn+GbA0PjrRnsD6H3WU6jqi9i46NatKyjWf48/gOBncd9w/bzG63v4f8rJj8rY0fnIniaQ78srdnMcOhad+49FPNRYl+mMtFksSHNhld8gH0tPmw/6T5LqYyjXqMF2XgpbJTlP7/JlcJOLGQhsVcTqm3FcozERV8iG8rmv7ckg8iu15HGR3ZGTiQh4HTzaR9l82a/wlEQjU+Mi2o3WgZCFo6NJ7SDbsQV17gJqWTOaRNC3MZb2Mf4Ejnd3s/I79QrvEujmQdNvc08nF8kTbEUX0hLzyB3O7cADYNWczYgkeZVjRI4kPI23Xp5bK5x6I0QUIeEapzc3tlURFuMAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCtIBI9lcrT0O6M9IvqA1NQQ2G4myx+TxM+4A7teO7T7ELaaZzMOXoh4+SzH8k8R+pjh3CjGrdPZjF6gdq/STWy2XtDb9AnYWmjsQfJ6yMF8Bql37Yqw38NkoXcliN8fI4EdwQejvuqpq2FzlBefK/JK+x16ZncRtG4zWuAfjL+8UjTz17DPrhkHZwK4JxKi4haa0Pk8HqDEOy1QwljMvVPQM37yN8jsvp/ZwjA5iXAd/VYWexsOYwN3F3G7w2oHxP29HDZZZvTKMvUpx7oUZM6vtT7M+eOETY9T6/kzhaJKOn8fFUp7joJntBc4fou1MG4226lcp/DRQZjNJ5uiCXPr5qaFznfUQ0ADf9F1eN4BBPkvmXV5bynB+EW9MVGHYs81QAKvTdFS9jeWmNhO5aCnI0dgArkTSPdsp5KxzGuOxaF6K0g8p5R82x2RLbSCejgmeyh1FxVfFSx7clPUeauMrP6RiQfXM/wBgp27hvdytBsWpNUW3Sb8zoaLRHG32B7lcw4P5GPCcXLUmUkZE21NPWDnn/hyc24G/luvpI7dwd10ublyw4QrqXwRXTGyXKRBNMcOINLujbgs9fhhbJzyRSta8Sb99/NTlzfRVJVN1QX5ErnufkkRWlo5txo0gy1QGrsPEIs5i/wB8HMG3jMHVzT69FmU8hBq3QsU8ZAFmuHt/0vA/8hTe41rqkjH7crmkO37bbL544aZfUE0WR09gmVRDTsyj4mw7cNaXHYNaO6vek3StrcW/2kHOrSSmb3Q2eq2quSwGSkiiqkO5PEOwO/RwWP8Ah91ZjtL8Q85i8rkoxRexsVex+R2x+Xc/borMPw6ylu6I8k2K5Tgd4khi3+brv1bt0/msLihiI8XmcbPRpRRx22mnNDycrCD9J/QrocW/2bFJEC2da/b32fWsb2SRtljcHscNwQdwR6q9cw/Ddlbt3QcmLyMvi2MRafU599yWDYt/32/RdNYSW9fI7LsqrFZBSXyRWtFyIi2HgREQBERAEREAREQBERAEREAREQBERAEREAREQBUIBGxVUQHmS9n+of1VzHB4Dhvt7hVd9J27qNcS7F+nw8zVjGuLLcdN7oy3uDt3Cwk+KbM4rk0jT8V+JOP0diQKLq2SzM8ghrUmzDfnPm7bqAFAafF/W+Cmjsau09Ru4yQEvkxTnOlhPoWu7j7LnuicVh5sTQy3wrZ8i4eI+29xc8vPfupSZHt6hx3XzjqPq+6GRxqXZeTuML01XKndj7swNM6yyulMtqDOXNI2oNN5i6LoLZmumqcw2LnM9D328l2zHXK2QoQXqczZq87BJG9p3DgR0XIXP8bniskyxStLJGO6gg9FTgbqivi8hf4fXZC2WnO91IuP1RE7ho+yoLsj9SUruOpLzr8DM6Z9Ilxe0dl7KoPqrWuaWggqoG/mqtMry7fqqjsrAOqvHZepnjCBFTdZbPD574x6MipautWviXVoc0OatJy7sbYH5Xem/kV0DgpqeDIaYhw92285jH7w2op37ybjsfcKZ6jw2O1BiJsXlIBNXlbt7tPk4HyI9V8+6x0NkdLWzJdhu3qLT/h8tSJFmFv8MgH1Aeqvqra86hU2PUl4NEnOqXJd0fSBcRtsN0e9rW7k7L540hrzU2IgfUo26mp6Y6xeLP4dmMejt+62Gd4lcQDX3x2koax5ur5JPFI9+VRJdGyefGOmvyZrJp1ts6LxL1VXwOnLdjxGusvb4NaAH5pJHDZoA/quXaDgk05nsfRlJcb1QumIb/mg7n/dRfRklnLZ+7mdQSTWsvDN2mHK1gI6FrfLopPqu4yBmPzMe7Zqk45+nZh6H9FfYXT/AKSDh5b8lJ1DqCss9uK7I7/prc4QyYU/4skfEB/p7Lmv4m3TfAUpWPgltExGGOM/5nMOm/utbDxErYyi+w7JMrse3Y8kg2cF7cOtNZbiLqSln8jBNW05QmE0QmaQ628dth5N91bYtErZqKX+iNC3nFR12R0/gfpPIaW0vPJmXxnJZKc2rDI+rYtwNmg+ewU8i35d/U7qko5iGddu52V4AA2HQLr6oKEVFfB63sqiIthiEREAREQBERAEREAREQBERAEREAREQBERAEREAVrnNDS9x2aO5Kr57LXZHIUGyux9iUMc9vXf3UfJyI0QcpPX+zZXBzekZEl2BlKS1E4SMYCflXhj7VfNYt/PF+7kBZIx3Xp2K02Fp2ql2xj3sL6srSWvHZbfT2OfjajoXvDi55cNvRU+Fm5WVbFuOo90/wC5Ktqrri9Pv8HzTqfBz8NNYzYyw1xwGSlMlGx+WF5PWM+iz/EaR9+xXfNd4XAZ3TtihqNsHwTh1fI4N5D6g+RXzZfxGa0xZmjwtqHVmEiJLHVZA6zA30c3uQPVc16j9Nudjux/L8o6vofXYqCqu+Pk2riR0C5hqptf+8PIX/2i3H3K0UUtebm22eB2991LX6sqvbyx4/JOn7Nh+GcHE+nZdJ4KcKYbDrOrtb4eGTI3ZA+tWnbv8PGB03Hqq/090bJdsuceK0T+s9Ux41LT5Gm4U8V6efijx2YcKWVb8o5xysn2/M0n19F1WKw1/wBXQr31jw60fqzHClcxsET4f+DNXaGSQn2IXM7emeJ2hCW497dWYZnVrHnlsRt9PdSuqelLIP3MZ7X4OYpz67e0ux0wOB6g7pv6LmGI4q6elsinkzZwl3fZ0NyMs2P37KcUcxUuxtfUu17DSNwWSArkrce+h6sg0TlBS7xZt90JWGbMgG/QBI7bXN33Dh6g7qPzHtMyifdecrWSMLZAHNI6grxdYJ25RsvKawQwuc7laB1J6BY+537GSqZGdRcP9I5WQzT4qFk5/wAyH5HfzCjx4WYhhPJlsuyPqS34k7bLLzXFHS2NuzU3WzPNGNg2EcxkeT9LQO5XlSwHELiPI1s8cmlNOOP7wu/5mwz0H8IKv+m4XVMmajBtI1XvHrW5pM5zR0TeynEexV4b2JbUMEW2QsWnl0IeOzQ7zKmjeE/Ey7vXsvwtaJ3Rz9y/p9l3vR2mcNpHCw4fCVG14GdT5uefNzj5lbaxL4MDpCxz+UfS0dSvpVHTK6qkrXto5q+ULbOSice0D+H/AEzhrDMjqB5zd9p5gJBtCw+zV1ynNRb/AISq+JoiHL4bOnL7bLDZkMgXAnFvDCe/N12VlrHw3Y22qcYgsB4JcRse/XdZq9JJY8f8mXD/ANm1jZyE9d9/Mr0VhPLytJ3KvVrF9iOwiIvTwIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIC155fmPbzWBlMVSybQ6Ruztuj291sHdWlRPixnMpprQV/K4WsJrULWhu7C4RtJ2LyB3AHVRsmmq2tq1bRsrnKD3F9zI1hqKlorTTbU7ZLEnMIa0Der5pD2aFCsrxA1rp6JmX1BpuszEEtMzYZuaaBp/M4ea5NWzmUzuvdLMu6rkzUb7DpzHytaxjgO4A/7rqXF27LNw+zLp3c21VzQNlyud11Y9sKalrwWONjK6HN9y7UmVo6p4i08RdYLmDOMbcZFzECRxPQnZRPirh8dpqTG6w05AMZfq5CGM+AeVskbnAFrh2K1/C7KYzLazouxk5nbVwEcEruQjleD1HUKQ8cWPdoJ72QyymG3BKWxtLnbB4J2AVTndSs/UoxUu3YnU48VU+xNNWapt/tmTA6OwlLIZqvC2ay6bZsdcHYgE7dysfQXELK5DU79H6wxLMVlnwGWu+KTmjnb58p9Qovw1zLctxB1fnKkFyvWuNreDJYgdGX8rNj0KaxcYOLugrUJ2kdPNC4+rS1XEOtOWeqIvsyJLEXtNtHZaGPZQM0viSP3JI3d5LitW1l+IdvKXpdY2MRFUtvrwUKTgHtDTtzP+6mX4i8jmMbw5mnxT54mGdjbc0APPHCT8xHp081zv+7XROoNOx5HRuQt0bUsYLbkFlx53efON+pUrrWXHFrVcXx38mrBoUvuZ6Z/gvhM7FzX89lrM+24kleH/ADeq55pzhTl7Gq59JUrjsXaogTyZJk7v3sTvpAZ6rtGFq4/h9ovfLZaSVsDS+xZsSEl7vQb/ANAuZGxq+lkJOMgjEeOsPMH7MkdyTPpDtIAe581zODblXuenyS/JaTUYpLwbPB8O+I37bsadzmq5jp5pDjbid+9l/wBA8x7rSaynyXDHVX7M0fkLWWrSweLPBa3lNfr9R27Lsel9S4rVmE+Pwt9srHsIO3V8TiPzN8iFrcHjMToPBZTLZG18XZm5pb16w0F8o8m+w8tlDhmRlNwugl/GjPjJd0yL4WPixqfTLszgMpp2xEWFzGw7l5cPy9ex+65tBldQ5i5PiNWaiv0rrHFk1Hbwt/YHzC7v+GGtNPh8zqNsTK1LK3XS1a7D0a0dN9vLdQbjy7G614mw4KtRhMWJbz37kbdpHPP0x8w8l0eX03EpwvfS4MwwMiyeV7TXJEMl0XiXVmR0myVrMbw+Oy07yNcOx3UmpZziJpqNmWpahsZfwGh9qrZG7ZmjuG+h2WwxGGhx9VkEZeWN8nOLj/MraQsbGA1rdhv/ADXEUddyse1cJtrZ2GR07GuhqUe+js+h9R0dXaUo56gdobUYcW+bHfmafsdwvfU+SnxmK8anWNqy94jhjB6Fx8yfRcm/DC5smH1VpqVzvBp5OQMDXbFrXjfoR267qd4DDQU9RzV8bqu/MKpBs0J3CUNB7dT1C+vUZDuphNf1I+Z30qq2UfweVzJ6zwEUeSzEePuUNx8QyuCHwg+Y37gKZxytnrNmgcHB7Q5p+68suKL8dMMi2N9XkJlDxu3lHfdRfhY7xKuSkqeP+yHWf/T/ABd/o268u/5d+y2RfCxR3vZqf3R2S6BjuUOkdzPI9Oy9VRv3VVKRqCIi9PAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgKHqNl5uLSDFKA5rht8w3DgfJeqte0OAB9d140enC+N2msDpHN6e1pjcNXpww3izIS14uX5XjYOdt5bqWQTUshVbLBLBZryjcEEOa4LI4tZ2fxaejMXQpXshlmu5m2xzRRRDu9w81wPM8NbGktU0ps1lZZcFcstgmZjpHQeA5x6EDfbZcN6g6dTk5MeM+Mi8wLpQr7o7vBDUhJ8CGvG7z8NrQf6K+aWOGMyTSMjYO5eQB/VQHE6Xx+j+L78Vird2etLi/GPxE5kO5Pfqr+PUYl4c2WEkA2IQdjt0LwCuRyenSqzFjyl3fyWVdynXzRK7GocJC9jJsxRa552aDO3qf5qJ171bWHGjTtTCn42rhBJYuWYusbHOGzW83bdafXvDHRb9VYbRmExox9i3SN65f5nPeyJuw5WgnuT5rMxVO9watUreJyct7Tdi02C7XnjHPGXnYPDh17rosHpuN0/Nh7k9yIdt8rqXxRIeLly3n+JNXQd/Iy47CSU/He2J/I647zYXeg9FlNu6L0DjYMb8VRxFcdGRl3Un1Pmfut/wAb8JpfK6HsZnO1nPdQhM1aaJxZK1xHQBw69Tsub6D0Tp6voqtktS0I7tp8Rnlmt7yOa09QOvoFI9TU8bVOyb4v4NfT5Jw0l4JBk8XoriZR/eWRlK9d228E7mtY4+w81AtBaQoZLiJqHDaidYz1LCxRw0DckLxC13Xl29lK8LrrhnhMZYdi7lOjC07vjZEWF59ht1Ud4U67wBdqPJXPFhyFq6Z3xiFxe+LbaPbb2/3VHVK+qqar3x+CY0m1snOmKWjMXn7+L09Sq1MjWY34pkLC3Zp6jfyK2LsvgreStYGzYqusxNBlrTbdQR0Ox7hcw4bZ/JSa6z+Zv6Wy8UWVlBjm8LoxjOjQR9k4wXcJlrcOEq6fsnUN+Rkda06LwiOvfn+yj/RytyVBttvXf+TPnxjslOg42YjjNLidIu5cbJRdJka0T94YpPykDs0n0CgWNz9DTt3OVM82WrlJb8ksxfC4uc3foR06jZfRugdIYbRmAbDjqMMFh8bXWZSfmkft1LnHr3V9K1hcjYliysWG+LJLQwSse5zffzXeXdGV+HHGtmyrx+pfT3u2MTjmPu1L+PZfq2I313t5g/fpstDPrnCxzyR1o7t8xO5XOrV3SM5vTcea6ZleAmk7uUlswXspRpTP55aFeflhcfPp5A+yn+m8XpzBUI8NhalWGGDoI4mg7Hz3Pr91Q43omEbH70+3wXF3qZuK9uPcgP4acDk8fhMvnctUkpy5q6bEcEreV7Y9tmkjy39FNs5o/G5XKjLRWbmPvcvI+enL4bpG+jvVSDrIOUNLW+qNha1uzSW/qu6qxoV1KpLsjlLb5WWOx+WQWbReo4a82Lx2rJhirDiZW2YxLMAe4a/3UzxlKHGYuvj6w2jgYGM379Fkcjx2kKua3br3PqtldMYPaRrlNy8lWjYbKqItxgEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBUP1BVVrvX0Rg43rSQR/iBpB+4L8OfDPvzdV5cUcFkdRaejp4x8TbMdlkzTL9PyndSXjFo7LZqbG6k01JG3NYsnkY/6Z4z9TCoR/bXUdTaHJ6BzTJ29HGFnM0n2K+e9e6dmfWq+mOzoMK+p1cZMyNP4fVkutv7SammxznikKrW1gR0HY9Vs+IOnpNUaXnw8NoVZJHsc2Ut35S0g9v0Whk1/lydodA6gkP/ANOyo3WWtJm81Xhrl3eniEBU1mD1S+9XSh9xLVtMI8UzM01pTUFbWEGpNQ6jdlZ4abqkbfCDeVhIP/ZW8c2B/DXIuHeN8T2/cPC19zWWusYYshndCWaGHEobZnaed0bT58oWFqTUMXEZtbSWla1uybNiN1qwYi1kMbSCdyfNblhdQnmVyuj3MfcqVb4s61qzDXdU8IDjqhDbk9KN8Yf2LgAdiuNQcZcHi6oxGfxlqLIVGiGzC1oczdvTofRfQGpqd6PQl6ji3uFxtJ0cLm9+YN26LgWgavDy/gI6OVq0o8tCS27Hc6TeJv1JJ7rpfUtVXCErIN6/BA6dJ7kkyY1KmltX6TZkHYSsKluEuaJIQHAevsuZfh/t2qsWapY3H42474wtY+eYNlDGnYDY92qba91XisRph+D04+O3k54TBSqVPnIJG3l2AUV4N4fQ2Lw1XN3MgxubgBFkTy8hheCd28q5alWQxpyknpvsiyfFySR0jT13WFjOTw5fE0qWOjZuyWKTmMjvQKO68sRaj4h6b0hRkYLsFttyxL2MTG+QPqfRe8/FnS0d4RMNuao13JLeZATBG70Llj8Qb2iren58623VF2JnNWtVpAJub8u23U/Za8JToyoWW1tL+BYlKDimeXGTWtnN6msaVqXLMGMoER2G1yQ+xJ6EjsFFqGGwjqUkuQoyUGwdRKZSJD78ymWh+C7crpalqCXOZKhm7rPGsSHZ3MT6gqTY7gjj5bDJdQ567lomOB8DYMYdvXbuu6uxMm+xS3pM5G+qbs7S7Iz/AMOl3M39G2JcjPYsURZczHSWOsjoR6nzG/ZTrE4apj7lm1AzlfYeXu679SsmnXrUakVCjCyGGJoayNg2DAspo2AG6vK6VGMVLu0bOTXgqiIt5iEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREATv0REBYeZvYbj0QP6blrh+ivReaPSwP37NP8lb4r+bYQu+69UTQ2eLyyRro5ogWnoWubuCF5U6tCkHNpVIIOY7uEUYbuffZZapsvOKPdss5ntcS4btPp5KL6m4faJ1JYNnLYKnPYd3lA5Xn7kd1LFaWMPdoXkoKXaS2IycfBFtK6B0ZpWb4nD4arWnPTxiOZ/8yvPL8N9CZfKOyd/T1KW087vfy7c59wO6lojYBtyhUMbCCC0bH2WPsw1rSMvclvezVR4PT0WLdh2Yuiyk9vK6AQt5HD3CjlLhLw8p5IZCDTtVsrX87WkksafZpOynHhx9Pkb/ACQRs335Qjpg/KQVkl4Z4TRieAwQuMTANgWdNvssbFYx9Ot4MluSbdxJJWyAAGw6KqezHnz+Tzm9aLWMawbNGyuRFtMAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgP/Z" width="68" height="68" loading="lazy" decoding="async" alt="interpretation 黃色小鴨圖示">
-      <div class="share-main">
-        <div class="share-title">分享給好友，免費多送 1 天 <span class="share-pill" data-share-status>未領取</span></div>
-        <div class="share-detail" data-share-detail>還沒領取：透過系統分享選單分享成功，馬上多送 1 天全功能，試用期、旅遊通行證、舊訂閱都會接續加 1 天；試用已到期也會直接開始 1 天。每人限一次，以本裝置記錄為準，領過就不能再領。</div>
-      </div>
-      <div class="share-cta"><button class="btn coral" data-share-btn>分享給好友・領 1 天</button></div>
-    </div>
+    <p style="text-align:center;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.6;margin:0">免費版：一般翻譯不限次數，AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩一般翻譯免費。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。</p>
+    <div class="sub-status" id="subStatus">免費版：一般翻譯不限次數，AI 精準翻譯免費 10 次。</div>
 
     <div class="activate-box" id="activateBox">
       <h4>🔑 已付費？輸入開通碼解鎖</h4>
       <p><b>開通碼怎麼來：</b>點下面任一方案到 Gumroad 付款，付費完成後 Gumroad 會<b>自動把開通碼寄到你付款用的 Email</b>（收據信裡也有），不用等人工寄送。把信裡的開通碼貼到這裡，就會自動解鎖你買的方案。</p>
       <p><b>開通碼格式：</b>4 組、每組 8 個英文字母或數字，用「-」連起來，共 32 碼，例如 <code>A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD</code>（這只是格式範例，不能使用）。貼上時大小寫、有沒有空白都沒關係，App 會自動整理。</p>
-      <p><b>怎麼驗證：</b>按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），<b>從輸入成功當下開始算</b>，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費試用也不受影響。</p>
+      <p><b>怎麼驗證：</b>按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），<b>從輸入成功當下開始算</b>，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費版也不受影響。</p>
       <div class="activate-row">
         <input type="text" id="activateInput" placeholder="貼上 Email 收到的開通碼" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="開通碼">
         <button class="btn" id="activateBtn">驗證並解鎖</button>
@@ -862,26 +833,13 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
     </div>
     <button class="btn ghost big-cta" id="cancelSubBtn" style="display:none">到 Gumroad 管理／取消自動續訂</button>
     <div class="sub-terms">
-      <p style="margin:0 0 8px"><b>免費試用 2 天：</b>第一次打開 App 就開始，試用期全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次。到期前會提醒你。</p>
-      <p style="margin:0 0 8px"><b>試用到期全鎖：</b>免費試用 2 天到期後，全部功能鎖定（翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用），沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。</p>
-      <p style="margin:0 0 8px"><b>分享獎勵：</b>把 interpretation 分享給好友，透過系統分享選單分享成功就免費多送 1 天全功能，每人限領一次、以本裝置記錄為準，領過不能再領；只複製訊息不算分享成功、不入帳。試用期或旅遊通行證期間領取，1 天會接在目前期間結束後自動開始；舊訂閱期間領取，1 天會接在舊訂閱結束後；試用已到期領取直接開始 1 天。</p>
-      <p style="margin:0 0 8px">10 天通行證 NT$99，在 Gumroad 以美金結帳（實際金額以結帳頁為準）。付款後開通碼會寄到你的 Email，回到這裡輸入即可解鎖。</p>
-      <p style="margin:0"><b>沒收到開通碼：</b>先檢查付款 Email 的收件匣和垃圾信匣，找 Gumroad 寄的收據信；也可以登入 Gumroad 在你的購買紀錄裡查看。找到後回來貼上就能解鎖；試用期間在這之前照常能用，試用已到期就先買方案，拿到開通碼輸入後全部功能馬上再啟動。</p>
+      <p style="margin:0 0 8px"><b>免費版：</b>一般翻譯不限次數，AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次；次數用完就停，只剩一般翻譯免費。旅遊常用短句與單字卡免費。</p>
+      <p style="margin:0 0 8px">提醒：免費翻譯會把文字傳給 Google／MyMemory，Google 可能用來改善服務，請勿輸入姓名、電話、地址、密碼等個人資料。</p>
+                  <p style="margin:0 0 8px">10 天通行證 NT$99，在 Gumroad 以美金結帳（實際金額以結帳頁為準）。付款後開通碼會寄到你的 Email，回到這裡輸入即可解鎖。</p>
+      <p style="margin:0"><b>沒收到開通碼：</b>先檢查付款 Email 的收件匣和垃圾信匣，找 Gumroad 寄的收據信；也可以登入 Gumroad 在你的購買紀錄裡查看。找到後回來貼上就能解鎖；免費版在這之前照常能用。</p>
     </div>
     <div class="row" style="margin-top:18px;justify-content:center">
       <button class="btn" id="subClose">關閉</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="trialRemindModal" role="dialog" aria-modal="true" aria-labelledby="remindTitle">
-  <div class="sheet" style="max-width:440px">
-    <h3>試用到期提醒</h3>
-    <p id="remindTitle" style="font-size:22px;font-weight:900;text-align:center;margin:4px 0 10px">免費試用快到期了</p>
-    <p id="remindText" style="text-align:center;line-height:1.7;font-weight:700;color:#5c4a08;margin:0"></p>
-    <button class="btn coral big-cta" id="remindSubBtn">看方案・通行證 NT$99／10 天</button>
-    <div class="row" style="margin-top:12px;justify-content:center">
-      <button class="btn ghost" id="remindClose">繼續試用</button>
     </div>
   </div>
 </div>
@@ -891,10 +849,10 @@ body[data-ui-lang="th"] .plan-option .btn{line-height:1.35}
     <h3>分享給好友</h3>
     <div style="display:flex;align-items:center;gap:12px;margin:4px 0 12px">
       <img class="share-duck" src="data:image/jpeg;base64,/9j/4QD7RXhpZgAATU0AKgAAAAgABQEAAAQAAAABAAABYgEBAAQAAAABAAABJodpAAQAAAABAAAAXgESAAQAAAABAAAAAAEyAAIAAAAUAAAASgAAAAAyMDI2OjEyOjIzIDIwOjU0OjMyAAAEkAMAAgAAABQAAACUkpEAAgAAAAQ2OTAApCAAAgAAACUAAACokggABAAAAAEAAAAAAAAAADIwMjY6MTI6MjMgMjA6NTQ6MzIAY2Y5MjQxYTMtN2I4MC00M2YxLTk5ODYtNzVkYWY4Njk0ZjgyAAABATIAAgAAABQAAADfAAAAADIwMjY6MTI6MjMgMjA6NTQ6MzIA/+AAEEpGSUYAAQEAAAEAAQAA/+IB2ElDQ19QUk9GSUxFAAEBAAAByAAAAAAEMAAAbW50clJHQiBYWVogB+AAAQABAAAAAAAAYWNzcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAPbWAAEAAAAA0y0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJZGVzYwAAAPAAAAAkclhZWgAAARQAAAAUZ1hZWgAAASgAAAAUYlhZWgAAATwAAAAUd3RwdAAAAVAAAAAUclRSQwAAAWQAAAAoZ1RSQwAAAWQAAAAoYlRSQwAAAWQAAAAoY3BydAAAAYwAAAA8bWx1YwAAAAAAAAABAAAADGVuVVMAAAAIAAAAHABzAFIARwBCWFlaIAAAAAAAAG+iAAA49QAAA5BYWVogAAAAAAAAYpkAALeFAAAY2lhZWiAAAAAAAAAkoAAAD4QAALbPWFlaIAAAAAAAAPbWAAEAAAAA0y1wYXJhAAAAAAAEAAAAAmZmAADypwAADVkAABPQAAAKWwAAAAAAAAAAbWx1YwAAAAAAAAABAAAADGVuVVMAAAAgAAAAHABHAG8AbwBnAGwAZQAgAEkAbgBjAC4AIAAyADAAMQA2/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYcFxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgBJgFiAwEiAAIRAQMRAf/EABwAAQABBQEBAAAAAAAAAAAAAAAGAQIEBQcDCP/EAD8QAAEEAQIEBAQDBQYFBQAAAAEAAgMEBQYRBxIhMRNBUWEUIjJxCEKBFSNSkaEWFyRDYrEzNHLB0SVFU3OS/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAQFAgMGAQf/xAAuEQACAgIBAwMDAwQDAQAAAAAAAQIDBBESBSExBhNBFCJRFTJhQnGR0SMzUrH/2gAMAwEAAhEDEQA/APsJERZmIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAERU36oBufJRTWfELTelLbKWTsTPtvZztggiMj+X1IHktNxL4g5LT2o6GmsDgxlMpdidK0SScjA0d+vmVyLXmr9QYrW2J1dmdH2cbMwfC33xnxYZYD5+zgeqrM7qEaItRf3fgl0Yzm9vwd20fxE0jquZ1bEZVjrLe9eVpjk/8AyVK+o91xvWGjMNqnGx5PGctHKBgmo5Ct8rt9t27kdwVgac40348RDgZ8Fayurqz3QWa0XQfL08Qn0PdQem9fpyovn9rRsuwpR/b3O57qqiXDDWkWtcLNbNKSjarTOgs13ncxvHupZ5K+hOM4qUfBClFxemVRU3VVmYhERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAVN0PfYKE8TuIWP0bXiqxxOv5m2eWpRi6veT5n0HusLLI1rlIyjFyekS6/dqY+s6zesxV4mDdzpHAALnOc4w4xlr4LTWIyGobG+29aM+GD/1LQ4/RWa1PZbmeJWRllc888WIrv5Yoh3Adt3KndKpUoVxXxtWGpA0bBkTA1ct1D1JGl8a+7LCnDT/AHHJ9dUuJ2uvhLY03jsFapSiWrZfZ/fs/wBPTyK6DgJchk9PivqfGxR2S0xTxHZ7JOm3MPYrddzuTumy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" width="58" height="58" loading="lazy" decoding="async" alt="interpretation 黃色小鴨圖示" style="width:58px;height:58px">
-      <p id="shareModalTitle" style="font-size:20px;font-weight:900;margin:0;line-height:1.4">interpretation<br><span style="font-size:14px;color:#1e7d3c">旅遊我翻譯・分享成功多送 1 天</span></p>
+      <p id="shareModalTitle" style="font-size:20px;font-weight:900;margin:0;line-height:1.4">interpretation<br><span style="font-size:14px;color:#1e7d3c">旅遊我翻譯</span></p>
     </div>
     <div class="share-preview" id="sharePreview"></div>
-    <p style="color:var(--muted);font-size:13px;font-weight:700;line-height:1.6;margin:11px 0 0">這個裝置沒有系統分享選單：可以按下面複製訊息，再貼到 LINE／訊息傳給好友，但複製不算分享成功、不會入帳；免費多送 1 天只在透過系統分享選單分享成功時入帳。每人限一次，以本裝置記錄為準。</p>
+    <p style="color:var(--muted);font-size:13px;font-weight:700;line-height:1.6;margin:11px 0 0">這個裝置沒有系統分享選單：可以按下面複製訊息，再貼到 LINE／訊息傳給好友。</p>
     <button class="btn coral big-cta" id="shareCopyBtn">複製分享訊息</button>
     <div class="row" style="margin-top:12px;justify-content:center">
       <button class="btn ghost" id="shareClose">先不要</button>
@@ -1058,11 +1016,18 @@ function translateOne(text,from,to,mode){
 function translateText(text,from,to,mode,noCount){
   if(from===to)return Promise.resolve(text);
   var m=mode||"precise";
-  /* 試用期間 AI 精準翻譯共 10 次（整個試用期間總計）：用完自動改走一般翻譯（不限次數），
+  /* 免費版 AI 精準翻譯共 10 次（終身總計）：用完自動改走一般翻譯（不限次數），
      不讓使用者卡住；付費通行證／訂閱 AI 不限次數，不計次。失敗不計次。 */
   if(m==="precise"&&!aiPaidUnlimited()&&aiTrialLeft()<=0)m="basic";
   var counted=m==="precise"&&!aiPaidUnlimited()&&!noCount;
-  return mapLimit(chunks(text),3,function(part){
+  var parts=chunks(text);
+  /* 整句已經翻過（快取裡有）：直接回傳上次的結果，不再扣次數 */
+  var cacheKey=function(part){return m+"|"+from+"|"+to+"|"+part};
+  if(parts.length&&parts.every(function(part){return Object.prototype.hasOwnProperty.call(translateCache,cacheKey(part))})){
+    if(counted)toast("已經翻過這句了，直接用上次的結果，不扣次數");
+    return Promise.resolve(parts.map(function(part){return translateCache[cacheKey(part)]}).join(" "));
+  }
+  return mapLimit(parts,3,function(part){
     return translateOne(part,from,to,m);
   }).then(function(out){
     if(counted){aiUseOnce();if(aiTrialLeft()<=0)setTranslateMode("basic");renderEntitlement()}
@@ -1291,12 +1256,10 @@ function setTranslateMode(mode){
   $("basicChip").classList.toggle("on",mode==="basic");
 }
 $("preciseChip").addEventListener("click",function(){
-  if(!isPremium()){openSubscription("translate");return}
-  if(!aiPaidUnlimited()&&aiTrialLeft()<=0){toast("試用期間 AI 精準翻譯 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數");return}
+  if(!aiPaidUnlimited()&&aiTrialLeft()<=0){toast("AI 精準翻譯免費 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數");return}
   setTranslateMode("precise");
 });
 $("basicChip").addEventListener("click",function(){
-  if(!isPremium()){openSubscription("translate");return}
   setTranslateMode("basic");
 });
 var translating=false;
@@ -1324,9 +1287,8 @@ function doTranslate(){
     $("srcLang").dispatchEvent(new Event("change",{bubbles:true}));
   }
   var modeAtStart=translateMode;
-  if(!isPremium()){openSubscription("translate");return}
   if(modeAtStart==="precise"&&!aiPaidUnlimited()&&aiTrialLeft()<=0){
-    toast("試用期間 AI 精準翻譯 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數");
+    toast("AI 精準翻譯免費 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數");
     setTranslateMode("basic");modeAtStart="basic";
   }
   translating=true;
@@ -1486,7 +1448,6 @@ window.addEventListener("pagehide",function(){
   ocrWorker=null;ocrWorkerLang="";
 });
 $("ocrBtn").addEventListener("click",function(){
-  if(!isPremium()){openSubscription("photo");return}
   if(!photoURL){toast("先選一張照片");return}
   var btn=this,bar=$("ocrProgress");
   btn.disabled=true;btn.textContent="載入辨識引擎…";bar.style.display="block";bar.value=0;showErr("ocrErr","");
@@ -1512,8 +1473,7 @@ function ocrSourceLang(){
     v==="kor"?"ko":v==="chi_tra"?"zh-TW":"en";
 }
 $("ocrTranslateBtn").addEventListener("click",function(){
-  if(!isPremium()){openSubscription("photo");return}
-  if(!aiPaidUnlimited()&&menuTrialLeft()<=0){toast("試用期間菜單翻譯 3 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
+  if(!aiPaidUnlimited()&&menuLeft()<=0){toast("菜單翻譯免費 5 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
   var lines=$("ocrText").value.split("\n").map(function(s){return s.trim()}).filter(Boolean).slice(0,20);
   if(!lines.length){toast("沒有可翻譯的文字");return}
   var btn=this;btn.disabled=true;btn.textContent="翻譯中…";
@@ -1868,8 +1828,7 @@ $("subSample").addEventListener("click",function(){
   toast("範例字幕放好了，按「翻譯字幕」");
 });
 $("subBtn").addEventListener("click",function(){
-  if(!isPremium()){openSubscription("learn");return}
-  if(!aiPaidUnlimited()&&learnTrialLeft()<=0){toast("試用期間學語言翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
+  if(!aiPaidUnlimited()&&learnLeft()<=0){toast("學語言免費 30 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
   var raw=$("subInput").value.trim();
   if(!raw){toast("先貼上 SRT 字幕文字，或選一個 .srt／.vtt 字幕檔");return}
   var btn=this;btn.disabled=true;btn.textContent="翻譯中…";showErr("subErr","");
@@ -1900,8 +1859,7 @@ $("subDownload").addEventListener("click",function(){
 /* ---------- 文章翻譯 ---------- */
 $("articleInput").addEventListener("input",function(){$("articleCount").textContent=this.value.length+" 字"});
 $("articleBtn").addEventListener("click",function(){
-  if(!isPremium()){openSubscription("learn");return}
-  if(!aiPaidUnlimited()&&learnTrialLeft()<=0){toast("試用期間學語言翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
+  if(!aiPaidUnlimited()&&learnLeft()<=0){toast("學語言免費 30 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
   var text=$("articleInput").value.trim();
   if(!text){toast("先貼上文章");return}
   var btn=this;btn.disabled=true;btn.textContent="翻譯中…";showErr("articleErr","");
@@ -1955,8 +1913,7 @@ function addBubble(orig,trans,lang){
 var chatSending=false;
 function chatSend(){
   if(chatSending)return;
-  if(!isPremium()){openSubscription("keyboard");return}
-  if(!aiPaidUnlimited()&&chatTrialLeft()<=0){toast("試用期間聊天翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
+  if(!aiPaidUnlimited()&&chatLeft()<=0){toast("聊天翻譯免費 20 次已用完，買旅遊通行證 NT$99／10 天不限次數");return}
   var text=$("chatInput").value.trim();
   if(!text){toast("先打一句話");return}
   chatSending=true;$("chatSend").disabled=true;
@@ -1999,126 +1956,69 @@ function renderPhrases(){
     var b=document.createElement("button");b.className="phrase";
     b.innerHTML="<div class='zh'>"+esc(p[0])+"</div><div class='tr'>"+esc(p[1][phraseLang])+"</div>";
     b.addEventListener("click",function(){
-      if(!isPremium()){openSubscription("chat");return}
       showBig(p[1][phraseLang],phraseLang,p[0]+" ・ "+langName[phraseLang]);
     });
     grid.appendChild(b);
   });
 }
 
-/* ---------- 方案：試用 2 天 + 旅遊通行證 + 月費/年費（試用到期全部功能鎖定，沒有免費版） ----------
+/* ---------- 方案：免費版 + 旅遊通行證 + 月費/年費（沒有試用、沒有分享送天數） ----------
+   免費版（永久）：主翻譯基本翻譯不限次數；AI 精準翻譯 10 次、菜單翻譯 5 次、
+   學語言（字幕／文章翻譯）30 次、聊天翻譯框 20 次（終身總計，用完只剩基本翻譯）；
+   旅遊常用短句與單字卡免費。雙向對話要買通行證／訂閱才解鎖。
    付費在 Gumroad 完成，Gumroad 自動用 Email 寄開通碼（license key）給買家；
    買家在 App 輸入開通碼，App 向 Gumroad 官方驗證成功後自動解鎖對應方案。 */
-var TRIAL_MS=2*24*60*60*1000,DAY_MS=24*60*60*1000;
-var trialStart=null,subPlan=null,subExpiry=0,passExpiry=0,passDays=0,passReal=false,prevPremium=null;
-/* 分享獎勵：分享成功免費多送 1 天，每人限一次。bonusUntil 是獎勵天結束時間（接在試用/通行證後面）；
-   訂閱中領取先記 bonusPending，訂閱結束後自動開始那 1 天。 */
-var shareClaimedAt=0,bonusUntil=0,bonusPending=false;
+var DAY_MS=24*60*60*1000;
+var subPlan=null,subExpiry=0,passExpiry=0,passDays=0,passReal=false,prevPremium=null;
 function storeGet(k){try{return window.localStorage.getItem(k)}catch(e){return null}}
 function storeSet(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}
 function passActive(){return passExpiry>Date.now()}
 function subActive(){return !!subPlan&&subExpiry>Date.now()}
-function trialActive(){return !!trialStart&&Date.now()<trialStart+TRIAL_MS}
-function bonusActive(){return bonusUntil>Date.now()}
-/* 試用期間 AI 精準翻譯共 10 次（整個 2 天試用期間總計，不是每天），次數存在本裝置；
-   付費通行證／訂閱 AI 不限次數，不計次。分享獎勵的 1 天是免費的，也用同一組試用次數。 */
-var TRIAL_AI_LIMIT=10;
+/* 免費版額度（每台裝置終身總計，用完就停，只剩基本翻譯免費）：
+   AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次；
+   基本翻譯、旅遊常用短句、單字卡不限次數。買 10 天通行證 NT$99 全部不限次數。
+   付費通行證／訂閱不限次數，不計次。重翻同一句走快取，不扣次數。 */
+var FREE_AI_TOTAL=10,FREE_MENU_TOTAL=5,FREE_LEARN_TOTAL=30,FREE_CHAT_TOTAL=20;
 function aiPaidUnlimited(){return subActive()||passActive()}
-function aiTrialUsed(){var n=parseInt(storeGet("interpretation_trial_ai_used")||"0",10);return isNaN(n)||n<0?0:n}
-function aiTrialLeft(){return Math.max(0,TRIAL_AI_LIMIT-aiTrialUsed())}
-function aiUseOnce(){if(aiPaidUnlimited())return;storeSet("interpretation_trial_ai_used",String(aiTrialUsed()+1))}
-/* 菜單翻譯（拍照點餐）試用期間共 3 次：按一次「翻譯成中文」算 1 次，不管那張菜單有幾行；
-   另外計次，不吃 AI 精準翻譯的 10 次。購買通行證／訂閱不限次數。OCR 辨識在本機跑，不計次。 */
-var TRIAL_MENU_LIMIT=3;
-function menuTrialUsed(){var n=parseInt(storeGet("interpretation_trial_menu_used")||"0",10);return isNaN(n)||n<0?0:n}
-function menuTrialLeft(){return Math.max(0,TRIAL_MENU_LIMIT-menuTrialUsed())}
-function menuUseOnce(){if(aiPaidUnlimited())return;storeSet("interpretation_trial_menu_used",String(menuTrialUsed()+1))}
-function menuQuotaNote(){
-  if(!isPremium())return "";
-  if(aiPaidUnlimited())return "";
-  return "免費試用：菜單翻譯還剩 "+menuTrialLeft()+"／3 次";
-}
-/* 學語言與聊天短句試用期間各 15 次：學語言算字幕翻譯／文章翻譯按鈕各按一次（單字卡、常用短句是離線內容，不計次）；
-   聊天短句算聊天翻譯框送出一句。買通行證／訂閱不限次數。這些翻譯另外計次，不吃 AI 精準翻譯的 10 次。 */
-var TRIAL_LEARN_LIMIT=15,TRIAL_CHAT_LIMIT=15;
-function learnTrialUsed(){var n=parseInt(storeGet("interpretation_trial_learn_used")||"0",10);return isNaN(n)||n<0?0:n}
-function learnTrialLeft(){return Math.max(0,TRIAL_LEARN_LIMIT-learnTrialUsed())}
-function learnUseOnce(){if(aiPaidUnlimited())return;storeSet("interpretation_trial_learn_used",String(learnTrialUsed()+1))}
-function chatTrialUsed(){var n=parseInt(storeGet("interpretation_trial_chat_used")||"0",10);return isNaN(n)||n<0?0:n}
-function chatTrialLeft(){return Math.max(0,TRIAL_CHAT_LIMIT-chatTrialUsed())}
-function chatUseOnce(){if(aiPaidUnlimited())return;storeSet("interpretation_trial_chat_used",String(chatTrialUsed()+1))}
-function learnQuotaNote(){
-  if(!isPremium())return "";
-  if(aiPaidUnlimited())return "";
-  return "免費試用：學語言翻譯還剩 "+learnTrialLeft()+"／15 次";
-}
-function chatQuotaNote(){
-  if(!isPremium())return "";
-  if(aiPaidUnlimited())return "";
-  return "免費試用：聊天翻譯還剩 "+chatTrialLeft()+"／15 次";
-}
-function isPremium(){return subActive()||passActive()||trialActive()||bonusActive()}
+function freeUsed(key){var n=parseInt(storeGet("interpretation_free_"+key)||"0",10);return isNaN(n)||n<0?0:n}
+function freeLeft(key,total){return Math.max(0,total-freeUsed(key))}
+function freeUseOnce(key){if(aiPaidUnlimited())return;storeSet("interpretation_free_"+key,String(freeUsed(key)+1))}
+function aiTrialLeft(){return freeLeft("ai",FREE_AI_TOTAL)}
+function aiUseOnce(){freeUseOnce("ai")}
+function menuLeft(){return freeLeft("menu",FREE_MENU_TOTAL)}
+function menuUseOnce(){freeUseOnce("menu")}
+function learnLeft(){return freeLeft("learn",FREE_LEARN_TOTAL)}
+function learnUseOnce(){freeUseOnce("learn")}
+function chatLeft(){return freeLeft("chat",FREE_CHAT_TOTAL)}
+function chatUseOnce(){freeUseOnce("chat")}
+function isPremium(){return subActive()||passActive()}
 function premiumSource(){
   if(subActive()&&subPlan==="annual")return "年費訂閱中";
   if(subActive()&&subPlan==="monthly")return "月費訂閱中";
   if(passActive())return passDays+" 天旅遊通行證使用中";
-  if(trialActive())return "免費試用中";
-  if(bonusActive())return "分享獎勵使用中";
   return "";
 }
-function shareBonusNote(){
-  if(!shareClaimedAt)return "";
-  if(bonusPending)return "分享獎勵已領取：免費多送的 1 天會在舊訂閱結束後自動接續使用。";
-  if(bonusUntil>Date.now()&&(passActive()||trialActive()))
-    return "分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 "+fmtDateTime(bonusUntil)+" 結束。";
-  if(bonusActive())return "分享獎勵使用中：免費多送的 1 天到 "+fmtDateTime(bonusUntil)+" 結束。";
-  return "分享獎勵已領取並用完（每人限一次，不能再領）。";
-}
-function renderShare(){
-  var claimed=!!shareClaimedAt,detail;
-  if(!claimed){
-    detail="還沒領取：透過系統分享選單分享成功，馬上多送 1 天全功能，試用期、旅遊通行證、舊訂閱都會接續加 1 天；試用已到期也會直接開始 1 天。每人限一次，以本裝置記錄為準，領過就不能再領。";
-  }else if(bonusPending){
-    detail="已領取：免費多送的 1 天已記在你的舊訂閱後面，舊訂閱結束後自動接續 1 天全功能。每人限一次，不能再領。";
-  }else if(bonusUntil>Date.now()&&(passActive()||trialActive())){
-    detail="已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 "+fmtDateTime(bonusUntil)+" 結束，全部功能解鎖。每人限一次，不能再領。";
-  }else if(bonusActive()){
-    detail="已領取・使用中：免費多送的 1 天到 "+fmtDateTime(bonusUntil)+" 結束，全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 "+aiTrialLeft()+"／10 次）。每人限一次，不能再領。";
-  }else{
-    detail="已領取：免費多送的 1 天已經用完。每人限一次，不能再領。";
-  }
-  document.querySelectorAll("[data-share-card]").forEach(function(c){
-    c.classList.toggle("claimed",claimed);
-  });
-  document.querySelectorAll("[data-share-status]").forEach(function(p){
-    p.textContent=claimed?"已領取 ✓":"未領取";
-    p.classList.toggle("done",claimed);
-  });
-  document.querySelectorAll("[data-share-detail]").forEach(function(d){d.textContent=detail});
-  document.querySelectorAll("[data-share-btn]").forEach(function(b){
-    b.disabled=claimed;
-    b.textContent=claimed?"已領取・每人限一次":"分享給好友・領 1 天";
-  });
-}
-/* 試用到期全鎖：沒有免費版每天 5 次。試用期間一般翻譯不限次數、AI 精準翻譯共 10 次；
-   付費通行證／訂閱 AI 不限次數。 */
+/* 免費版額度顯示：AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次（終身總計）；
+   付費通行證／訂閱全部不限次數。 */
 function renderAccess(){
   var premium=isPremium();
-  $("preciseChip").disabled=!premium;
-  $("basicChip").disabled=!premium;
-  $("preciseChip").textContent=!premium?"AI 精準翻譯（已鎖定）":
-    aiPaidUnlimited()?"AI 精準翻譯":
-    aiTrialLeft()>0?"AI 精準翻譯（還剩 "+aiTrialLeft()+"／10 次）":"AI 精準翻譯（10 次已用完）";
+  var aiLeft=aiTrialLeft();
+  $("preciseChip").disabled=false;
+  $("basicChip").disabled=false;
+  $("preciseChip").textContent=!premium?
+    (aiLeft>0?"AI 精準翻譯（還剩 "+aiLeft+"／10 次）":"AI 精準翻譯（10 次已用完）"):
+    "AI 精準翻譯";
   $("accessNote").textContent=!premium?
-    "免費試用已結束，全部功能已鎖定。買旅遊通行證，輸入開通碼就能再啟動。":
-    aiPaidUnlimited()?premiumSource()+"：全部功能都能用。":
-    premiumSource()+"：一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 "+aiTrialLeft()+" 次）。";
-  var mq=$("menuQuotaNote");
-  if(mq){mq.textContent=menuQuotaNote();mq.style.display=menuQuotaNote()?"":"none"}
-  var lq=$("learnQuotaNote");
-  if(lq){lq.textContent=learnQuotaNote();lq.style.display=learnQuotaNote()?"":"none"}
-  var cq=$("chatQuotaNote");
-  if(cq){cq.textContent=chatQuotaNote();cq.style.display=chatQuotaNote()?"":"none"}
+    "免費版：基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 "+aiLeft+" 次）、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。雙向對話買通行證才解鎖。":
+    premiumSource()+"：全部功能都能用。";
+  renderQuotaNotes();
+}
+function renderQuotaNotes(){
+  var paid=isPremium();
+  var set=function(id,txt){var el=$(id);if(el)el.textContent=txt};
+  set("menuQuotaNote",paid?"":(menuLeft()>0?"菜單翻譯還剩 "+menuLeft()+"／5 次":"菜單翻譯 5 次已用完"));
+  set("learnQuotaNote",paid?"":(learnLeft()>0?"學語言翻譯還剩 "+learnLeft()+"／30 次":"學語言翻譯 30 次已用完"));
+  set("chatQuotaNote",paid?"":(chatLeft()>0?"聊天翻譯還剩 "+chatLeft()+"／20 次":"聊天翻譯 20 次已用完"));
 }
 function fmtDateTime(ts){
   var d=new Date(ts),hh=d.getHours(),mm=d.getMinutes();
@@ -2159,9 +2059,7 @@ function renderEntitlement(){
       "本期到 "+fmtDateTime(subExpiry)+"，續訂成功後再輸入一次開通碼延長；取消自動續訂請到 Gumroad 辦理。";
     $("trialFill").style.width="100%";$("trialCta").textContent="管理方案";
     status.textContent="目前是"+(annual?"年費":"月費")+"訂閱中，本期到 "+fmtDateTime(subExpiry)+
-      "，全部功能解鎖。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。"+
-      (shareBonusNote()?" "+shareBonusNote():"");
-    if(shareBonusNote())$("trialDetail").textContent+=" "+shareBonusNote();
+      "，全部功能解鎖。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。";
   }else if(passActive()){
     var prem=passExpiry-now;
     if(prem<=DAY_MS){banner.classList.add("warn");status.classList.add("warn")}
@@ -2173,87 +2071,36 @@ function renderEntitlement(){
     $("trialFill").style.width=Math.max(2,Math.min(100,prem/(passDays*DAY_MS)*100))+"%";
     $("trialCta").textContent="管理方案";
     status.textContent="目前是 "+passDays+" 天旅遊通行證，到 "+fmtDateTime(passExpiry)+
-      " 結束。到期自動結束，不自動續訂、不用取消。"+(shareBonusNote()?" "+shareBonusNote():"");
-    if(shareBonusNote())$("trialDetail").textContent+=" "+shareBonusNote();
-  }else if(trialActive()){
-    var rem=trialStart+TRIAL_MS-now,warn=rem<=DAY_MS;
-    if(warn){banner.classList.add("warn");status.classList.add("warn")}
-    $("trialDaysNum").textContent=String(Math.ceil(rem/DAY_MS));
-    $("trialDaysUnit").textContent="天試用";
-    $("trialTitle").textContent=(warn?"免費試用快到期了，還剩 ":"免費試用中，還剩 ")+remainingText(rem);
-    $("trialDetail").textContent="試用到 "+fmtDateTime(trialStart+TRIAL_MS)+
-      " 結束，全部功能都能用、一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 "+aiTrialLeft()+" 次）。"+
-      (warn?"到期後沒買方案，全部功能會鎖定，要買方案輸入開通碼才能再啟動；出國可以先看旅遊通行證 NT$99／10 天。":"");
-    $("trialFill").style.width=Math.max(2,Math.min(100,rem/TRIAL_MS*100))+"%";
-    $("trialCta").textContent="看方案・通行證 NT$99／10 天";
-    status.textContent=(warn?"提醒：免費試用剩不到 1 天，":"免費試用中，")+"還剩 "+remainingText(rem)+
-      "（到 "+fmtDateTime(trialStart+TRIAL_MS)+"）。全部功能都能用、一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 "+aiTrialLeft()+" 次）。"+
-      (shareBonusNote()?" "+shareBonusNote():"");
-    if(shareBonusNote())$("trialDetail").textContent+=" "+shareBonusNote();
-  }else if(bonusActive()){
-    var brem=bonusUntil-now;
-    if(brem<=DAY_MS){banner.classList.add("warn");status.classList.add("warn")}
-    $("trialDaysNum").textContent=String(Math.ceil(brem/DAY_MS));
-    $("trialDaysUnit").textContent="天獎勵";
-    $("trialTitle").textContent="分享獎勵使用中，還剩 "+remainingText(brem);
-    $("trialDetail").textContent="分享給好友免費多送的 1 天，到 "+fmtDateTime(bonusUntil)+
-      " 結束，全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 "+aiTrialLeft()+"／10 次）。每人限一次，已經領過了。";
-    $("trialFill").style.width=Math.max(2,Math.min(100,brem/DAY_MS*100))+"%";
-    $("trialCta").textContent="看方案・通行證 NT$99／10 天";
-    status.textContent="目前是分享獎勵期間：免費多送的 1 天到 "+fmtDateTime(bonusUntil)+
-      " 結束，全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 "+aiTrialLeft()+"／10 次）。";
+      " 結束。到期自動結束，不自動續訂、不用取消。";
   }else{
-    banner.classList.add("expired","warn");status.classList.add("warn");
-    $("trialDaysNum").textContent="0";$("trialDaysUnit").textContent="天試用";
-    var expiredTitle=subPlan?"訂閱已到期，全部功能已鎖定":
-      passDays>0?"旅遊通行證已到期，全部功能已鎖定":"免費試用已結束，全部功能已鎖定";
-    $("trialTitle").textContent=expiredTitle;
-    $("trialDetail").textContent=(subPlan?"訂閱已到期，":
-      passDays>0?"旅遊通行證已到期，":"2 天免費試用已到期，")+
-      "翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。";
-    $("trialFill").style.width="0%";
+    /* 免費版（永久）：基本翻譯不限次數；AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯 */
+    var aiLeft=aiTrialLeft();
+    var wasPaid=!!(subPlan||passDays>0);
+    $("trialDaysNum").textContent=String(aiLeft);
+    $("trialDaysUnit").textContent="次 AI 免費";
+    $("trialTitle").textContent=wasPaid?"已回到免費版":"免費版";
+    $("trialDetail").textContent=(wasPaid?"先前的訂閱／通行證已到期，已回到免費版。":"")+"基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 "+aiLeft+" 次）、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。旅遊常用短句與單字卡免費；雙向對話買通行證（10 天 NT$99）才解鎖。";
+    $("trialFill").style.width=Math.max(2,Math.min(100,aiLeft/FREE_AI_TOTAL*100))+"%";
     $("trialCta").textContent="看方案・通行證 NT$99／10 天";
-    status.textContent=expiredTitle+"，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。";
+    status.textContent="免費版：基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 "+aiLeft+" 次）。";
   }
   $("cancelSubBtn").style.display=subActive()?"":"none";
   document.querySelectorAll("nav.tabs button[data-premium]").forEach(function(b){
     b.classList.toggle("locked",!premium);
   });
-  $("keyboardLock").classList.toggle("show",!premium);
-  $("featureLock").classList.toggle("show",!premium);
-  var fp=$("featurePanels");
-  if(premium)fp.removeAttribute("inert");else fp.setAttribute("inert","");
-  renderShare();
   renderAccess();
   return premium;
 }
 function persistEntitlement(){
-  storeSet("interpretation_trial_start",String(trialStart||Date.now()));
   storeSet("interpretation_plan",subPlan||"");
   storeSet("interpretation_sub_expiry",String(subExpiry||0));
   storeSet("interpretation_pass_expiry",String(passExpiry||0));
   storeSet("interpretation_pass_days",String(passDays||0));
   storeSet("interpretation_pass_real",passReal?"1":"0");
   storeSet("interpretation_entitlement_v","2");
-  storeSet("interpretation_share_bonus_claimed_at",String(shareClaimedAt||0));
-  storeSet("interpretation_share_bonus_until",String(bonusUntil||0));
-  storeSet("interpretation_share_bonus_pending",bonusPending?"1":"0");
-}
-function checkTrialReminder(force){
-  if(subActive()||passActive()||!trialStart)return;
-  if(bonusUntil>trialStart+TRIAL_MS)return; /* 分享獎勵 1 天接在試用後面，先不用提醒到期 */
-  var rem=trialStart+TRIAL_MS-Date.now();
-  if(rem<=0||rem>DAY_MS)return;
-  var last=Number(storeGet("interpretation_trial_reminded_at")||0);
-  if(!force&&Date.now()-last<12*60*60*1000)return;
-  storeSet("interpretation_trial_reminded_at",String(Date.now()));
-  $("remindText").textContent="還剩 "+remainingText(rem)+"，到 "+fmtDateTime(trialStart+TRIAL_MS)+
-    " 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 10 天 NT$99 ，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。";
-  $("trialRemindModal").classList.add("open");
 }
 $("trialCta").addEventListener("click",function(){openSubscription()});
 $("codeCta").addEventListener("click",function(){openSubscription(null,true)});
-$("featureLockCodeBtn").addEventListener("click",function(){openSubscription(null,true)});
 document.querySelectorAll("[data-open-sub]").forEach(function(b){
   b.addEventListener("click",function(){openSubscription(b.getAttribute("data-open-sub")||null)});
 });
@@ -2262,15 +2109,10 @@ $("subModal").addEventListener("click",function(e){if(e.target===this)this.class
 $("cancelSubBtn").addEventListener("click",function(){
   /* 訂閱在 Gumroad 扣款，取消也要在 Gumroad 辦理，App 裡取消不會停止扣款 */
   var url=subPlan==="annual"?GUMROAD_PLANS.annual.url:GUMROAD_PLANS.monthly.url;
-  $("subStatus").textContent="取消自動續訂請到 Gumroad 辦理（用付款 Email 登入，在購買紀錄／會員管理裡取消）。在 App 裡按取消不會停止 Gumroad 扣款。取消後可以用到本期結束（"+fmtDateTime(subExpiry)+"），之後全部功能會鎖定，要再買方案才能啟動。";
+  $("subStatus").textContent="取消自動續訂請到 Gumroad 辦理（用付款 Email 登入，在購買紀錄／會員管理裡取消）。在 App 裡按取消不會停止 Gumroad 扣款。取消後可以用到本期結束（"+fmtDateTime(subExpiry)+"），之後回到免費版。";
   $("subStatus").classList.add("warn");
   window.open(url,"_blank","noopener");
 });
-$("remindClose").addEventListener("click",function(){$("trialRemindModal").classList.remove("open")});
-$("remindSubBtn").addEventListener("click",function(){
-  $("trialRemindModal").classList.remove("open");openSubscription();
-});
-$("trialRemindModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
 
 /* ---------- 分享給好友：成功免費多送 1 天，每人限一次 ---------- */
 /* 分享訊息：目前沒有商店下載連結，不放假連結，改附安裝說明；
@@ -2278,50 +2120,25 @@ $("trialRemindModal").addEventListener("click",function(e){if(e.target===this)th
 var SHARE_DOWNLOAD_URL="";
 function shareMessage(){
   var msg="我在用 interpretation（旅遊我翻譯）🐥\n"+
-    "出國拍菜單直接翻中文、做日文大字訂單給店員看，還能雙向對話、學單字。\n"+
-    "免費試用 2 天，分享給你一起用！";
+    "出國拍菜單直接翻中文、做日文大字訂單給店員看，還能雙向對話、學單字。免費版就能試：基本翻譯不限次數、AI 精準翻譯 10 次。";
   if(SHARE_DOWNLOAD_URL)msg+="\n下載連結："+SHARE_DOWNLOAD_URL;
   else msg+="\n怎麼開始用：用手機瀏覽器打開 interpretation，點上方「安裝 App」把 App 加到主畫面"+
     "（iPhone：Safari 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式／加到主畫面），"+
-    "之後從桌面圖示打開就能用，免費試用 2 天。";
+    "之後從桌面圖示打開就能用，免費版不用付費就能試。";
   return msg;
-}
-function grantShareBonus(){
-  if(shareClaimedAt){
-    renderShare();
-    toast("分享獎勵已經領過了，每人限一次，不能再領");
-    return false;
-  }
-  var now=Date.now(),msg;
-  shareClaimedAt=now;
-  if(subActive()){
-    bonusPending=true;bonusUntil=0;
-    msg="分享成功！免費多送 1 天已記在舊訂閱後面，舊訂閱結束後自動接續使用";
-  }else if(passActive()||trialActive()){
-    bonusUntil=(passActive()?passExpiry:trialStart+TRIAL_MS)+DAY_MS;
-    msg="分享成功！免費多送 1 天已入帳，目前期間結束後自動接續，到 "+fmtDateTime(bonusUntil)+" 結束";
-  }else{
-    bonusUntil=now+DAY_MS;
-    msg="分享成功！免費多送 1 天已開始，全部功能解鎖到 "+fmtDateTime(bonusUntil);
-  }
-  persistEntitlement();setTranslateMode("precise");renderEntitlement();
-  prevPremium=isPremium();
-  toast(msg);
-  return true;
 }
 function openShareFallback(){
   $("sharePreview").textContent=shareMessage();
   $("shareModal").classList.add("open");
 }
 function shareToFriend(){
-  if(shareClaimedAt){grantShareBonus();return}
   var data={title:"interpretation｜旅遊我翻譯",text:shareMessage()};
   if(SHARE_DOWNLOAD_URL)data.url=SHARE_DOWNLOAD_URL;
   if(!navigator.share){openShareFallback();return}
   /* 支援附圖的裝置把黃色小鴨圖示一起分享出去；不支援就只分享文字 */
   var tryTextShare=function(){
-    navigator.share(data).then(function(){grantShareBonus()},function(err){
-      if(err&&err.name==="AbortError")toast("已取消分享，還沒領取；分享成功才會多送 1 天");
+    navigator.share(data).then(function(){},function(err){
+      if(err&&err.name==="AbortError")toast("已取消分享");
       else openShareFallback();
     });
   };
@@ -2331,8 +2148,8 @@ function shareToFriend(){
       var withFile={title:data.title,text:data.text,files:[file]};
       if(SHARE_DOWNLOAD_URL)withFile.url=SHARE_DOWNLOAD_URL;
       if(navigator.canShare(withFile)){
-        navigator.share(withFile).then(function(){grantShareBonus()},function(err){
-          if(err&&err.name==="AbortError")toast("已取消分享，還沒領取；分享成功才會多送 1 天");
+        navigator.share(withFile).then(function(){},function(err){
+          if(err&&err.name==="AbortError")toast("已取消分享");
           else tryTextShare();
         });
       }else tryTextShare();
@@ -2346,9 +2163,8 @@ $("shareClose").addEventListener("click",function(){$("shareModal").classList.re
 $("shareModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
 $("shareCopyBtn").addEventListener("click",function(){
   var done=function(){
-    /* 複製不算分享成功、不入帳：只有 navigator.share 成功才 grantShareBonus() */
     $("shareModal").classList.remove("open");
-    toast("已複製分享訊息，貼給好友吧。複製不算分享成功，1 天獎勵要透過系統分享選單分享才會入帳");
+    toast("已複製分享訊息，貼給好友吧");
   };
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(shareMessage()).then(done,function(){
@@ -2430,7 +2246,7 @@ function verifyWithGumroad(planKey,code,increment){
 function activateCode(){
   var btn=$("activateBtn"),code=normalizeActivateCode($("activateInput").value);
   if(!code){
-    activateMsg("開通碼格式不對：應該是 4 組、每組 8 個英文字母或數字，用「-」連起來（共 32 碼），例如 A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD。請確認貼上的是 Gumroad Email 裡的開通碼，不是訂單編號。免費試用不受影響。",false);
+    activateMsg("開通碼格式不對：應該是 4 組、每組 8 個英文字母或數字，用「-」連起來（共 32 碼），例如 A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD。請確認貼上的是 Gumroad Email 裡的開通碼，不是訂單編號。免費版不受影響。",false);
     return;
   }
   btn.disabled=true;btn.textContent="向 Gumroad 驗證中…";
@@ -2447,9 +2263,9 @@ function activateCode(){
     });
     if(!found){
       if(networkErrors===GUMROAD_PLAN_ORDER.length){
-        activateMsg("連不上 Gumroad 驗證服務，開通碼還沒有被使用。請確認網路後再按一次「驗證並解鎖」；免費試用照常能用。",false);
+        activateMsg("連不上 Gumroad 驗證服務，開通碼還沒有被使用。請確認網路後再按一次「驗證並解鎖」；免費版照常能用。",false);
       }else{
-        activateMsg("這組開通碼驗證不通過：可能貼錯碼、不是 interpretation 的開通碼，或已經退款。請對照 Gumroad 寄到你付款 Email 的收據信再貼一次；還沒收到信先看垃圾信匣。免費試用不受影響。",false);
+        activateMsg("這組開通碼驗證不通過：可能貼錯碼、不是 interpretation 的開通碼，或已經退款。請對照 Gumroad 寄到你付款 Email 的收據信再貼一次；還沒收到信先看垃圾信匣。免費版不受影響。",false);
       }
       return null;
     }
@@ -2501,7 +2317,7 @@ function activateCode(){
       verifyWithGumroad(found.planKey,code,true);
     });
   }).catch(function(){
-    activateMsg("驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費試用照常能用。",false);
+    activateMsg("驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費版照常能用。",false);
   }).then(function(){
     btn.disabled=false;btn.textContent="驗證並解鎖";
   });
@@ -2510,12 +2326,8 @@ $("activateBtn").addEventListener("click",activateCode);
 $("activateInput").addEventListener("keydown",function(e){if(e.key==="Enter")activateCode()});
 
 (function initEntitlement(){
-  var saved=Number(storeGet("interpretation_trial_start")||0);
-  var firstOpen=false;
-  if(!saved||isNaN(saved)||saved>Date.now()+60000){
-    trialStart=Date.now();firstOpen=true;
-    storeSet("interpretation_trial_start",String(trialStart));
-  }else trialStart=saved;
+  var firstOpen=!storeGet("interpretation_entitlement_v");
+  if(firstOpen)storeSet("interpretation_entitlement_v","2");
   if(storeGet("interpretation_entitlement_v")==="2"){
     subPlan=storeGet("interpretation_plan")||null;
     if(subPlan!=="monthly"&&subPlan!=="annual")subPlan=null;
@@ -2525,30 +2337,24 @@ $("activateInput").addEventListener("keydown",function(e){if(e.key==="Enter")act
     passReal=storeGet("interpretation_pass_real")==="1";
     if(!passReal){passExpiry=0;passDays=0}
   }else{
-    /* 舊版架構預覽的模擬解鎖不算付費，正式收費後清除；試用、分享獎勵保留 */
+    /* 舊版架構預覽的模擬解鎖不算付費，正式收費後清除 */
     subPlan=null;subExpiry=0;passExpiry=0;passDays=0;passReal=false;
     storeSet("interpretation_entitlement_v","2");
   }
-  shareClaimedAt=Number(storeGet("interpretation_share_bonus_claimed_at")||0)||0;
-  bonusUntil=Number(storeGet("interpretation_share_bonus_until")||0)||0;
-  bonusPending=storeGet("interpretation_share_bonus_pending")==="1";
   renderEntitlement();prevPremium=isPremium();
   if(firstOpen&&!subActive()&&!passActive()){
-    setTimeout(function(){toast("免費試用 2 天已開始，全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次")},600);
-  }else{
-    setTimeout(function(){checkTrialReminder(false)},800);
+    setTimeout(function(){toast("免費版：基本翻譯不限次數，AI 精準翻譯 10 次；買通行證解鎖全部功能")},600);
   }
   setInterval(function(){
     if(subPlan&&!subActive()){
       subPlan=null;subExpiry=0;
-      if(bonusPending){bonusPending=false;bonusUntil=Date.now()+DAY_MS}
       persistEntitlement();
     }
     var was=prevPremium,nowPremium=renderEntitlement();
     if(was&&!nowPremium){
-      toast("解鎖期間已結束，全部功能已鎖定。買方案並輸入開通碼就能再啟動");
+      toast("解鎖期間已結束，已回到免費版（基本翻譯不限次數，AI 精準翻譯 10 次）");
       openSubscription();
-    }else checkTrialReminder(false);
+    }
     prevPremium=nowPremium;
   },30000);
 })();
@@ -2584,7 +2390,7 @@ document.addEventListener("keydown",function(e){
    版本號 APP_VERSION 每次上架改一次；Service Worker 的快取名稱跟著版本走。
    新版上線後：開啟 App 時自動檢查，有新版就提示並自動重整；App 開著時每 30 分鐘
    檢查一次，切回來時也檢查一次。離線時照常用快取的舊版，不會卡住。 */
-var APP_VERSION="2026-12-27.4";
+var APP_VERSION="2026-12-27.5";
 window.APP_VERSION=APP_VERSION;
 (function(){var _av=document.getElementById("appVersion");if(_av)_av.textContent=APP_VERSION;})();
 var SW_TEMPLATE="/* interpretation offline cache.\n   App shell is cached so the installed app opens offline and repeat\n   visits load instantly; translation, OCR language data, and Gumroad\n   verification always go to the network and are never cached here.\n   Phrasebook + word cards are built into the page and work offline. */\nvar CACHE = \"interpretation-__APP_VERSION__\";\nvar SHELL = [\n  \"../index.html\",\n  \"manifest.webmanifest\",\n  \"app-duck.jpg\",\n  \"icon-192.png\",\n  \"icon-512.png\",\n  \"icon-maskable-512.png\",\n  \"apple-touch-icon.png\"\n];\nself.addEventListener(\"install\", function (e) {\n  e.waitUntil(\n    caches.open(CACHE).then(function (c) {\n      /* One missing asset must not block the whole offline shell. */\n      return Promise.all(SHELL.map(function (url) {\n        return c.add(url).catch(function () { return null; });\n      }));\n    }).then(function () { return self.skipWaiting(); })\n  );\n});\nself.addEventListener(\"activate\", function (e) {\n  e.waitUntil(\n    caches.keys().then(function (keys) {\n      return Promise.all(keys.map(function (k) {\n        return k === CACHE ? null : caches.delete(k);\n      }));\n    }).then(function () { return self.clients.claim(); })\n  );\n});\nself.addEventListener(\"fetch\", function (e) {\n  if (e.request.method !== \"GET\") return;\n  var url = new URL(e.request.url);\n  /* Cross-origin (translation APIs, OCR CDN, fonts, Gumroad):\n     let the browser handle it directly, never intercept or cache. */\n  if (url.origin !== self.location.origin) return;\n\n  if (e.request.mode === \"navigate\") {\n    /* Page: network first so updates arrive immediately,\n       cached shell as the offline fallback. */\n    e.respondWith(\n      fetch(e.request).then(function (res) {\n        if (res && res.ok) {\n          var copy = res.clone();\n          caches.open(CACHE).then(function (c) { c.put(\"../index.html\", copy); });\n        }\n        return res;\n      }).catch(function () {\n        return caches.match(\"../index.html\", { ignoreSearch: true });\n      })\n    );\n    return;\n  }\n\n  /* Same-origin static assets: cache first for instant repeat loads,\n     refreshed in the background (stale-while-revalidate). */\n  e.respondWith(\n    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {\n      var refresh = fetch(e.request).then(function (res) {\n        if (res && res.ok) {\n          var copy = res.clone();\n          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });\n        }\n        return res;\n      }).catch(function () { return hit; });\n      return hit || refresh;\n    })\n  );\n});\n";
@@ -2665,9 +2471,9 @@ var EXACT_EN={
 "試用期間菜單翻譯 3 次已用完，買旅遊通行證 NT$99／10 天不限次數":"Your 3 menu translations in the trial are used up. Get a travel pass NT$99 / 10 days for unlimited menu translation",
 "試用期間學語言翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數":"Your 15 learn translations in the trial are used up. Get a travel pass NT$99 / 10 days for unlimited use",
 "試用期間聊天翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數":"Your 15 chat translations in the trial are used up. Get a travel pass NT$99 / 10 days for unlimited use",
-"試用期間 AI 精準翻譯 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數":"Your 10 AI precise translations in the trial are used up — switched to basic translation (unlimited). Get a travel pass NT$99 / 10 days for unlimited AI precise translation",
+"AI 精準翻譯免費 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數":"Your 10 free AI precision translations are used up. Switched to basic translation (unlimited). Buy the NT$99 / 10-day travel pass for unlimited AI.",
 "基本翻譯（免費不限）":"Basic translation (free, unlimited)",
-"免費試用 2 天期間，一般翻譯不限次數，AI 精準翻譯共 10 次。":"During your 2-day free trial, basic translation is unlimited and AI precise translation is limited to 10 uses in total.",
+"提醒：免費翻譯會把文字傳給 Google／MyMemory，Google 可能用來改善服務，請勿輸入姓名、電話、地址、密碼等個人資料。":"Note: free translation sends your text to Google and MyMemory. Google may use it to improve its services, so please don't enter personal information such as your name, phone number, address, or passwords.",
 "今日 AI 精準翻譯已用完（5／5 次）":"Today's AI precise translations are used up (5/5)",
 "精準翻譯今天先鎖定，明天自動重置。基本翻譯和旅遊常用短句照常能用；出國想不限次數，買旅遊通行證 NT$99／10 天，一次買斷、到期自動結束。":"Precise translation is locked for today and resets tomorrow. Basic translation and travel phrases still work. For unlimited use abroad, get a travel pass NT$99 / 10 days — one-time payment, ends automatically.",
 "看旅遊通行證":"See travel passes","改用基本翻譯":"Use basic translation",
@@ -2788,7 +2594,7 @@ var EXACT_EN={
 "裝好後常用短句和單字卡離線也能用；即時翻譯需要網路。":"Once installed, travel phrases and flashcards work offline; live translation needs internet.",
 "知道了":"Got it",
 "interpretation 方案":"interpretation plans","出國買通行證，一次買斷":"Pass for trips — pay once, no subscription",
-"先免費試用 2 天，全部功能、一般翻譯不限次數，AI 精準翻譯共 10 次。":"Start with a 2-day free trial: all features, unlimited basic translation, and 10 AI precise translations in total.",
+"免費版：一般翻譯不限次數，AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩一般翻譯免費。":"Free plan: basic translation is unlimited. AI precision translation: 10 uses. Menu translation: 5 uses. Language learning: 30 uses. Chat translation: 20 uses. When they run out, only basic translation stays free.",
 "分享給好友再免費多送 1 天（每人限一次，以本裝置記錄為準）。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。":"Share with a friend for 1 extra day free (one per person, based on this device's record). Payment is completed on Gumroad; after paying, Gumroad automatically emails your activation code — enter it below to unlock, no waiting for manual delivery.",
 "🔑 已付費？輸入開通碼解鎖":"🔑 Already paid? Enter your activation code",
 "開通碼怎麼來：":"Where your code comes from: ",
@@ -2801,7 +2607,7 @@ var EXACT_EN={
 "怎麼驗證：":"How verification works: ",
 "按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），":"After you tap “Verify & unlock”, the app sends the code to Gumroad for official verification — checking which plan it belongs to, that it hasn't been refunded, and that the subscription hasn't ended. Only a successful check unlocks the matching period (10-day pass; older plans keep their original duration), ",
 "從輸入成功當下開始算":"starting from the moment you enter it successfully",
-"，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費試用也不受影響。":", so enter it before departure or whenever you need it. Failed verification doesn't use up anything, and your free trial is unaffected.",
+"，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費版也不受影響。":", so enter it before departure or whenever you need it. Failed verification doesn't use up anything, and your free plan is unaffected.",
 "貼上 Email 收到的開通碼":"Paste your activation code","開通碼":"Activation code",
 "驗證並解鎖":"Verify & unlock","向 Gumroad 驗證中…":"Verifying with Gumroad…",
 "✈️ 旅遊通行證・一次買斷":"✈️ Travel pass · One-time payment",
@@ -2844,10 +2650,10 @@ var EXACT_EN={
 "付費與開通碼：":"Payment & activation codes: ",
 
 "沒收到開通碼：":"Didn't get your code? ",
-"先檢查付款 Email 的收件匣和垃圾信匣，找 Gumroad 寄的收據信；也可以登入 Gumroad 在你的購買紀錄裡查看。找到後回來貼上就能解鎖；試用期間在這之前照常能用，試用已到期就先買方案，拿到開通碼輸入後全部功能馬上再啟動。":"Check your payment email inbox and spam folder for Gumroad's receipt, or sign in to Gumroad and look in your purchase history. Paste the code here to unlock; your trial keeps working meanwhile, and if it has already ended, buy a plan first and enter the code to reactivate everything right away.",
+"先檢查付款 Email 的收件匣和垃圾信匣，找 Gumroad 寄的收據信；也可以登入 Gumroad 在你的購買紀錄裡查看。找到後回來貼上就能解鎖；免費版在這之前照常能用。":"Check your payment email inbox and spam folder for Gumroad's receipt, or sign in to Gumroad and look in your purchase history. Paste the code here to unlock; the free plan keeps working meanwhile.",
 "試用到期提醒":"Trial expiry reminder","免費試用快到期了":"Your free trial is ending soon","繼續試用":"Continue trial",
 "分享給好友":"Share with a friend","旅遊我翻譯・分享成功多送 1 天":"Travel translator · Share for 1 extra day",
-"這個裝置沒有系統分享選單：可以按下面複製訊息，再貼到 LINE／訊息傳給好友，但複製不算分享成功、不會入帳；免費多送 1 天只在透過系統分享選單分享成功時入帳。每人限一次，以本裝置記錄為準。":"This device has no system share sheet: you can copy the message below and paste it to a friend on LINE or Messages, but copying doesn't count as sharing and won't add the bonus. The free extra day is added only when you share successfully through the system share sheet. One per person, based on this device's record.",
+"這個裝置沒有系統分享選單：可以按下面複製訊息，再貼到 LINE／訊息傳給好友。":"This device has no system share menu: tap below to copy the message, then paste it into LINE or a message to a friend.",
 "複製分享訊息":"Copy share message","先不要":"Not now",
 /* 動態訊息 */
 "翻譯失敗：請確認網路連線後再試一次；若免費額度暫時用完，稍等一下再試（常用短句離線可用）。":"Translation failed: check your internet connection and try again. If the free allowance is temporarily used up, wait a bit and retry (travel phrases work offline).",
@@ -2895,14 +2701,14 @@ var EXACT_EN={
 "已複製分享訊息，貼給好友吧。複製不算分享成功，1 天獎勵要透過系統分享選單分享才會入帳":"Share message copied — paste it to a friend. Copying doesn't count as sharing; the extra day is added only when you share through the system share sheet",
 "旅遊通行證 7 天":"7-day travel pass","旅遊通行證 14 天":"14-day travel pass",
 "月費會員":"Monthly membership","年費會員":"Annual membership",
-"開通碼格式不對：應該是 4 組、每組 8 個英文字母或數字，用「-」連起來（共 32 碼），例如 A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD。請確認貼上的是 Gumroad Email 裡的開通碼，不是訂單編號。免費試用不受影響。":"That code format isn't right: it should be 4 groups of 8 letters or numbers joined by “-” (32 characters), e.g. A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD. Make sure you pasted the activation code from Gumroad's email, not an order number. Your free trial is unaffected.",
+"開通碼格式不對：應該是 4 組、每組 8 個英文字母或數字，用「-」連起來（共 32 碼），例如 A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD。請確認貼上的是 Gumroad Email 裡的開通碼，不是訂單編號。免費版不受影響。":"That code format isn't right: it should be 4 groups of 8 letters or numbers joined by “-” (32 characters), e.g. A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD. Make sure you pasted the activation code from Gumroad's email, not an order number. Your free plan is unaffected.",
 "正在向 Gumroad 驗證這組開通碼屬於哪個方案，請稍等…":"Verifying with Gumroad which plan this code belongs to — please wait…",
-"連不上 Gumroad 驗證服務，開通碼還沒有被使用。請確認網路後再按一次「驗證並解鎖」；免費試用照常能用。":"Couldn't reach Gumroad's verification service, and your code hasn't been used. Check your connection and tap “Verify & unlock” again; your free trial keeps working.",
-"這組開通碼驗證不通過：可能貼錯碼、不是 interpretation 的開通碼，或已經退款。請對照 Gumroad 寄到你付款 Email 的收據信再貼一次；還沒收到信先看垃圾信匣。免費試用不受影響。":"This code didn't pass verification: it may be mistyped, not an interpretation code, or already refunded. Check the receipt Gumroad sent to your payment email and paste it again; if the email hasn't arrived, check your spam folder. Your free trial is unaffected.",
+"連不上 Gumroad 驗證服務，開通碼還沒有被使用。請確認網路後再按一次「驗證並解鎖」；免費版照常能用。":"Couldn't reach Gumroad's verification service, and your code hasn't been used. Check your connection and tap “Verify & unlock” again; your free trial keeps working.",
+"這組開通碼驗證不通過：可能貼錯碼、不是 interpretation 的開通碼，或已經退款。請對照 Gumroad 寄到你付款 Email 的收據信再貼一次；還沒收到信先看垃圾信匣。免費版不受影響。":"This code didn't pass verification: it may be mistyped, not an interpretation code, or already refunded. Check the receipt Gumroad sent to your payment email and paste it again; if the email hasn't arrived, check your spam folder. Your free plan is unaffected.",
 "這組開通碼對應的購買已經退款或有爭議，不能解鎖。如果你沒有退款，請用付款 Email 聯絡賣家確認。":"The purchase for this code has been refunded or disputed, so it can't unlock. If you didn't refund it, contact the seller from your payment email.",
-"驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費試用照常能用。":"Something went wrong during verification, and your code hasn't been used. Check your connection and try again; your free trial keeps working.",
+"驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費版照常能用。":"Something went wrong during verification, and your code hasn't been used. Check your connection and try again; your free trial keeps working.",
 "免費試用 2 天已開始，全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次":"Your 2-day free trial has started — all features unlocked, basic translation is unlimited, and AI precise translation is limited to 10 uses in total",
-"解鎖期間已結束，已回到免費版：每天 5 次 AI 精準翻譯":"Your unlocked period has ended — back to Free: 5 AI precise translations a day",
+"解鎖期間已結束，已回到免費版（基本翻譯不限次數，AI 精準翻譯 10 次）":"Your unlocked period has ended — back to Free (basic translation is unlimited, AI precision translation: 10 uses)",
 "安裝完成，去主畫面打開它吧":"Installed — open it from your home screen",
 "免費試用已結束，全部功能已鎖定":"Your free trial has ended — all features are locked",
 "2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"Your 2-day free trial has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate everything.",
@@ -2924,7 +2730,16 @@ var EXACT_EN={
 "旅遊通行證已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"Your travel pass has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate. Already paid? Tap “Already paid? Enter activation code”.",
 "訂閱已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"Your subscription has expired. Translation, two-way talk, photo ordering, learning, and chat phrases are all locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate. Already paid? Tap “Already paid? Enter activation code”.",
 "旅遊通行證已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"Your travel pass has expired and all features are locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate everything.",
-"訂閱已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"Your subscription has expired and all features are locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate everything."
+"訂閱已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"Your subscription has expired and all features are locked — there is no free plan with 5 uses a day. Get the 10-day travel pass (NT$99), then enter your activation code to reactivate everything.",
+"菜單翻譯免費 5 次已用完，買旅遊通行證 NT$99／10 天不限次數":"Your 5 free menu translations are used up. Buy the NT$99 / 10-day travel pass for unlimited use.",
+"學語言免費 30 次已用完，買旅遊通行證 NT$99／10 天不限次數":"Your 30 free language-learning translations are used up. Buy the NT$99 / 10-day travel pass for unlimited use.",
+"聊天翻譯免費 20 次已用完，買旅遊通行證 NT$99／10 天不限次數":"Your 20 free chat translations are used up. Buy the NT$99 / 10-day travel pass for unlimited use.",
+"已回到免費版":"Back on the Free plan",
+"基本翻譯不限次數，AI 精準翻譯免費 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。":"Basic translation is unlimited. AI precision translation: 10 free uses. Menu translation: 5 uses. Language learning: 30 uses. Chat translation: 20 uses. When they run out, only basic translation stays free.",
+"免費版：一般翻譯不限次數，AI 精準翻譯免費 10 次。":"Free plan: basic translation is unlimited. AI precision translation: 10 free uses.",
+"一般翻譯不限次數，AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次；次數用完就停，只剩一般翻譯免費。旅遊常用短句與單字卡免費。":"Basic translation is unlimited. AI precision translation: 10 uses. Menu translation: 5 uses. Language learning: 30 uses. Chat translation: 20 uses. When they run out, only basic translation stays free. Travel phrases and flashcards are free.",
+"把 interpretation 分享給好友：免費版就能試，基本翻譯不限次數、AI 精準翻譯 10 次。":"Share interpretation with a friend: the Free plan lets them try it — basic translation is unlimited, with 10 AI precision translations.",
+"免費版就能試：基本翻譯不限次數、AI 精準翻譯 10 次。":"Try the Free plan: basic translation is unlimited, with 10 AI precision translations."
 };
 var PHRASES_EN=[
 ["拍照點餐（拍菜單＋日文訂單）","Photo & order (menu photos + Japanese order)"],
@@ -3013,7 +2828,8 @@ var PHRASES_EN=[
 [" 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 10 天 NT$99 ，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。",". After it ends without a plan, all features lock: translation, two-way talk, photo ordering, learning, and chat phrases all stop working, with no free plan of 5 uses a day. Get the 10-day travel pass for NT$99, then enter your activation code to reactivate. Haven't claimed the share bonus yet? Share successfully for 1 extra day free."],
 ["），之後全部功能會鎖定，要再買方案才能啟動。","), then all features lock until you buy a plan again."],
 ["，之後全部功能會鎖定。）",", then all features lock.)"],
-["聊天短句（聊天翻譯框＋旅遊常用短句）","Chat phrases (chat translator + travel phrases)"]
+["聊天短句（聊天翻譯框＋旅遊常用短句）","Chat phrases (chat translator + travel phrases)"],
+["先前的訂閱／通行證已到期，已回到免費版。","Your previous subscription/pass has ended. You're back on the Free plan. "]
 ];
 var EXACT_TH={
 "創作者簡介":"เกี่ยวกับผู้สร้าง",
@@ -3052,9 +2868,9 @@ var EXACT_TH={
 "試用期間菜單翻譯 3 次已用完，買旅遊通行證 NT$99／10 天不限次數":"แปลเมนูช่วงทดลองใช้ครบ 3 ครั้งแล้ว ซื้อพาสท่องเที่ยว NT$99 / 10 วัน แปลเมนูไม่จำกัดครั้ง",
 "試用期間學語言翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數":"แปลสำหรับการเรียนช่วงทดลองใช้ครบ 15 ครั้งแล้ว ซื้อพาสท่องเที่ยว NT$99 / 10 วัน ใช้ได้ไม่จำกัดครั้ง",
 "試用期間聊天翻譯 15 次已用完，買旅遊通行證 NT$99／10 天不限次數":"แปลแชทช่วงทดลองใช้ครบ 15 ครั้งแล้ว ซื้อพาสท่องเที่ยว NT$99 / 10 วัน ใช้ได้ไม่จำกัดครั้ง",
-"試用期間 AI 精準翻譯 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數":"ใช้การแปลแม่นยำด้วย AI ช่วงทดลองใช้ครบ 10 ครั้งแล้ว สลับเป็นการแปลพื้นฐาน (ไม่จำกัดครั้ง) ซื้อพาสท่องเที่ยว NT$99 / 10 วัน แปลแม่นยำด้วย AI ไม่จำกัดครั้ง",
+"AI 精準翻譯免費 10 次已用完，已改用一般翻譯（不限次數）；買旅遊通行證 NT$99／10 天，AI 不限次數":"แปลแม่นยำด้วย AI ฟรี 10 ครั้งใช้หมดแล้ว สลับไปใช้การแปลพื้นฐาน (ไม่จำกัดครั้ง) ซื้อพาสท่องเที่ยว NT$99 / 10 วันเพื่อใช้ AI ไม่จำกัดครั้ง",
 "基本翻譯（免費不限）":"แปลพื้นฐาน (ฟรี ไม่จำกัด)",
-"免費試用 2 天期間，一般翻譯不限次數，AI 精準翻譯共 10 次。":"ระหว่างทดลองใช้ฟรี 2 วัน การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI รวม 10 ครั้ง",
+"提醒：免費翻譯會把文字傳給 Google／MyMemory，Google 可能用來改善服務，請勿輸入姓名、電話、地址、密碼等個人資料。":"หมายเหตุ: การแปลฟรีจะส่งข้อความของคุณไปยัง Google และ MyMemory Google อาจนำไปใช้ปรับปรุงบริการ โปรดอย่าพิมพ์ข้อมูลส่วนตัว เช่น ชื่อ เบอร์โทรศัพท์ ที่อยู่ หรือรหัสผ่าน",
 "今日 AI 精準翻譯已用完（5／5 次）":"วันนี้ใช้การแปลแม่นยำด้วย AI ครบแล้ว (5/5 ครั้ง)",
 "精準翻譯今天先鎖定，明天自動重置。基本翻譯和旅遊常用短句照常能用；出國想不限次數，買旅遊通行證 NT$99／10 天，一次買斷、到期自動結束。":"การแปลแม่นยำล็อกไว้วันนี้ก่อน จะรีเซ็ตอัตโนมัติพรุ่งนี้ การแปลพื้นฐานและประโยคท่องเที่ยวที่ใช้บ่อยยังใช้ได้ตามปกติ ถ้าอยากใช้ไม่จำกัดตอนไปต่างประเทศ ซื้อพาสท่องเที่ยวNT$99 / 10 วัน จ่ายครั้งเดียว หมดอายุแล้วจบอัตโนมัติ",
 "看旅遊通行證":"ดูพาสท่องเที่ยว",
@@ -3301,7 +3117,7 @@ var EXACT_TH={
 "知道了":"เข้าใจแล้ว",
 "interpretation 方案":"แพ็กเกจ interpretation",
 "出國買通行證，一次買斷":"ไปต่างประเทศซื้อพาส จ่ายครั้งเดียว ไม่ต้องสมัครสมาชิก",
-"先免費試用 2 天，全部功能、一般翻譯不限次數，AI 精準翻譯共 10 次。":"ทดลองใช้ฟรีก่อน 2 วัน ทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI รวม 10 ครั้ง",
+"免費版：一般翻譯不限次數，AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩一般翻譯免費。":"เวอร์ชันฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI 10 ครั้ง แปลเมนู 5 ครั้ง แปลเพื่อเรียนภาษา 30 ครั้ง แปลแชท 20 ครั้ง ใช้หมดแล้วจะเหลือแค่การแปลพื้นฐานฟรี",
 "分享給好友再免費多送 1 天（每人限一次，以本裝置記錄為準）。付費在 Gumroad 完成，付完 Gumroad 會自動把開通碼寄到你的 Email，回來下面輸入就解鎖，不用等人工發碼。":"แชร์ให้เพื่อนรับฟรีเพิ่มอีก 1 วัน (คนละครั้ง ยึดตามบันทึกในเครื่องนี้) ชำระเงินที่ Gumroad จ่ายเสร็จ Gumroad จะส่งรหัสเปิดใช้งานไปที่อีเมลของคุณอัตโนมัติ กลับมากรอกด้านล่างก็ปลดล็อก ไม่ต้องรอคนส่งรหัส",
 "🔑 已付費？輸入開通碼解鎖":"🔑 จ่ายแล้ว? กรอกรหัสเปิดใช้งานเพื่อปลดล็อก",
 "開通碼怎麼來：":"รหัสเปิดใช้งานมาจากไหน: ",
@@ -3314,7 +3130,7 @@ var EXACT_TH={
 "怎麼驗證：":"วิธีตรวจสอบ: ",
 "按「驗證並解鎖」後，App 會把開通碼送到 Gumroad 官方驗證，確認它屬於哪個方案、還沒退款、訂閱還沒結束；驗證成功才解鎖對應天數（10 天通行證；舊方案依原購買天數），":"หลังแตะ “ตรวจสอบและปลดล็อก” แอปจะส่งรหัสไปให้ Gumroad ตรวจสอบอย่างเป็นทางการ ยืนยันว่าเป็นแพ็กเกจไหน ยังไม่คืนเงิน และสมาชิกยังไม่สิ้นสุด ตรวจสอบสำเร็จจึงปลดล็อกตามจำนวนวัน (พาส 10 วัน แพ็กเกจเก่ายังนับวันเดิม)",
 "從輸入成功當下開始算":"นับจากตอนกรอกสำเร็จทันที",
-"，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費試用也不受影響。":"ดังนั้นกรอกก่อนออกเดินทางหรือเมื่อต้องการก็พอ ตรวจสอบไม่ผ่านจะไม่หักจำนวนครั้งใด ๆ ทดลองใช้ฟรีไม่ได้รับผลกระทบ",
+"，所以出發前或需要時再輸入就好。驗證失敗不會扣任何次數，免費版也不受影響。":"ดังนั้นกรอกก่อนออกเดินทางหรือเมื่อต้องการก็พอ ตรวจสอบไม่ผ่านจะไม่หักจำนวนครั้งใด ๆ เวอร์ชันฟรีไม่ได้รับผลกระทบ",
 "貼上 Email 收到的開通碼":"วางรหัสเปิดใช้งานที่ได้รับทางอีเมล",
 "開通碼":"รหัสเปิดใช้งาน",
 "驗證並解鎖":"ตรวจสอบและปลดล็อก",
@@ -3391,13 +3207,13 @@ var EXACT_TH={
 "付費與開通碼：":"การชำระเงินและรหัสเปิดใช้งาน: ",
 
 "沒收到開通碼：":"ไม่ได้รับรหัสเปิดใช้งาน: ",
-"先檢查付款 Email 的收件匣和垃圾信匣，找 Gumroad 寄的收據信；也可以登入 Gumroad 在你的購買紀錄裡查看。找到後回來貼上就能解鎖；試用期間在這之前照常能用，試用已到期就先買方案，拿到開通碼輸入後全部功能馬上再啟動。":"เช็กกล่องจดหมายและจดหมายขยะของอีเมลที่ใช้จ่ายก่อน หาอีเมลใบเสร็จที่ Gumroad ส่งมา หรือล็อกอิน Gumroad ดูในประวัติการซื้อของคุณ เจอแล้วกลับมาวางก็ปลดล็อกได้ ระหว่างนี้ช่วงทดลองใช้ยังใช้ได้ตามปกติ ถ้าทดลองใช้หมดแล้วให้ซื้อแพ็กเกจก่อน กรอกรหัสแล้วทุกฟีเจอร์จะกลับมาใช้ได้ทันที",
+"先檢查付款 Email 的收件匣和垃圾信匣，找 Gumroad 寄的收據信；也可以登入 Gumroad 在你的購買紀錄裡查看。找到後回來貼上就能解鎖；免費版在這之前照常能用。":"เช็กกล่องจดหมายและจดหมายขยะของอีเมลที่ใช้จ่ายก่อน หาอีเมลใบเสร็จที่ Gumroad ส่งมา หรือล็อกอิน Gumroad ดูในประวัติการซื้อของคุณ เจอแล้วกลับมาวางก็ปลดล็อกได้ ระหว่างนี้เวอร์ชันฟรียังใช้ได้ตามปกติ",
 "試用到期提醒":"เตือนทดลองใช้ใกล้หมดอายุ",
 "免費試用快到期了":"ทดลองใช้ฟรีใกล้หมดแล้ว",
 "繼續試用":"ทดลองใช้ต่อ",
 "分享給好友":"แชร์ให้เพื่อน",
 "旅遊我翻譯・分享成功多送 1 天":"ผู้ช่วยแปลเวลาเที่ยว · แชร์สำเร็จรับเพิ่ม 1 วัน",
-"這個裝置沒有系統分享選單：可以按下面複製訊息，再貼到 LINE／訊息傳給好友，但複製不算分享成功、不會入帳；免費多送 1 天只在透過系統分享選單分享成功時入帳。每人限一次，以本裝置記錄為準。":"เครื่องนี้ไม่มีเมนูแชร์ของระบบ: แตะด้านล่างเพื่อคัดลอกข้อความ แล้ววางใน LINE/ข้อความส่งให้เพื่อนได้ แต่การคัดลอกไม่นับว่าแชร์สำเร็จ ไม่เข้าบัญชี ฟรีเพิ่ม 1 วันจะเข้าบัญชีเฉพาะเมื่อแชร์สำเร็จผ่านเมนูแชร์ของระบบเท่านั้น จำกัดคนละครั้ง ยึดตามบันทึกในเครื่องนี้",
+"這個裝置沒有系統分享選單：可以按下面複製訊息，再貼到 LINE／訊息傳給好友。":"อุปกรณ์นี้ไม่มีเมนูแชร์ของระบบ: แตะด้านล่างเพื่อคัดลอกข้อความ แล้ววางใน LINE หรือข้อความส่งให้เพื่อน",
 "複製分享訊息":"คัดลอกข้อความแชร์",
 "先不要":"ยังไม่ตอนนี้",
 "翻譯失敗：請確認網路連線後再試一次；若免費額度暫時用完，稍等一下再試（常用短句離線可用）。":"แปลไม่สำเร็จ: เช็กการเชื่อมต่อเน็ตแล้วลองอีกครั้ง ถ้าโควตาฟรีใช้หมดชั่วคราว รอสักครู่แล้วลองใหม่ (ประโยคที่ใช้บ่อยใช้แบบออฟไลน์ได้)",
@@ -3460,14 +3276,14 @@ var EXACT_TH={
 "旅遊通行證 14 天":"พาสท่องเที่ยว 14 วัน",
 "月費會員":"สมาชิกรายเดือน",
 "年費會員":"สมาชิกรายปี",
-"開通碼格式不對：應該是 4 組、每組 8 個英文字母或數字，用「-」連起來（共 32 碼），例如 A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD。請確認貼上的是 Gumroad Email 裡的開通碼，不是訂單編號。免費試用不受影響。":"รูปแบบรหัสเปิดใช้งานไม่ถูก: ควรเป็น 4 กลุ่ม กลุ่มละ 8 ตัวอักษรภาษาอังกฤษหรือตัวเลข เชื่อมด้วย “-” (รวม 32 ตัว) เช่น A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD กรุณายืนยันว่าที่วางคือรหัสเปิดใช้งานในอีเมล Gumroad ไม่ใช่เลขคำสั่งซื้อ ทดลองใช้ฟรีไม่ได้รับผลกระทบ",
+"開通碼格式不對：應該是 4 組、每組 8 個英文字母或數字，用「-」連起來（共 32 碼），例如 A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD。請確認貼上的是 Gumroad Email 裡的開通碼，不是訂單編號。免費版不受影響。":"รูปแบบรหัสเปิดใช้งานไม่ถูก: ควรเป็น 4 กลุ่ม กลุ่มละ 8 ตัวอักษรภาษาอังกฤษหรือตัวเลข เชื่อมด้วย “-” (รวม 32 ตัว) เช่น A1B2C3D4-E5F60718-9ABCDEF0-1234ABCD กรุณายืนยันว่าที่วางคือรหัสเปิดใช้งานในอีเมล Gumroad ไม่ใช่เลขคำสั่งซื้อ เวอร์ชันฟรีไม่ได้รับผลกระทบ",
 "正在向 Gumroad 驗證這組開通碼屬於哪個方案，請稍等…":"กำลังตรวจสอบกับ Gumroad ว่ารหัสนี้เป็นแพ็กเกจไหน กรุณารอสักครู่…",
-"連不上 Gumroad 驗證服務，開通碼還沒有被使用。請確認網路後再按一次「驗證並解鎖」；免費試用照常能用。":"เชื่อมต่อบริการตรวจสอบของ Gumroad ไม่ได้ รหัสยังไม่ถูกใช้ เช็กเน็ตแล้วแตะ “ตรวจสอบและปลดล็อก” อีกครั้ง ทดลองใช้ฟรียังใช้ได้ตามปกติ",
-"這組開通碼驗證不通過：可能貼錯碼、不是 interpretation 的開通碼，或已經退款。請對照 Gumroad 寄到你付款 Email 的收據信再貼一次；還沒收到信先看垃圾信匣。免費試用不受影響。":"รหัสนี้ตรวจสอบไม่ผ่าน: อาจวางรหัสผิด ไม่ใช่รหัสของ interpretation หรือคืนเงินไปแล้ว เทียบกับอีเมลใบเสร็จที่ Gumroad ส่งไปอีเมลที่ใช้จ่ายของคุณแล้ววางอีกครั้ง ยังไม่ได้รับอีเมลให้ดูก่อนในจดหมายขยะ ทดลองใช้ฟรีไม่ได้รับผลกระทบ",
+"連不上 Gumroad 驗證服務，開通碼還沒有被使用。請確認網路後再按一次「驗證並解鎖」；免費版照常能用。":"เชื่อมต่อบริการตรวจสอบของ Gumroad ไม่ได้ รหัสยังไม่ถูกใช้ เช็กเน็ตแล้วแตะ “ตรวจสอบและปลดล็อก” อีกครั้ง ทดลองใช้ฟรียังใช้ได้ตามปกติ",
+"這組開通碼驗證不通過：可能貼錯碼、不是 interpretation 的開通碼，或已經退款。請對照 Gumroad 寄到你付款 Email 的收據信再貼一次；還沒收到信先看垃圾信匣。免費版不受影響。":"รหัสนี้ตรวจสอบไม่ผ่าน: อาจวางรหัสผิด ไม่ใช่รหัสของ interpretation หรือคืนเงินไปแล้ว เทียบกับอีเมลใบเสร็จที่ Gumroad ส่งไปอีเมลที่ใช้จ่ายของคุณแล้ววางอีกครั้ง ยังไม่ได้รับอีเมลให้ดูก่อนในจดหมายขยะ เวอร์ชันฟรีไม่ได้รับผลกระทบ",
 "這組開通碼對應的購買已經退款或有爭議，不能解鎖。如果你沒有退款，請用付款 Email 聯絡賣家確認。":"การซื้อที่ตรงกับรหัสนี้คืนเงินหรือมีข้อพิพาทแล้ว ปลดล็อกไม่ได้ ถ้าคุณไม่ได้คืนเงิน กรุณาใช้อีเมลที่ใช้จ่ายติดต่อผู้ขายเพื่อยืนยัน",
-"驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費試用照常能用。":"เกิดปัญหาระหว่างตรวจสอบ รหัสยังไม่ถูกใช้ เช็กเน็ตแล้วลองอีกครั้ง ทดลองใช้ฟรียังใช้ได้ตามปกติ",
+"驗證時發生問題，開通碼還沒有被使用。請確認網路後再試一次；免費版照常能用。":"เกิดปัญหาระหว่างตรวจสอบ รหัสยังไม่ถูกใช้ เช็กเน็ตแล้วลองอีกครั้ง ทดลองใช้ฟรียังใช้ได้ตามปกติ",
 "免費試用 2 天已開始，全部功能都能用、一般翻譯不限次數，AI 精準翻譯共 10 次":"ทดลองใช้ฟรี 2 วันเริ่มแล้ว ใช้ได้ทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI รวม 10 ครั้ง",
-"解鎖期間已結束，已回到免費版：每天 5 次 AI 精準翻譯":"ช่วงปลดล็อกสิ้นสุดแล้ว กลับไปเวอร์ชันฟรี: แปลแม่นยำด้วย AI วันละ 5 ครั้ง",
+"解鎖期間已結束，已回到免費版（基本翻譯不限次數，AI 精準翻譯 10 次）":"ช่วงปลดล็อกสิ้นสุดแล้ว กลับไปเวอร์ชันฟรี (การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI 10 ครั้ง)",
 "安裝完成，去主畫面打開它吧":"ติดตั้งเสร็จแล้ว ไปเปิดที่หน้าจอหลักเลย",
 "免費試用已結束，全部功能已鎖定":"ทดลองใช้ฟรีสิ้นสุดแล้ว ทุกฟีเจอร์ถูกล็อก",
 "2 天免費試用已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"ทดลองใช้ฟรี 2 วันหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
@@ -3489,9 +3305,18 @@ var EXACT_TH={
 "旅遊通行證已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"พาสท่องเที่ยวหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง จ่ายแล้วแตะ “จ่ายแล้ว? กรอกรหัสเปิดใช้งาน”",
 "訂閱已到期，翻譯、雙向對話、拍照點餐、學語言、聊天短句全部鎖定，沒有免費版每天 5 次。買旅遊通行證（10 天 NT$99），輸入開通碼就能再啟動；已付費請點「已付費？輸入開通碼」。":"สมาชิกหมดอายุแล้ว การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา และประโยคแชท ถูกล็อกทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง จ่ายแล้วแตะ “จ่ายแล้ว? กรอกรหัสเปิดใช้งาน”",
 "旅遊通行證已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"พาสท่องเที่ยวหมดอายุแล้ว ทุกฟีเจอร์ถูกล็อก ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
-"訂閱已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"สมาชิกหมดอายุแล้ว ทุกฟีเจอร์ถูกล็อก ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง"
+"訂閱已到期，全部功能已鎖定，沒有免費版每天 5 次。買旅遊通行證，輸入開通碼就能再啟動全部功能。":"สมาชิกหมดอายุแล้ว ทุกฟีเจอร์ถูกล็อก ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้ทุกฟีเจอร์อีกครั้ง",
+"菜單翻譯免費 5 次已用完，買旅遊通行證 NT$99／10 天不限次數":"แปลเมนูฟรี 5 ครั้งใช้หมดแล้ว ซื้อพาสท่องเที่ยว NT$99 / 10 วันเพื่อใช้ไม่จำกัดครั้ง",
+"學語言免費 30 次已用完，買旅遊通行證 NT$99／10 天不限次數":"แปลเพื่อเรียนภาษาฟรี 30 ครั้งใช้หมดแล้ว ซื้อพาสท่องเที่ยว NT$99 / 10 วันเพื่อใช้ไม่จำกัดครั้ง",
+"聊天翻譯免費 20 次已用完，買旅遊通行證 NT$99／10 天不限次數":"แปลแชทฟรี 20 ครั้งใช้หมดแล้ว ซื้อพาสท่องเที่ยว NT$99 / 10 วันเพื่อใช้ไม่จำกัดครั้ง",
+"已回到免費版":"กลับมาใช้เวอร์ชันฟรีแล้ว",
+"基本翻譯不限次數，AI 精準翻譯免費 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。":"การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ฟรี 10 ครั้ง แปลเมนู 5 ครั้ง แปลเพื่อเรียนภาษา 30 ครั้ง แปลแชท 20 ครั้ง ใช้หมดแล้วจะเหลือแค่การแปลพื้นฐานฟรี",
+"免費版：一般翻譯不限次數，AI 精準翻譯免費 10 次。":"เวอร์ชันฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ฟรี 10 ครั้ง",
+"一般翻譯不限次數，AI 精準翻譯 10 次、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次；次數用完就停，只剩一般翻譯免費。旅遊常用短句與單字卡免費。":"การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI 10 ครั้ง แปลเมนู 5 ครั้ง แปลเพื่อเรียนภาษา 30 ครั้ง แปลแชท 20 ครั้ง ใช้หมดแล้วจะเหลือแค่การแปลพื้นฐานฟรี ประโยคท่องเที่ยวที่ใช้บ่อยและการ์ดคำศัพท์ฟรี",
+"把 interpretation 分享給好友：免費版就能試，基本翻譯不限次數、AI 精準翻譯 10 次。":"แชร์ interpretation ให้เพื่อน: เวอร์ชันฟรีลองใช้ได้ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI 10 ครั้ง",
+"免費版就能試：基本翻譯不限次數、AI 精準翻譯 10 次。":"ลองใช้เวอร์ชันฟรีได้: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI 10 ครั้ง"
 };
-var PHRASES_TH=[["拍照點餐（拍菜單＋日文訂單）", "ถ่ายรูปสั่งอาหาร (ถ่ายเมนู + ออเดอร์ภาษาญี่ปุ่น)"], ["學語言（單字卡＋影片字幕貼 SRT）", "เรียนภาษา (การ์ดคำศัพท์ + ซับวิดีโอวาง SRT)"], ["拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。", "ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ กล่องแปลแชท ปลดล็อกทั้งหมด"], ["年費 NT$790／年，平均每月不到 NT$66。", " รายปี NT$790/ปี เฉลี่ยเดือนละไม่ถึง NT$66"], ["月費 NT$129／月。", " รายเดือน NT$129/เดือน"], ["目前是年費訂閱中，本期到", "ตอนนี้เป็นสมาชิกรายปี รอบนี้ถึง"], ["目前是月費訂閱中，本期到", "ตอนนี้เป็นสมาชิกรายเดือน รอบนี้ถึง"], ["，全部功能解鎖。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。", " ปลดล็อกทุกฟีเจอร์ ต่ออายุสำเร็จแล้วกรอกรหัสเปิดใช้งานอีกครั้งเพื่อต่อรอบถัดไป ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad"], ["，續訂成功後再輸入一次開通碼延長；取消自動續訂請到 Gumroad 辦理。", " ต่ออายุสำเร็จแล้วกรอกรหัสเปิดใช้งานอีกครั้งเพื่อต่ออายุ ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad"], ["本期到", " รอบนี้ถึง"], ["年費訂閱中", "สมาชิกรายปีอยู่"], ["月費訂閱中", "สมาชิกรายเดือนอยู่"], ["，全部功能都能用", " ใช้ได้ทุกฟีเจอร์"], ["天旅遊通行證使用中", " วันพาสท่องเที่ยวกำลังใช้งาน"], ["天通行證到", " วันพาสถึง"], [" 結束，全部功能解鎖。到期自動結束，不用取消、不用怕忘記退訂。", " ปลดล็อกทุกฟีเจอร์ หมดอายุจบอัตโนมัติ ไม่ต้องยกเลิก ไม่ต้องกลัวลืมยกเลิกสมาชิก"], ["目前是 ", "ตอนนี้คุณใช้ "], [" 天旅遊通行證，到 ", " วันพาสท่องเที่ยว ถึง "], [" 結束。到期自動結束，不自動續訂、不用取消。", " หมดอายุจบอัตโนมัติ ไม่ต่ออายุอัตโนมัติ ไม่ต้องยกเลิก"], ["試用到 ", "ทดลองใช้ถึง "], [" 結束，全部功能都能用、AI 精準翻譯不限次數。", " ใช้ได้ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["到期後沒買方案就回到免費版（每天 5 次精準翻譯），出國可以先看旅遊通行證 NT$99／10 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจจะกลับไปเวอร์ชันฟรี (แปลแม่นยำวันละ 5 ครั้ง) ไปต่างประเทศดูพาสท่องเที่ยวNT$99 / 10 วัน ก่อนได้"], ["提醒：免費試用剩不到 1 天，", "เตือน: ทดลองใช้ฟรีเหลือไม่ถึง 1 วัน เหลือเวลา "], ["免費試用中，", "กำลังทดลองใช้ฟรี "], ["（到 ", " (ถึง "], ["）。全部功能都能用、AI 精準翻譯不限次數。", ") ใช้ได้ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["分享給好友免費多送的 1 天，到 ", "ฟรีเพิ่ม 1 วันจากการแชร์ให้เพื่อน ถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，已經領過了。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง คนละครั้ง รับไปแล้ว"], ["目前是分享獎勵期間：免費多送的 1 天到 ", "ตอนนี้เป็นช่วงโบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["：全部功能都能用。", ": ใช้ได้ทุกฟีเจอร์"], ["免費試用中", "กำลังทดลองใช้ฟรี"], ["分享獎勵使用中", "กำลังใช้โบนัสแชร์"], ["分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับโบนัสแชร์แล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享獎勵使用中：免費多送的 1 天到 ", "กำลังใช้โบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับแล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], [" 結束，全部功能解鎖。每人限一次，不能再領。", " ปลดล็อกทุกฟีเจอร์ คนละครั้ง รับซ้ำไม่ได้"], ["已領取・使用中：免費多送的 1 天到 ", "รับแล้ว · กำลังใช้: ฟรีเพิ่ม 1 วันถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，不能再領。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง คนละครั้ง รับซ้ำไม่ได้"], [" 結束。到期後沒買方案就回到免費版：每天 5 次 AI 精準翻譯，基本翻譯和常用短句照常；拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框會鎖起來。出國可以買旅遊通行證 10 天 NT$99，一次買斷、到期自動結束。", " หมดอายุแล้วไม่ซื้อแพ็กเกจจะกลับไปเวอร์ชันฟรี: แปลแม่นยำด้วย AI วันละ 5 ครั้ง การแปลพื้นฐานและประโยคที่ใช้บ่อยยังใช้ได้ตามปกติ ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ กล่องแปลแชทจะถูกล็อก ไปต่างประเทศซื้อพาสท่องเที่ยว 10 วัน NT$99 ได้ จ่ายครั้งเดียวจบ หมดอายุจบอัตโนมัติ"], ["取消自動續訂請到 Gumroad 辦理（用付款 Email 登入，在購買紀錄／會員管理裡取消）。在 App 裡按取消不會停止 Gumroad 扣款。取消後可以用到本期結束（", "ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad (ล็อกอินด้วยอีเมลที่ใช้จ่าย ยกเลิกในประวัติการซื้อ/จัดการสมาชิก) กดยกเลิกในแอปจะไม่หยุดการหักเงินของ Gumroad ยกเลิกแล้วยังใช้ได้ถึงสิ้นรอบปัจจุบัน ("], ["），之後回到免費版。", ") จากนั้นกลับไปเวอร์ชันฟรี"], ["」需要解鎖：旅遊通行證 NT$99／10 天；已付費就輸入 Email 收到的開通碼", "” ต้องปลดล็อก: พาสท่องเที่ยว NT$99 / 10 วัน จ่ายแล้วกรอกรหัสเปิดใช้งานที่ได้รับทางอีเมล"], ["我在用 interpretation（旅遊我翻譯）🐥", "ฉันใช้ interpretation อยู่ (ผู้ช่วยแปลเวลาเที่ยว) 🐥"], ["出國拍菜單直接翻中文、做日文大字訂單給店員看，還能雙向對話、學單字。", "ไปต่างประเทศถ่ายเมนูแปลเป็นภาษาจีนได้เลย ทำออเดอร์ภาษาญี่ปุ่นตัวใหญ่ให้พนักงานดู สนทนาสองทาง และเรียนคำศัพท์ได้ด้วย"], ["免費試用 2 天，分享給你一起用！", "ทดลองใช้ฟรี 2 วัน แชร์ให้คุณใช้ด้วยกัน!"], ["下載連結：", "ลิงก์ดาวน์โหลด: "], ["怎麼開始用：用手機瀏覽器打開 interpretation，點上方「安裝 App」把 App 加到主畫面", "วิธีเริ่มใช้: เปิด interpretation ด้วยเบราว์เซอร์มือถือ แตะ “ติดตั้งแอป” ด้านบนเพื่อเพิ่มแอปไปหน้าจอหลัก"], ["（iPhone：Safari 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式／加到主畫面），", " (iPhone: Safari แชร์ → เพิ่มไปยังหน้าจอหลัก; Android: เมนู Chrome → ติดตั้งแอป/เพิ่มไปยังหน้าจอหลัก) "], ["之後從桌面圖示打開就能用，免費試用 2 天。", "จากนั้นเปิดจากไอคอนบนหน้าจอหลักก็ใช้ได้ ทดลองใช้ฟรี 2 วัน"], ["分享成功！免費多送 1 天已入帳，目前期間結束後自動接續，到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเข้าบัญชีแล้ว จะต่ออัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享成功！免費多送 1 天已開始，全部功能解鎖到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเริ่มแล้ว ปลดล็อกทุกฟีเจอร์ถึง "], ["這組開通碼的訂閱已經結束（到 ", "สมาชิกของรหัสนี้สิ้นสุดแล้ว (ถึง "], ["）。在 Gumroad 續訂成功後，再把同一組開通碼輸入一次就能延長。", ") ต่ออายุที่ Gumroad สำเร็จแล้ว กรอกรหัสเดิมอีกครั้งก็ต่ออายุได้"], ["這組開通碼已經在這台裝置啟用過（", "รหัสนี้เปิดใช้ในเครื่องนี้ไปแล้ว ("], ["），不能重複啟用延長。全部功能在期限內照常解鎖。", ") ใช้ซ้ำเพื่อต่ออายุไม่ได้ ทุกฟีเจอร์ยังปลดล็อกตามปกติภายในกำหนด"], ["這組開通碼已經啟用（", "รหัสนี้เปิดใช้แล้ว ("], ["，本期到 ", " รอบนี้ถึง "], ["）。續訂成功、下一期開始後，再輸入一次就會延長。", ") ต่ออายุสำเร็จ รอบถัดไปเริ่มแล้ว กรอกอีกครั้งก็จะต่ออายุให้"], ["（這筆訂閱已取消自動續訂，可以用到 ", " (สมาชิกนี้ยกเลิกการต่ออายุอัตโนมัติแล้ว ใช้ได้ถึง "], ["，之後回到免費版。）", " จากนั้นกลับไปเวอร์ชันฟรี)"], ["解鎖成功：", "ปลดล็อกสำเร็จ: "], ["，全部功能解鎖、AI 精準翻譯不限次數，到 ", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง ถึง "], ["開通成功：", "เปิดใช้สำเร็จ: "], ["加入訂單：", "เพิ่มลงออเดอร์: "], ["已加入訂單：", "เพิ่มลงออเดอร์แล้ว: "], ["已切換到", "สลับเป็นเมนูตัวอย่าง"], ["範例菜單，訂單已清空，請重新點餐", "แล้ว ล้างออเดอร์แล้ว กรุณาสั่งใหม่"], ["已讀入：", "โหลดแล้ว: "], ["（只在本機讀取）", " (อ่านในเครื่องนี้เท่านั้น)"], ["對方（", "อีกฝ่าย ("], [" ・ 給對方看", " · ให้อีกฝ่ายดู"], [" ・ 給店員看", " · ให้พนักงานดู"], ["，到 ", " ถึง "], [" 結束。", " สิ้นสุด"], [" 結束", ""], ["還剩 ", ""], ["合計 ", "รวม "], ["旅遊通行證 7 天", "พาสท่องเที่ยว 7 วัน"], ["旅遊通行證 14 天", "พาสท่องเที่ยว 14 วัน"], ["月費會員", "สมาชิกรายเดือน"], ["年費會員", "สมาชิกรายปี"], ["免費試用 2 天，分享給你一起用！", "ทดลองใช้ฟรี 2 วัน แชร์ให้คุณใช้ด้วยกัน!"], ["之後從桌面圖示打開就能用，免費試用 2 天。", "จากนั้นเปิดจากไอคอนบนหน้าจอหลักก็ใช้ได้ ทดลองใช้ฟรี 2 วัน"], ["分享成功！免費多送 1 天已入帳，目前期間結束後自動接續，到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเข้าบัญชีแล้ว จะต่ออัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享成功！免費多送 1 天已開始，全部功能解鎖到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเริ่มแล้ว ปลดล็อกทุกฟีเจอร์ถึง "], ["已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับแล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["已領取・使用中：免費多送的 1 天到 ", "รับแล้ว · กำลังใช้: ฟรีเพิ่ม 1 วันถึง "], ["目前是分享獎勵期間：免費多送的 1 天到 ", "ตอนนี้เป็นช่วงโบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับโบนัสแชร์แล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享獎勵使用中：免費多送的 1 天到 ", "กำลังใช้โบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["分享給好友免費多送的 1 天，到 ", "ฟรีเพิ่ม 1 วันจากการแชร์ให้เพื่อน ถึง "], ["提醒：免費試用剩不到 1 天，還剩 ", "เตือน: ทดลองใช้ฟรีเหลือไม่ถึง 1 วัน เหลือเวลา "], [" 天通行證到 ", " วันพาสถึง "], ["到期後沒買方案，全部功能會鎖定，要買方案輸入開通碼才能再啟動；出國可以先看旅遊通行證 NT$99／10 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจ ทุกฟีเจอร์จะถูกล็อก ต้องซื้อแพ็กเกจแล้วกรอกรหัสเปิดใช้งานจึงจะเปิดใช้ได้อีกครั้ง ไปต่างประเทศดูพาสท่องเที่ยวNT$99 / 10 วัน ก่อนได้"], [" 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 10 天 NT$99 ，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจ ทุกฟีเจอร์จะถูกล็อก: การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา ประโยคแชท ใช้ไม่ได้ทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง ถ้ายังไม่ได้รับโบนัสแชร์ แชร์สำเร็จก็รับฟรีเพิ่ม 1 วันได้"], ["），之後全部功能會鎖定，要再買方案才能啟動。", ") จากนั้นทุกฟีเจอร์จะถูกล็อก ต้องซื้อแพ็กเกจอีกครั้งจึงจะเปิดใช้ได้"], ["，之後全部功能會鎖定。）", " จากนั้นทุกฟีเจอร์จะถูกล็อก)"], ["聊天短句（聊天翻譯框＋旅遊常用短句）", "ประโยคแชท (กล่องแปลแชท + ประโยคท่องเที่ยวที่ใช้บ่อย)"]];
+var PHRASES_TH=[["拍照點餐（拍菜單＋日文訂單）", "ถ่ายรูปสั่งอาหาร (ถ่ายเมนู + ออเดอร์ภาษาญี่ปุ่น)"], ["學語言（單字卡＋影片字幕貼 SRT）", "เรียนภาษา (การ์ดคำศัพท์ + ซับวิดีโอวาง SRT)"], ["拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框全部解鎖。", "ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ กล่องแปลแชท ปลดล็อกทั้งหมด"], ["年費 NT$790／年，平均每月不到 NT$66。", " รายปี NT$790/ปี เฉลี่ยเดือนละไม่ถึง NT$66"], ["月費 NT$129／月。", " รายเดือน NT$129/เดือน"], ["目前是年費訂閱中，本期到", "ตอนนี้เป็นสมาชิกรายปี รอบนี้ถึง"], ["目前是月費訂閱中，本期到", "ตอนนี้เป็นสมาชิกรายเดือน รอบนี้ถึง"], ["，全部功能解鎖。續訂成功後再輸入一次開通碼延長下一期；取消自動續訂請到 Gumroad 辦理。", " ปลดล็อกทุกฟีเจอร์ ต่ออายุสำเร็จแล้วกรอกรหัสเปิดใช้งานอีกครั้งเพื่อต่อรอบถัดไป ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad"], ["，續訂成功後再輸入一次開通碼延長；取消自動續訂請到 Gumroad 辦理。", " ต่ออายุสำเร็จแล้วกรอกรหัสเปิดใช้งานอีกครั้งเพื่อต่ออายุ ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad"], ["本期到", " รอบนี้ถึง"], ["年費訂閱中", "สมาชิกรายปีอยู่"], ["月費訂閱中", "สมาชิกรายเดือนอยู่"], ["，全部功能都能用", " ใช้ได้ทุกฟีเจอร์"], ["天旅遊通行證使用中", " วันพาสท่องเที่ยวกำลังใช้งาน"], ["天通行證到", " วันพาสถึง"], [" 結束，全部功能解鎖。到期自動結束，不用取消、不用怕忘記退訂。", " ปลดล็อกทุกฟีเจอร์ หมดอายุจบอัตโนมัติ ไม่ต้องยกเลิก ไม่ต้องกลัวลืมยกเลิกสมาชิก"], ["目前是 ", "ตอนนี้คุณใช้ "], [" 天旅遊通行證，到 ", " วันพาสท่องเที่ยว ถึง "], [" 結束。到期自動結束，不自動續訂、不用取消。", " หมดอายุจบอัตโนมัติ ไม่ต่ออายุอัตโนมัติ ไม่ต้องยกเลิก"], ["試用到 ", "ทดลองใช้ถึง "], [" 結束，全部功能都能用、AI 精準翻譯不限次數。", " ใช้ได้ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["到期後沒買方案就回到免費版（每天 5 次精準翻譯），出國可以先看旅遊通行證 NT$99／10 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจจะกลับไปเวอร์ชันฟรี (แปลแม่นยำวันละ 5 ครั้ง) ไปต่างประเทศดูพาสท่องเที่ยวNT$99 / 10 วัน ก่อนได้"], ["提醒：免費試用剩不到 1 天，", "เตือน: ทดลองใช้ฟรีเหลือไม่ถึง 1 วัน เหลือเวลา "], ["免費試用中，", "กำลังทดลองใช้ฟรี "], ["（到 ", " (ถึง "], ["）。全部功能都能用、AI 精準翻譯不限次數。", ") ใช้ได้ทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["分享給好友免費多送的 1 天，到 ", "ฟรีเพิ่ม 1 วันจากการแชร์ให้เพื่อน ถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，已經領過了。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง คนละครั้ง รับไปแล้ว"], ["目前是分享獎勵期間：免費多送的 1 天到 ", "ตอนนี้เป็นช่วงโบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง"], ["：全部功能都能用。", ": ใช้ได้ทุกฟีเจอร์"], ["免費試用中", "กำลังทดลองใช้ฟรี"], ["分享獎勵使用中", "กำลังใช้โบนัสแชร์"], ["分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับโบนัสแชร์แล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享獎勵使用中：免費多送的 1 天到 ", "กำลังใช้โบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับแล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], [" 結束，全部功能解鎖。每人限一次，不能再領。", " ปลดล็อกทุกฟีเจอร์ คนละครั้ง รับซ้ำไม่ได้"], ["已領取・使用中：免費多送的 1 天到 ", "รับแล้ว · กำลังใช้: ฟรีเพิ่ม 1 วันถึง "], [" 結束，全部功能解鎖、AI 精準翻譯不限次數。每人限一次，不能再領。", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง คนละครั้ง รับซ้ำไม่ได้"], [" 結束。到期後沒買方案就回到免費版：每天 5 次 AI 精準翻譯，基本翻譯和常用短句照常；拍菜單、日文訂單、雙向對話、影片字幕（貼 SRT）、單字卡、聊天翻譯框會鎖起來。出國可以買旅遊通行證 10 天 NT$99，一次買斷、到期自動結束。", " หมดอายุแล้วไม่ซื้อแพ็กเกจจะกลับไปเวอร์ชันฟรี: แปลแม่นยำด้วย AI วันละ 5 ครั้ง การแปลพื้นฐานและประโยคที่ใช้บ่อยยังใช้ได้ตามปกติ ถ่ายเมนู ออเดอร์ภาษาญี่ปุ่น สนทนาสองทาง ซับวิดีโอ (วาง SRT) การ์ดคำศัพท์ กล่องแปลแชทจะถูกล็อก ไปต่างประเทศซื้อพาสท่องเที่ยว 10 วัน NT$99 ได้ จ่ายครั้งเดียวจบ หมดอายุจบอัตโนมัติ"], ["取消自動續訂請到 Gumroad 辦理（用付款 Email 登入，在購買紀錄／會員管理裡取消）。在 App 裡按取消不會停止 Gumroad 扣款。取消後可以用到本期結束（", "ยกเลิกการต่ออายุอัตโนมัติกรุณาทำที่ Gumroad (ล็อกอินด้วยอีเมลที่ใช้จ่าย ยกเลิกในประวัติการซื้อ/จัดการสมาชิก) กดยกเลิกในแอปจะไม่หยุดการหักเงินของ Gumroad ยกเลิกแล้วยังใช้ได้ถึงสิ้นรอบปัจจุบัน ("], ["），之後回到免費版。", ") จากนั้นกลับไปเวอร์ชันฟรี"], ["」需要解鎖：旅遊通行證 NT$99／10 天；已付費就輸入 Email 收到的開通碼", "” ต้องปลดล็อก: พาสท่องเที่ยว NT$99 / 10 วัน จ่ายแล้วกรอกรหัสเปิดใช้งานที่ได้รับทางอีเมล"], ["我在用 interpretation（旅遊我翻譯）🐥", "ฉันใช้ interpretation อยู่ (ผู้ช่วยแปลเวลาเที่ยว) 🐥"], ["出國拍菜單直接翻中文、做日文大字訂單給店員看，還能雙向對話、學單字。", "ไปต่างประเทศถ่ายเมนูแปลเป็นภาษาจีนได้เลย ทำออเดอร์ภาษาญี่ปุ่นตัวใหญ่ให้พนักงานดู สนทนาสองทาง และเรียนคำศัพท์ได้ด้วย"], ["免費試用 2 天，分享給你一起用！", "ทดลองใช้ฟรี 2 วัน แชร์ให้คุณใช้ด้วยกัน!"], ["下載連結：", "ลิงก์ดาวน์โหลด: "], ["怎麼開始用：用手機瀏覽器打開 interpretation，點上方「安裝 App」把 App 加到主畫面", "วิธีเริ่มใช้: เปิด interpretation ด้วยเบราว์เซอร์มือถือ แตะ “ติดตั้งแอป” ด้านบนเพื่อเพิ่มแอปไปหน้าจอหลัก"], ["（iPhone：Safari 分享 → 加入主畫面；Android：Chrome 選單 → 安裝應用程式／加到主畫面），", " (iPhone: Safari แชร์ → เพิ่มไปยังหน้าจอหลัก; Android: เมนู Chrome → ติดตั้งแอป/เพิ่มไปยังหน้าจอหลัก) "], ["之後從桌面圖示打開就能用，免費試用 2 天。", "จากนั้นเปิดจากไอคอนบนหน้าจอหลักก็ใช้ได้ ทดลองใช้ฟรี 2 วัน"], ["分享成功！免費多送 1 天已入帳，目前期間結束後自動接續，到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเข้าบัญชีแล้ว จะต่ออัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享成功！免費多送 1 天已開始，全部功能解鎖到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเริ่มแล้ว ปลดล็อกทุกฟีเจอร์ถึง "], ["這組開通碼的訂閱已經結束（到 ", "สมาชิกของรหัสนี้สิ้นสุดแล้ว (ถึง "], ["）。在 Gumroad 續訂成功後，再把同一組開通碼輸入一次就能延長。", ") ต่ออายุที่ Gumroad สำเร็จแล้ว กรอกรหัสเดิมอีกครั้งก็ต่ออายุได้"], ["這組開通碼已經在這台裝置啟用過（", "รหัสนี้เปิดใช้ในเครื่องนี้ไปแล้ว ("], ["），不能重複啟用延長。全部功能在期限內照常解鎖。", ") ใช้ซ้ำเพื่อต่ออายุไม่ได้ ทุกฟีเจอร์ยังปลดล็อกตามปกติภายในกำหนด"], ["這組開通碼已經啟用（", "รหัสนี้เปิดใช้แล้ว ("], ["，本期到 ", " รอบนี้ถึง "], ["）。續訂成功、下一期開始後，再輸入一次就會延長。", ") ต่ออายุสำเร็จ รอบถัดไปเริ่มแล้ว กรอกอีกครั้งก็จะต่ออายุให้"], ["（這筆訂閱已取消自動續訂，可以用到 ", " (สมาชิกนี้ยกเลิกการต่ออายุอัตโนมัติแล้ว ใช้ได้ถึง "], ["，之後回到免費版。）", " จากนั้นกลับไปเวอร์ชันฟรี)"], ["解鎖成功：", "ปลดล็อกสำเร็จ: "], ["，全部功能解鎖、AI 精準翻譯不限次數，到 ", " ปลดล็อกทุกฟีเจอร์ แปลแม่นยำด้วย AI ไม่จำกัดครั้ง ถึง "], ["開通成功：", "เปิดใช้สำเร็จ: "], ["加入訂單：", "เพิ่มลงออเดอร์: "], ["已加入訂單：", "เพิ่มลงออเดอร์แล้ว: "], ["已切換到", "สลับเป็น"], ["範例菜單，訂單已清空，請重新點餐", "เมนูตัวอย่าง ล้างออเดอร์แล้ว กรุณาสั่งใหม่"], ["已讀入：", "โหลดแล้ว: "], ["（只在本機讀取）", " (อ่านในเครื่องนี้เท่านั้น)"], ["對方（", "อีกฝ่าย ("], [" ・ 給對方看", " · ให้อีกฝ่ายดู"], [" ・ 給店員看", " · ให้พนักงานดู"], ["，到 ", " ถึง "], [" 結束。", " สิ้นสุด"], [" 結束", ""], ["還剩 ", ""], ["合計 ", "รวม "], ["旅遊通行證 7 天", "พาสท่องเที่ยว 7 วัน"], ["旅遊通行證 14 天", "พาสท่องเที่ยว 14 วัน"], ["月費會員", "สมาชิกรายเดือน"], ["年費會員", "สมาชิกรายปี"], ["免費試用 2 天，分享給你一起用！", "ทดลองใช้ฟรี 2 วัน แชร์ให้คุณใช้ด้วยกัน!"], ["之後從桌面圖示打開就能用，免費試用 2 天。", "จากนั้นเปิดจากไอคอนบนหน้าจอหลักก็ใช้ได้ ทดลองใช้ฟรี 2 วัน"], ["分享成功！免費多送 1 天已入帳，目前期間結束後自動接續，到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเข้าบัญชีแล้ว จะต่ออัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享成功！免費多送 1 天已開始，全部功能解鎖到 ", "แชร์สำเร็จ! ฟรีเพิ่ม 1 วันเริ่มแล้ว ปลดล็อกทุกฟีเจอร์ถึง "], ["已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับแล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["已領取・使用中：免費多送的 1 天到 ", "รับแล้ว · กำลังใช้: ฟรีเพิ่ม 1 วันถึง "], ["目前是分享獎勵期間：免費多送的 1 天到 ", "ตอนนี้เป็นช่วงโบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["分享獎勵已領取：免費多送的 1 天會接在目前期間結束後自動開始，到 ", "รับโบนัสแชร์แล้ว: ฟรีเพิ่ม 1 วันจะเริ่มอัตโนมัติหลังช่วงปัจจุบันสิ้นสุด ถึง "], ["分享獎勵使用中：免費多送的 1 天到 ", "กำลังใช้โบนัสแชร์: ฟรีเพิ่ม 1 วันถึง "], ["分享給好友免費多送的 1 天，到 ", "ฟรีเพิ่ม 1 วันจากการแชร์ให้เพื่อน ถึง "], ["提醒：免費試用剩不到 1 天，還剩 ", "เตือน: ทดลองใช้ฟรีเหลือไม่ถึง 1 วัน เหลือเวลา "], [" 天通行證到 ", " วันพาสถึง "], ["到期後沒買方案，全部功能會鎖定，要買方案輸入開通碼才能再啟動；出國可以先看旅遊通行證 NT$99／10 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจ ทุกฟีเจอร์จะถูกล็อก ต้องซื้อแพ็กเกจแล้วกรอกรหัสเปิดใช้งานจึงจะเปิดใช้ได้อีกครั้ง ไปต่างประเทศดูพาสท่องเที่ยวNT$99 / 10 วัน ก่อนได้"], [" 結束。到期後沒買方案，全部功能會鎖定：翻譯、雙向對話、拍照點餐、學語言、聊天短句都不能用，沒有免費版每天 5 次；買旅遊通行證 10 天 NT$99 ，輸入開通碼就能再啟動。分享給好友還沒領過的話，分享成功也能免費多送 1 天。", " หมดอายุแล้วไม่ซื้อแพ็กเกจ ทุกฟีเจอร์จะถูกล็อก: การแปล สนทนาสองทาง ถ่ายรูปสั่งอาหาร เรียนภาษา ประโยคแชท ใช้ไม่ได้ทั้งหมด ไม่มีเวอร์ชันฟรีวันละ 5 ครั้ง ซื้อพาสท่องเที่ยว 10 วัน NT$99 แล้วกรอกรหัสเปิดใช้งานเพื่อเปิดใช้อีกครั้ง ถ้ายังไม่ได้รับโบนัสแชร์ แชร์สำเร็จก็รับฟรีเพิ่ม 1 วันได้"], ["），之後全部功能會鎖定，要再買方案才能啟動。", ") จากนั้นทุกฟีเจอร์จะถูกล็อก ต้องซื้อแพ็กเกจอีกครั้งจึงจะเปิดใช้ได้"], ["，之後全部功能會鎖定。）", " จากนั้นทุกฟีเจอร์จะถูกล็อก)"], ["聊天短句（聊天翻譯框＋旅遊常用短句）", "ประโยคแชท (กล่องแปลแชท + ประโยคท่องเที่ยวที่ใช้บ่อย)"], ["先前的訂閱／通行證已到期，已回到免費版。", "สมาชิก/พาสก่อนหน้าหมดอายุแล้ว กลับมาใช้เวอร์ชันฟรี "]];
 /* 語言名稱等短詞也走片語替換（長詞優先，避免先吃掉一部分） */
 [["en",EXACT_EN,PHRASES_EN],["th",EXACT_TH,PHRASES_TH]].forEach(function(t){
   Object.keys(t[1]).forEach(function(k){
@@ -3522,12 +3347,18 @@ var PRE_PATTERNS_EN=[
 [/全部功能都能用、一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"all features work, basic translation is unlimited, and AI precise translation is limited to 10 uses during the trial ($1 left)"],
 [/全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 (\d+)／10 次）/g,"all features unlocked, basic translation is unlimited, and AI precise translation follows the trial balance ($1/10 left)"],
 [/免費試用中：一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"Free trial: basic translation is unlimited, AI precise translation is limited to 10 uses during the trial ($1 left)"],
-[/免費試用：菜單翻譯還剩 (\d+)／3 次/g,"Free trial: menu translation ($1/3 left)"],
+[/菜單翻譯還剩 (\d+)／5 次/g,"Menu translation: $1/5 free uses left"],
 [/菜單翻譯不限次數/g,"Unlimited menu translation"],
-[/免費試用：學語言翻譯還剩 (\d+)／15 次/g,"Free trial: learn translation ($1/15 left)"],
+[/學語言翻譯還剩 (\d+)／30 次/g,"Language learning: $1/30 free uses left"],
 [/學語言翻譯不限次數/g,"Unlimited learn translation"],
-[/免費試用：聊天翻譯還剩 (\d+)／15 次/g,"Free trial: chat translation ($1/15 left)"],
+[/聊天翻譯還剩 (\d+)／20 次/g,"Chat translation: $1/20 free uses left"],
 [/聊天翻譯不限次數/g,"Unlimited chat translation"],
+[/免費版：基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 (\d+) 次）、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。雙向對話買通行證才解鎖。/g,"Free plan: basic translation is unlimited. AI precision translation: 10 free uses ($1 left). Menu translation: 5 uses. Language learning: 30 uses. Chat translation: 20 uses. When they run out, only basic translation stays free. Two-way conversation unlocks with the travel pass."],
+[/基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 (\d+) 次）、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。/g,"Basic translation is unlimited. AI precision translation: 10 free uses ($1 left). Menu translation: 5 uses. Language learning: 30 uses. Chat translation: 20 uses. When they run out, only basic translation stays free."],
+[/免費版：基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 (\d+) 次）。/g,"Free plan: basic translation is unlimited. AI precision translation: 10 free uses ($1 left)."],
+[/菜單翻譯 5 次已用完/g,"Menu translation: 5 free uses used up"],
+[/學語言翻譯 30 次已用完/g,"Language learning: 30 free uses used up"],
+[/聊天翻譯 20 次已用完/g,"Chat translation: 20 free uses used up"],
 ];
 var POST_PATTERNS_EN=[
 [/^(\d+) 天 (\d+) 小時$/,"$1d $2h"],
@@ -3558,12 +3389,18 @@ var PRE_PATTERNS_TH=[
 [/全部功能都能用、一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"ใช้ได้ทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ช่วงทดลองใช้รวม 10 ครั้ง (เหลือ $1 ครั้ง)"],
 [/全部功能解鎖、一般翻譯不限次數，AI 精準翻譯依試用剩餘次數（還剩 (\d+)／10 次）/g,"ปลดล็อกทุกฟีเจอร์ การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ตามยอดคงเหลือช่วงทดลองใช้ (เหลือ $1/10 ครั้ง)"],
 [/免費試用中：一般翻譯不限次數，AI 精準翻譯試用期間共 10 次（還剩 (\d+) 次）/g,"ทดลองใช้ฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ช่วงทดลองใช้รวม 10 ครั้ง (เหลือ $1 ครั้ง)"],
-[/免費試用：菜單翻譯還剩 (\d+)／3 次/g,"ทดลองใช้ฟรี: แปลเมนู (เหลือ $1/3 ครั้ง)"],
+[/菜單翻譯還剩 (\d+)／5 次/g,"แปลเมนู: เหลือฟรี $1/5 ครั้ง"],
 [/菜單翻譯不限次數/g,"แปลเมนูไม่จำกัดครั้ง"],
-[/免費試用：學語言翻譯還剩 (\d+)／15 次/g,"ทดลองใช้ฟรี: แปลสำหรับการเรียน (เหลือ $1/15 ครั้ง)"],
+[/學語言翻譯還剩 (\d+)／30 次/g,"แปลเพื่อเรียนภาษา: เหลือฟรี $1/30 ครั้ง"],
 [/學語言翻譯不限次數/g,"แปลสำหรับการเรียนไม่จำกัดครั้ง"],
-[/免費試用：聊天翻譯還剩 (\d+)／15 次/g,"ทดลองใช้ฟรี: แปลแชท (เหลือ $1/15 ครั้ง)"],
-[/聊天翻譯不限次數/g,"แปลแชทไม่จำกัดครั้ง"]
+[/聊天翻譯還剩 (\d+)／20 次/g,"แปลแชท: เหลือฟรี $1/20 ครั้ง"],
+[/聊天翻譯不限次數/g,"แปลแชทไม่จำกัดครั้ง"],
+[/免費版：基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 (\d+) 次）、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。雙向對話買通行證才解鎖。/g,"เวอร์ชันฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ฟรี 10 ครั้ง (เหลือ $1 ครั้ง) แปลเมนู 5 ครั้ง แปลเพื่อเรียนภาษา 30 ครั้ง แปลแชท 20 ครั้ง ใช้หมดแล้วจะเหลือแค่การแปลพื้นฐานฟรี สนทนาสองทางต้องซื้อพาสท่องเที่ยวจึงจะปลดล็อก"],
+[/基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 (\d+) 次）、菜單翻譯 5 次、學語言 30 次、聊天翻譯 20 次，用完只剩基本翻譯免費。/g,"การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ฟรี 10 ครั้ง (เหลือ $1 ครั้ง) แปลเมนู 5 ครั้ง แปลเพื่อเรียนภาษา 30 ครั้ง แปลแชท 20 ครั้ง ใช้หมดแล้วจะเหลือแค่การแปลพื้นฐานฟรี"],
+[/免費版：基本翻譯不限次數，AI 精準翻譯免費 10 次（還剩 (\d+) 次）。/g,"เวอร์ชันฟรี: การแปลพื้นฐานไม่จำกัดครั้ง แปลแม่นยำด้วย AI ฟรี 10 ครั้ง (เหลือ $1 ครั้ง)"],
+[/菜單翻譯 5 次已用完/g,"แปลเมนู: ใช้ฟรี 5 ครั้งหมดแล้ว"],
+[/學語言翻譯 30 次已用完/g,"แปลเพื่อเรียนภาษา: ใช้ฟรี 30 ครั้งหมดแล้ว"],
+[/聊天翻譯 20 次已用完/g,"แปลแชท: ใช้ฟรี 20 ครั้งหมดแล้ว"]
 ];
 var POST_PATTERNS_TH=[
 [/^(\d+) 天 (\d+) 小時$/,"$1 วัน $2 ชม."],
